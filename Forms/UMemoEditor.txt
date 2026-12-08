@@ -1,0 +1,64 @@
+object MemoEditorForm: TMemoEditorForm
+  Left = 241
+  Top = 121
+  Width = 429
+  Height = 309
+  Caption = 'Editor'
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  Scaled = False
+  OnCreate = FormCreate
+  PixelsPerInch = 120
+  TextHeight = 16
+  object Panel: TPanel
+    Left = 0
+    Top = 0
+    Width = 320
+    Height = 282
+    Align = alClient
+    BevelOuter = bvNone
+    TabOrder = 0
+    object Memo: TMemo
+      Left = 0
+      Top = 0
+      Width = 320
+      Height = 282
+      Align = alClient
+      TabOrder = 0
+      WordWrap = False
+    end
+  end
+  object ButtonPanel: TPanel
+    Left = 320
+    Top = 0
+    Width = 101
+    Height = 282
+    Align = alRight
+    BevelOuter = bvNone
+    TabOrder = 1
+    object ButtonOk: TBitBtn
+      Left = 8
+      Top = 8
+      Width = 89
+      Height = 25
+      Caption = 'Ok'
+      Default = True
+      ModalResult = 1
+      TabOrder = 0
+      NumGlyphs = 2
+    end
+    object ButtonCancel: TBitBtn
+      Left = 8
+      Top = 40
+      Width = 89
+      Height = 25
+      Cancel = True
+      Caption = 'Cancel'
+      ModalResult = 2
+      TabOrder = 1
+    end
+  end
+end

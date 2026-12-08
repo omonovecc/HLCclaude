@@ -1,0 +1,11 @@
+Describe = Object file for Turbo8032
+Masks = *.obj
+Script =
+Translator = $ExeRelative(..\as\lnk.exe) -B$BaseDir $AbsObjectFiles -P$AbsTargetFileName -HCODE=hex$(EXTRA)
+ExecuteDir = translator
+Path =
+OutputExt = esi
+BeforeDelFiles =
+AfterDelFiles =
+Intermediate =
+HelpIndex =

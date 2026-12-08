@@ -1,0 +1,100 @@
+object ProjectInfoForm: TProjectInfoForm
+  Left = 24
+  Top = 52
+  Width = 745
+  Height = 368
+  Caption = 'Project information'
+  Color = clBtnFace
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  OldCreateOrder = True
+  Position = poScreenCenter
+  Scaled = False
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  PixelsPerInch = 96
+  TextHeight = 16
+  object PanelTree: TPanel
+    Left = 0
+    Top = 0
+    Width = 652
+    Height = 341
+    Align = alClient
+    BevelOuter = bvNone
+    TabOrder = 0
+    object ListItem: TListBox
+      Left = 0
+      Top = 0
+      Width = 652
+      Height = 341
+      Align = alClient
+      Ctl3D = True
+      Font.Charset = RUSSIAN_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'Courier'
+      Font.Style = []
+      ItemHeight = 13
+      ParentCtl3D = False
+      ParentFont = False
+      PopupMenu = PopupMenu1
+      Sorted = True
+      TabOrder = 0
+    end
+  end
+  object PanelButtons: TPanel
+    Left = 652
+    Top = 0
+    Width = 85
+    Height = 341
+    Align = alRight
+    BevelOuter = bvNone
+    TabOrder = 1
+    object ButtonClose: TButton
+      Left = 6
+      Top = 6
+      Width = 73
+      Height = 21
+      Caption = '&Close'
+      ModalResult = 1
+      TabOrder = 0
+      OnClick = ButtonCloseClick
+    end
+    object Button1: TButton
+      Left = 6
+      Top = 30
+      Width = 73
+      Height = 21
+      Caption = '&Update'
+      TabOrder = 1
+      OnClick = Button1Click
+    end
+    object Button2: TButton
+      Left = 6
+      Top = 54
+      Width = 73
+      Height = 21
+      Caption = 'Delete'
+      TabOrder = 2
+      OnClick = Button2Click
+    end
+  end
+  object PopupMenu1: TPopupMenu
+    AutoPopup = False
+    Left = 285
+    Top = 60
+    object Link1: TMenuItem
+      Caption = 'Link...'
+      ShortCut = 16460
+    end
+    object Root1: TMenuItem
+      Caption = 'Root'
+      ShortCut = 16466
+      OnClick = Root1Click
+    end
+  end
+end

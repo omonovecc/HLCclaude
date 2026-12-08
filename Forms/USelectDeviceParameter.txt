@@ -1,0 +1,72 @@
+object FormSelectDeviceParameter: TFormSelectDeviceParameter
+  Left = 252
+  Top = 119
+  Width = 390
+  Height = 266
+  Caption = 'Device parameters order'
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  Scaled = False
+  PixelsPerInch = 96
+  TextHeight = 16
+  object PanelButtons: TPanel
+    Left = 305
+    Top = 0
+    Width = 77
+    Height = 239
+    Align = alRight
+    BevelOuter = bvNone
+    TabOrder = 0
+    object ButtonOk: TButton
+      Left = 6
+      Top = 6
+      Width = 67
+      Height = 19
+      Caption = 'Ok'
+      Default = True
+      ModalResult = 1
+      TabOrder = 0
+    end
+    object ButtonCancel: TButton
+      Left = 6
+      Top = 30
+      Width = 67
+      Height = 19
+      Cancel = True
+      Caption = 'Cancel'
+      ModalResult = 2
+      TabOrder = 1
+    end
+    object ButtonUp: TButton
+      Left = 24
+      Top = 60
+      Width = 37
+      Height = 19
+      Caption = '&Up'
+      TabOrder = 2
+      OnClick = ButtonUpClick
+    end
+    object ButtonDown: TButton
+      Left = 24
+      Top = 80
+      Width = 37
+      Height = 18
+      Caption = '&Down'
+      TabOrder = 3
+      OnClick = ButtonDownClick
+    end
+  end
+  object ListBox: TListBox
+    Left = 0
+    Top = 0
+    Width = 305
+    Height = 239
+    Align = alClient
+    ItemHeight = 16
+    TabOrder = 1
+    OnDblClick = ListBoxDblClick
+  end
+end

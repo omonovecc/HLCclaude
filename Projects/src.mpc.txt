@@ -1,0 +1,15 @@
+unsigned __in __bits(8) in;
+
+unsigned __out __bits(3) out;
+
+void main()
+{
+    unsigned __bits(3) cnt = 0;
+    unsigned __bits(9) t = in;
+    while (t >= 7)
+    {
+        if ((t & 7) == 7) cnt++;
+        t >>= 1;
+    }
+    out = cnt;
+}

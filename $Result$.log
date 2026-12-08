@@ -1,0 +1,14 @@
+>Set Bonus=
+>Limit time "1000000"
+>Select test file "..\"
+>Include project "0\"
+!Неизвестное расширение файла
+>Select project ""
+>Run ""
+!Устройство "" не найдено
+>Reset
+>Exclude linked projects
+>Set ResultMessage=Выявлены все неверные схемы
+>Set Bonus=0
+>Set ResultMessage=Эталонная схема не смогла пройти тест
+>Goto "Final"

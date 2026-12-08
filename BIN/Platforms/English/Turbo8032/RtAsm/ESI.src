@@ -1,0 +1,11 @@
+Describe = Code in ESI for Turbo8032
+Masks = *.esi
+Script =
+Translator = $CopyToOutputFile
+ExecuteDir = project
+Path =
+OutputExt = esi
+BeforeDelFiles =
+AfterDelFiles =
+Intermediate =
+HelpIndex =

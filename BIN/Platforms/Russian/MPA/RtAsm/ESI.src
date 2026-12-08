@@ -1,0 +1,12 @@
+Describe = Код в формате ESI для MPA
+Masks = *.esi
+Script = 
+Translator = $CopyToOutputFile
+ExecuteDir = project
+Path = 
+OutputExt = esi
+BeforeDelFiles = 
+AfterDelFiles = 
+Intermediate =
+HelpIndex = 
+Icon = 

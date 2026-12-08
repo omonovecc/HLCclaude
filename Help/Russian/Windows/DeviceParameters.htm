@@ -1,0 +1,137 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<title>Окно параметров устройства</title>
+</head>
+
+<body background="fon.jpg">
+
+<p align="center"><b>Окно параметров устройства</b></p>
+
+<p align="center"><img src="DeviceParameters.png" border="0" alt=""></p>
+
+<p>Окно позволяет редактировать параметры
+устройства. Параметры позволяют изменить
+или уточнить работу модели устройства.
+Например для устройства генератор из проекта
+Standard можно указать частоту работы генератора,
+стартовое значение и др. параметры. Для	устройств
+являющихся процессорами в качестве параметров
+задаются программный проект, файл прошивки.
+
+<p>
+Каждый параметр имеет своё название, тип,
+внутренние данные, видимые данные, параметры и опции.
+Допускаются следующие значения типов:
+<ul>
+  <li>String - текстовая строка.</li>
+  <li>Number - число.</li>
+  <li>Time - время (число и масштаб).</li>
+  <li>Value - значение (число и система счисления)</li>
+  <li>Enumerate - перечисляемый тип (список
+    вариантов указывается в качестве
+    параметра).</li>
+  <li>Text - текст (несколько строк разделённым
+    кодами перевода строки).</li>
+  <li>Filename - строка (при редактировании этого
+    параметра открывается окно текстового
+    редактора).</li>
+  <li>Assembler - имя ассемблера (при компиляции происходит
+    компиляция файлов соответствующим ассемблером
+    из <a href="SAD.htm">окна настроек Stand Alone устройств</a>
+    и задаваемых в качестве параметров к устройству,
+    название которых заканчивается на &quot;,src&quot;;
+    например &quot;Code memory,src&quot;)</li>
+  <li>Logical - булевый тип (по сути, это перечисляемый тип
+  с предопределёнными параметрами False и True - Истина и Ложь)</li>
+  <li>External - внешний параметр (первая строка
+    параметров задаёт имя DLL файла, а вторая
+    имя процедуры; если первая строка пустая,
+    то система загрузит DLL файл указанный в качестве модели устройства)</li>
+</ul>
+Внутренние данные необходимы для сохранения дополнительных параметров редактора данного параметра,
+таких как расположение его настроек, размер окна редактора и др. Видимые параметры
+предназначены для отображения и изменения в редакторе параметров устройства и зависят от его типа:
+<ul>
+  <li>String - ASCII Z строка.</li>
+  <li>Number - DWORD.</li>
+  <li>Time - INT64.</li>
+  <li>Value - значение в виде строки в двоичной системе счисления.</li>
+  <li>Enumerate - DWORD, номер выбранного элемента из списка.</li>
+  <li>Text - ASCII Z строка.</li>
+  <li>Filename - ASCII Z строка..</li>
+  <li>Assembler - ASCII Z строка.</li>
+  <li>Logical - DWORD, номер выбранного элемента из списка.</li>
+  <li>External - произвольный формат, данные системой не обрабатываются.</li>
+</ul>
+</p>
+
+<p>При отсутствии необходимости указать
+параметр его можно сделать по умолчанию,
+для этого необходимо кликнуть левой
+кнопкой мыши над названием параметра. Если
+при этом держать нажатым клавишу Shift, то
+можно изменять параметр &quot;В меню&quot;, при
+включении которого можно редактировать
+значение параметра из локального меню
+устройства в подпункте &quot;Список
+параметров&quot;.</p>
+
+<p>
+Внешние параметры представляют собой процедуры, расположенные
+в DLL файлах. Если имя процедуры имеет название Prefix_Editor, где
+Prefix - это строка указанная в параметрах модели устройства, то
+данный параметр будет вызываться для редактирования при выборе
+пункта меню в редакторе корпуса &quot;Внешний редактор&quot;.</p>
+
+<p>
+Формат функции:<br>
+<small><b>
+type<br>
+  IExtParameter = interface(IUnknown)<br>
+    // Получить название текущего языка системы<br>
+    Function    GetLanguage : PChar; stdcall;<br>
+    // Получить название параметра<br>
+    Function    GetCaption : PChar; stdcall;<br>
+    // Изменить название параметра<br>
+    Procedure   SetCaption(S : PChar); stdcall;<br>
+    // Получить размер внутренних данных<br>
+    Function    GetDataSize : integer; stdcall;<br>
+    // Получить указатель на внутренние данные (ReadOnly)<br>
+    Function    GetData : pointer; stdcall;<br>
+    // Изменить значение внутренних данных<br>
+    Procedure   SetData(Ptr : pointer; Size : integer); stdcall;<br>
+    // Получить размер видимых данных<br>
+    Function    GetValueSize : integer; stdcall;<br>
+    // Получить указатель на видимые данные (ReadOnly)<br>
+    Function    GetValue : pointer; stdcall;<br>
+    // Изменить значение видимых данных<br>
+    Procedure   SetValue(Ptr : pointer; Size : integer); stdcall;<br>
+    // Получить параметры<br>
+    Function    GetTextParameters : PChar; stdcall;<br>
+    // Изменить параметры<br>
+    Procedure   SetTextParameters(S : PChar); stdcall;<br>
+    // Получить имя DLL файла<br>
+    Function    GetDLLPath : PChar; stdcall;<br>
+    // Получить имя файла проекта схемы<br>
+    Function    GetSchemeProjectPath : PChar; stdcall;<br>
+    <br>
+    // Прлучить доступ к конструктору корпуса<br>
+    Procedure   GetCorpus(Var P : ICorpus); stdcall;<br>
+    // Открыть окно помощи<br>
+    Procedure   StartHelp(FileName : PChar); stdcall;<br>
+    // Получить ID главного окна<br>
+    Function    GetMainHandle : integer;  stdcall;<br>
+    // Передать сообщение в систему<br>
+    Procedure   AddMessage(MT : integer; Text : PChar); stdcall;<br>
+    // Получить доступ к конструктору схемы<br>
+    function    GetOwnerScheme(var S : IScheme) : HResult; stdcall;<br>
+  end;<br>
+<br>
+  TInitExtParameterDesigner = procedure (EP : IExtParameter); stdcall;<br>
+</b>
+</small>
+
+</body>
+</html>

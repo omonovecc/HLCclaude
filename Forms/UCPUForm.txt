@@ -1,0 +1,85 @@
+object FormCPU: TFormCPU
+  Left = 245
+  Top = 112
+  Width = 348
+  Height = 275
+  HelpContext = 1
+  ActiveControl = ListBox
+  Caption = 'CPU'
+  Color = clBtnFace
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  HelpFile = 'Windows\SAD.htm'
+  OldCreateOrder = True
+  Position = poScreenCenter
+  Scaled = False
+  OnActivate = FormActivate
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnHelp = FormHelp
+  PixelsPerInch = 120
+  TextHeight = 16
+  object PanelButton: TPanel
+    Left = 246
+    Top = 0
+    Width = 94
+    Height = 242
+    Align = alRight
+    BevelOuter = bvNone
+    TabOrder = 0
+    object ButtonEdit: TButton
+      Left = 8
+      Top = 32
+      Width = 81
+      Height = 20
+      Caption = '&Edit...'
+      TabOrder = 1
+      OnClick = ButtonEditClick
+    end
+    object ButtonNew: TButton
+      Left = 8
+      Top = 8
+      Width = 81
+      Height = 20
+      Caption = '&New...'
+      TabOrder = 0
+      OnClick = ButtonNewClick
+    end
+    object ButtonClose: TButton
+      Left = 8
+      Top = 76
+      Width = 81
+      Height = 21
+      Caption = 'Close'
+      TabOrder = 2
+      OnClick = ButtonCloseClick
+    end
+  end
+  object PanelGlobal: TPanel
+    Left = 0
+    Top = 0
+    Width = 246
+    Height = 242
+    Align = alClient
+    BevelOuter = bvNone
+    TabOrder = 1
+    object ListBox: TListBox
+      Left = 0
+      Top = 0
+      Width = 246
+      Height = 240
+      Align = alClient
+      BorderStyle = bsNone
+      IntegralHeight = True
+      ItemHeight = 16
+      Sorted = True
+      Style = lbOwnerDrawFixed
+      TabOrder = 0
+      OnDblClick = ButtonEditClick
+      OnKeyDown = ListBoxKeyDown
+    end
+  end
+end

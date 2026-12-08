@@ -1,0 +1,11 @@
+Describe = Code in Intel HEX for Turbo8032
+Masks = *.hex
+Script =
+Translator = $CopyToOutputFile
+ExecuteDir = project
+Path =
+OutputExt = hex
+BeforeDelFiles =
+AfterDelFiles =
+Intermediate =
+HelpIndex =

@@ -1,0 +1,75 @@
+<HTML>
+<HEAD>
+<META http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<TITLE>Windowing</TITLE>
+</HEAD>
+<BODY LINK="#0000ff" VLINK="#800080" BGCOLOR="#ffffff">
+<B>
+<P align="justify"><A name="Main">Оконные функции</A></P></B>
+<DIR>
+<P align="justify"><IMG src="Image170.gif"></P>
+<P align="justify">Библиотека генераторов включает следующие функции для генерации оконных функций: Bartlett, семейство оконных функцй Blackman, оконная функция Хемминга, Hann, Kaiser.</P>
+<P align="justify">Генераторы выдают на выходе чисто оконные функции, которые получаются из общих формул при задании в качестве векторного аргумента, вектор тождественно равный единице.</P>
+<P align="justify">Если есть устройство, в котором необходимо различные входные сигналы умножать на одну и ту же оконную функцию лучше установить генератор чисто оконной функции, а затем использовать функции умножения двух сигналов: окна и исходного сигнала. Это позволит избежать многократных вычисления окна.</P>
+</DIR>
+<OL type="a">
+<P align="justify">
+	<LI><B><A name="WinBartlett">WinBartlett</A>
+<P></P></B>
+<P align="justify">Устройство <B>WinBartlett</B> генерирует сэмплы Bartlett (треугольного) окна, которое определено следующим образом:</P>
+<P align="justify"><IMG height="103" src="Image171.gif" width="333"></P>
+<P align="justify"></P>
+	<LI><B><A name="WinBlackman">WinBlackman</A>
+<P></P></B>
+</OL>
+<DIR>
+<P align="justify">Параметр: Alpha;</P>
+<P align="justify">Alpha- Параметр, связанный с Blackman уравнением работы окна.</P>
+<P align="justify">Генераторы из семейства оконных функций Blackman определены ниже.</P>
+</DIR>
+<OL>
+<P align="justify">
+	<LI><B>Blackman.</B> Для данного генератора задается параметр <B>Alpha.</B><IMG height="51" src="Image172.gif" width="573">
+<P></P><B>
+<P align="justify"></P>
+	<LI><A name="WinBlackmanStd">BlackmanStd<A>. 
+</B>Традиционное, стандартное <B>Blackman</B> окно. Этот генератор вызывает Blackman с величиной <B>Alpha</B> = <B>-0.16
+<P></P>
+<P align="justify"></P>
+	<LI><A name="WinBlackmanOpt">BlackmanOpt.<A> 
+</B>BlackmanOpt функция 
+  обеспечивает модифицированное окно, которое имеет смещение 30-dB/октаву т.к. 
+  вызывает Blackman с параметром Alpha_opt:
+<P></P></LI>
+</OL>
+<DIR>
+<P align="justify"><IMG height="108" src="Image173.gif" width="230"></P>
+<P align="justify">Для большого <B>N</B>, <B>Alpha_opt</B> сходится асимптотически к <B>Alpha_asym=-0.25</P>
+</DIR>
+<DIR>
+<P align="justify"><A name="WinHamming">WinHamming</A></P></B>
+<P align="justify">Устройство <B>WinHamming</B> генерирует сэмплы окна Хемминга, которое определено следующим образом:</P>
+<P align="justify"><IMG height="51" src="Image174.gif" width="373"></P>
+</DIR>
+<OL type="a">
+<P align="justify">
+	<LI><B><A name="WinHann">WinHann</A>
+<P></P></B>
+<P align="justify">Устройство <B>WinHann</B> генерирует сэмплы окна Hann, которое определено следующим образом:</P>
+<P align="justify"><IMG height="51" src="Image175.gif" width="351"></P>
+<P align="justify"></P>
+	<LI><B><A name="WinKaiser">WinKaiser</A></LI>
+</OL></B>
+<DIR>
+<P align="justify">Параметр: Beta;</P><B>
+<P align="justify">Beta</B> - Параметр, связанный с Kaiser 
+уравнением работы окна.</P>
+<P align="justify">Устройство <B>WinKaiser</B> генерирует сэмплы окна Kaiser, которое определено следующим образом:</P>
+<P align="justify"><IMG height="136" src="Image176.gif" width="488"></P>
+<P align="justify">Где <B>I<SUB>0</SUB>()</B> - модифицированная функция <B>Бесселя</B> нулевого порядка первого вида.</P>
+</DIR>
+<DIR>
+</DIR></LI>
+</OL>
+</BODY>
+</HTML>

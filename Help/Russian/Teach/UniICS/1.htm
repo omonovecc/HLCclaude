@@ -1,0 +1,46 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<meta http-equiv="Content-Language" content="ru">
+<meta name="GENERATOR" content="Microsoft FrontPage 4.0">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+<title>UniICS</title>
+</head>
+
+<body>
+<p align="left">Перед началом работы с UniICS
+необходимо построить загрузочный файл. Для
+этого можно воспользоваться
+специализированным скриптом. Для этого
+откройте окно редактора для устройства, на
+котором расположен корпус необходимого
+устройства. Вызовите локальное меню над ним
+и выберите пункт &quot;Скрипты\Remote UniICS compile&quot;.&nbsp;</p>
+<p align="left">Скрипт активизирует файл сценария,
+расположенный в каталоге &quot;Projects\uX\Testing\ruX.cld&quot;,
+с помощью которого происходит:</p>
+<ol>
+  <li>
+    <p align="left">подключение проекта &quot;Projects\uX\uX.prj&quot;;</li>
+  <li>
+    <p align="left">построение схемы UniICS, в которую
+    добавляется ваше устройство;</li>
+  <li>
+    <p align="left">генерируется VHDL описание в файл
+    &quot;Projects\uX\Testing\VHDL\uniics.vhd&quot;;</li>
+  <li>
+    <p align="left">вызывается параметр &quot;Remote Syntheses&quot;,
+    которые производит подключение к
+    удалённому серверу синтеза, передаёт
+    полученный VHDL файл и получает файл
+    прошивки (параметры удалённого сервера
+    находятся в файле &quot;Projects\uX\uX.ini&quot;).&nbsp;</li>
+</ol>
+<p align="left">Если сервер синтеза занят, то
+запрос будет поставлен в очередь и будет
+получено сообщение &quot;Server busy (N). Waiting...&quot;,
+где N - это порядковый номер в этой очереди.</p>
+
+</body>
+</html>

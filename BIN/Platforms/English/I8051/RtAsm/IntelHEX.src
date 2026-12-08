@@ -1,0 +1,11 @@
+Describe = Code in Intel HEX for I8051
+Masks = *.hex
+Script = Scripts\Hex.ccs
+Translator = $CopyToOutputFile
+ExecuteDir = project
+Path = 
+OutputExt = hex
+BeforeDelFiles = 
+AfterDelFiles = 
+Intermediate =
+HelpIndex = 

@@ -1,0 +1,90 @@
+object SelectLineForm: TSelectLineForm
+  Left = 278
+  Top = 187
+  Width = 506
+  Height = 345
+  BorderIcons = [biSystemMenu, biMaximize]
+  Caption = 'SelectLineForm'
+  Color = clBtnFace
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  OldCreateOrder = True
+  Position = poScreenCenter
+  Scaled = False
+  PixelsPerInch = 96
+  TextHeight = 16
+  object PanelButton: TPanel
+    Left = 401
+    Top = 0
+    Width = 97
+    Height = 316
+    Align = alRight
+    BevelOuter = bvNone
+    BorderWidth = 5
+    TabOrder = 0
+    object ButtonOk: TButton
+      Left = 10
+      Top = 12
+      Width = 79
+      Height = 25
+      Caption = 'O&k'
+      Default = True
+      ModalResult = 1
+      TabOrder = 0
+    end
+    object ButtonCancel: TButton
+      Left = 9
+      Top = 42
+      Width = 80
+      Height = 27
+      Cancel = True
+      Caption = 'Cancel'
+      ModalResult = 2
+      TabOrder = 1
+    end
+    object StaticHelp: TStaticText
+      Left = 5
+      Top = 79
+      Width = 87
+      Height = 232
+      Align = alBottom
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      AutoSize = False
+      Caption = 
+        'Click left mouse button and use Ctrl and Shift keys to select it' +
+        'ems'
+      Font.Charset = RUSSIAN_CHARSET
+      Font.Color = clBlue
+      Font.Height = -13
+      Font.Name = 'Tahoma'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 2
+    end
+  end
+  object ListView: TListView
+    Left = 0
+    Top = 0
+    Width = 401
+    Height = 316
+    Align = alClient
+    Columns = <
+      item
+        AutoSize = True
+        Caption = 'Caption'
+      end
+      item
+        AutoSize = True
+        Caption = 'Filename'
+      end>
+    TabOrder = 1
+    ViewStyle = vsReport
+  end
+  object ImageList1: TImageList
+    Left = 84
+    Top = 80
+  end
+end

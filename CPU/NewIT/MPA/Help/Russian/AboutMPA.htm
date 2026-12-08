@@ -1,0 +1,221 @@
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=windows-1251">
+<meta name=ProgId content=Word.Document>
+<meta name=Generator content="Microsoft Word 9">
+<meta name=Originator content="Microsoft Word 9">
+<link rel=File-List href="./AboutMPA.files/filelist.xml">
+<link rel=Edit-Time-Data href="./AboutMPA.files/editdata.mso">
+<link rel=OLE-Object-Data href="./AboutMPA.files/oledata.mso">
+<!--[if !mso]>
+<style>
+v\:* {behavior:url(#default#VML);}
+o\:* {behavior:url(#default#VML);}
+w\:* {behavior:url(#default#VML);}
+.shape {behavior:url(#default#VML);}
+</style>
+<![endif]-->
+<title>Краткая теория микропрограммных автоматов</title>
+<!--[if gte mso 9]><xml>
+ <o:DocumentProperties>
+  <o:Author>korshunov</o:Author>
+  <o:Template>Normal</o:Template>
+  <o:LastAuthor>korshunov</o:LastAuthor>
+  <o:Revision>1</o:Revision>
+  <o:TotalTime>1</o:TotalTime>
+  <o:Created>2001-02-12T11:46:00Z</o:Created>
+  <o:LastSaved>2001-02-12T11:47:00Z</o:LastSaved>
+  <o:Pages>2</o:Pages>
+  <o:Words>289</o:Words>
+  <o:Characters>1650</o:Characters>
+  <o:Company>ГГУ</o:Company>
+  <o:Lines>13</o:Lines>
+  <o:Paragraphs>3</o:Paragraphs>
+  <o:CharactersWithSpaces>2026</o:CharactersWithSpaces>
+  <o:Version>9.2812</o:Version>
+ </o:DocumentProperties>
+</xml><![endif]-->
+<style>
+<!--
+ /* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{mso-style-parent:"";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+p.MsoBodyText2, li.MsoBodyText2, div.MsoBodyText2
+	{margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:center;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	mso-ansi-language:EN-US;
+	font-weight:bold;
+	mso-bidi-font-weight:normal;}
+@page Section1
+	{size:595.3pt 841.9pt;
+	margin:2.0cm 42.5pt 2.0cm 3.0cm;
+	mso-header-margin:35.4pt;
+	mso-footer-margin:35.4pt;
+	mso-paper-source:0;}
+div.Section1
+	{page:Section1;}
+-->
+</style>
+</head>
+
+<body lang=RU style='tab-interval:35.4pt'>
+
+<div class=Section1>
+
+<p class=MsoBodyText2 align=left style='text-align:left'><span
+style='font-size:11.0pt;mso-bidi-font-size:10.0pt;mso-ansi-language:RU'>Краткая
+теория микропрограммных автоматов<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-size:11.0pt;
+mso-bidi-font-size:12.0pt'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-size:11.0pt;
+mso-bidi-font-size:12.0pt'><span style="mso-spacerun: yes">     </span>В общем
+виде микропрограммный автомат (МПА) представляет собой управляющую систему с
+обратной связью. В простейшем виде МПА делится на две взаимодействующие части -
+Управляющий Автомат (УА) и Операционный Автомат (ОА), которые, взаимодействуя
+друг с другом, реализуют определенный алгоритм (рис.1).<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+
+<p class=MsoNormal style='text-align:justify'><!--[if gte vml 1]><v:shapetype
+ id="_x0000_t75" coordsize="21600,21600" o:spt="75" o:preferrelative="t"
+ path="m@4@5l@4@11@9@11@9@5xe" filled="f" stroked="f">
+ <v:stroke joinstyle="miter"/>
+ <v:formulas>
+  <v:f eqn="if lineDrawn pixelLineWidth 0"/>
+  <v:f eqn="sum @0 1 0"/>
+  <v:f eqn="sum 0 0 @1"/>
+  <v:f eqn="prod @2 1 2"/>
+  <v:f eqn="prod @3 21600 pixelWidth"/>
+  <v:f eqn="prod @3 21600 pixelHeight"/>
+  <v:f eqn="sum @0 0 1"/>
+  <v:f eqn="prod @6 1 2"/>
+  <v:f eqn="prod @7 21600 pixelWidth"/>
+  <v:f eqn="sum @8 21600 0"/>
+  <v:f eqn="prod @7 21600 pixelHeight"/>
+  <v:f eqn="sum @10 21600 0"/>
+ </v:formulas>
+ <v:path o:extrusionok="f" gradientshapeok="t" o:connecttype="rect"/>
+ <o:lock v:ext="edit" aspectratio="t"/>
+</v:shapetype><v:shape id="_x0000_i1026" type="#_x0000_t75" style='width:270pt;
+ height:179.25pt' o:ole="">
+ <v:imagedata src="./AboutMPA.files/image001.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=360 height=239
+src="./AboutMPA.files/image002.gif" v:shapes="_x0000_i1026"><![endif]><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Word.Document.8" ShapeID="_x0000_i1026"
+  DrawAspect="Content" ObjectID="_1043490780">
+ </o:OLEObject>
+</xml><![endif]--><span lang=EN-US style='mso-ansi-language:EN-US'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style="mso-spacerun:
+yes"> </span>Рис. 1 Общая схема микропрограммного автомата:</p>
+
+<p class=MsoNormal style='text-align:justify'><span style="mso-spacerun:
+yes"> </span><span style="mso-spacerun: yes">  </span>Xi<span
+style="mso-spacerun: yes">                  </span>- микроусловия;</p>
+
+<p class=MsoNormal style='text-align:justify'><span style="mso-spacerun:
+yes">   </span>Yi<span style="mso-spacerun: yes">                  </span>-
+микрооперации;</p>
+
+<p class=MsoNormal style='text-align:justify'><span style="mso-spacerun:
+yes">   </span>DATA_IN<span style="mso-spacerun: yes">     </span>- входные
+данные;</p>
+
+<p class=MsoNormal style='text-align:justify'><span style="mso-spacerun:
+yes">   </span>DATA_OUT - выходные данные;</p>
+
+<p class=MsoNormal style='text-align:justify'><span style="mso-spacerun:
+yes">   </span>CTRL_IN<span style="mso-spacerun: yes">      </span>- входные
+управляющие сигналы;</p>
+
+<p class=MsoNormal style='text-align:justify'><span style="mso-spacerun:
+yes">   </span>CTRL_OUT<span style="mso-spacerun: yes">  </span>- выходные
+управляющие сигналы;</p>
+
+<p class=MsoNormal style='text-align:justify'><span style="mso-spacerun:
+yes">   </span>clk<span style="mso-spacerun: yes">  </span><span
+style="mso-spacerun: yes">               </span>- тактовый импульс.</p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-size:11.0pt;
+mso-bidi-font-size:12.0pt'>УА представляет собой конечный автомат (рис.2):<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+
+<p class=MsoNormal style='text-align:justify'><!--[if gte vml 1]><v:shape id="_x0000_i1025"
+ type="#_x0000_t75" style='width:348pt;height:228.75pt' o:ole="">
+ <v:imagedata src="./AboutMPA.files/image003.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=464 height=305
+src="./AboutMPA.files/image004.gif" v:shapes="_x0000_i1025"><![endif]><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Word.Document.8" ShapeID="_x0000_i1025"
+  DrawAspect="Content" ObjectID="_1043490781">
+ </o:OLEObject>
+</xml><![endif]--></p>
+
+<p class=MsoNormal style='text-align:justify'>Рис. 2 Схема упраляющего автомата:<o:p></o:p></p>
+
+<p class=MsoNormal style='text-align:justify'><span style="mso-spacerun:
+yes">   </span>RG - регистр состояний</p>
+
+<p class=MsoNormal style='text-align:justify'><span style="mso-spacerun:
+yes">   </span>Combinatirial Circuit 1 формирует следующее состояние УА;</p>
+
+<p class=MsoNormal style='text-align:justify'><span style="mso-spacerun:
+yes">   </span>Combinatirial Circuit 2 формирует Yi - разрешения микроопераций.</p>
+
+<p class=MsoNormal style='text-align:justify'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-size:11.0pt;
+mso-bidi-font-size:12.0pt'><span style="mso-spacerun: yes">    </span><span
+style="mso-spacerun: yes"> </span>В зависимости от полученных микроусловий Xi и
+текущего состояния Управляющий Автомат принимает свое следующее состояние;<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-size:11.0pt;
+mso-bidi-font-size:12.0pt'><span style="mso-spacerun: yes">    </span>В каждом
+состоянии Управляющий Автомат выдает операционному автомату сигналы Yi –
+разрешения определенных в данном состоянии микроопераций.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-size:11.0pt;
+mso-bidi-font-size:12.0pt'><span style="mso-spacerun: yes">    </span>ОА – <span
+style="mso-spacerun: yes"> </span>это комбинационная схема со своими
+внутренними регистрами и внешними линиями данных . Алгоритм работы<span
+style="mso-spacerun: yes">  </span>Операционного автомата:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-size:11.0pt;
+mso-bidi-font-size:12.0pt'>в зависимости от полученных сигналов Yi, ОА
+совершает микрооперации (различные действия над регистрами, ввод и вывод на
+внешние контакты), <span style="mso-spacerun: yes"> </span>формирует
+микроусловия Xi, по которым УА принимает свое следующее состояние.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-size:11.0pt;
+mso-bidi-font-size:12.0pt'><span style="mso-spacerun: yes">     </span>Работа
+схемы происходит синхронно – по переднему фронту импульса срабатывает
+Управляющий Автомат, а по заднему - Операционный.<span style="mso-spacerun:
+yes">    </span>Продолжительность тактового импульса определяется таким
+образом, чтобы успела сработать самая длинная по времени микрооперация ОА или
+самый длинный переход в УА, плюс время, необходимое для установки новых условий
+над новым значением регистров в ОА или УА соответственно.<o:p></o:p></span></p>
+
+<p class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+
+</div>
+
+</body>
+
+</html>

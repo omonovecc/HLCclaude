@@ -1,0 +1,59 @@
+object MessageWindow: TMessageWindow
+  Left = 647
+  Top = 293
+  Width = 714
+  Height = 218
+  HelpContext = 1
+  Caption = 'Message'
+  Color = clBtnFace
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  HelpFile = 'Windows\Message.htm'
+  OldCreateOrder = True
+  Scaled = False
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnHelp = FormHelp
+  PixelsPerInch = 96
+  TextHeight = 16
+  object MessageList: TListBox
+    Left = 0
+    Top = 0
+    Width = 698
+    Height = 164
+    Align = alClient
+    Ctl3D = True
+    ExtendedSelect = False
+    Font.Charset = RUSSIAN_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -20
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ItemHeight = 24
+    ParentCtl3D = False
+    ParentFont = False
+    Sorted = True
+    TabOrder = 0
+    OnDblClick = MessageListDblClick
+  end
+  object StatusBar: TStatusBar
+    Left = 0
+    Top = 164
+    Width = 698
+    Height = 16
+    Panels = <
+      item
+        Width = 170
+      end
+      item
+        Width = 170
+      end
+      item
+        Width = 170
+      end>
+    SimplePanel = False
+  end
+end

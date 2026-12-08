@@ -1,0 +1,1107 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1251">
+<META NAME="Generator" CONTENT="Microsoft Word 97">
+<TITLE>2</TITLE>
+</HEAD>
+<BODY>
+
+<B><I><FONT FACE="Times New Roman"><P ALIGN="CENTER">Язык микропрограммирования MPDL.</P>
+</B></I>
+
+<P><A href="#Intro">Введение.</A>
+<BR><A href="#Base">Базовые конструкции.</A>
+<BR><A href="#Struct">Структура программы на языке MPDL.</A>
+<BR><A href="#Test">Тестирование - проверка корректности алгоритма.</A>
+<BR><A href="#Command">Команды языка MPDL.</A>
+<DIR><I>
+<BR><A href="#Operand">Очередность операндов.</A>
+<BR><a href="#Adres">Способы адресации.</a>
+<BR><a href="#Directive">Дерективы.</a>
+<BR><a href="#Common">Команды общего назначения.</a>
+<BR><a href="#Arithmetic">Арифметические команды.</a>
+<BR><a href="#Logic">Логические команды.</a>
+<BR><a href="#Shift">Команды сдвигов.</a>
+<BR><a href="#DoubleShift">Команды двойных сдвигов.</a>
+<BR><a href="#Jumps">Переходы.</a>
+</DIR></I>
+
+
+
+<B><P ALIGN="CENTER"><A NAME="Intro">Введение.</A></P></B>
+<P ALIGN="JUSTIFY">Язык описания алгоритма  функционирования  микропрограммных автоматов -- Micro Program Discription  Language  (MPDL) разработан в Университете Гомеля зимой 1994/1995 гг.</P>
+<P ALIGN="JUSTIFY">Язык предоставляет хорошие возможности  для  описания  и отладки  алгоритмов  функционирования  цифровых   устройств. Принципы написания программ  на  Micro  Program  Discription Language во многом близки к ассемблеру процессора i8086, что делает несложным его использование пользователями  различной степени подготовки. Язык </FONT>M<FONT FACE="Times New Roman">PDL предлагается в качестве дополнительного средства проектирования высокого уровня к  системам автоматизированного  проектирования  специализированных цифровых устройств. Давая возможность описывать алгоритм путем программирования, а не работая с логическими  вентилями, число которых может стать  катастрофическим  при  реализации сложных проектов, применение языка позволяет существенно ускорить процесс проектирования  и  отладки  цифровых  схем  с программно-реализуемой логикой.</P>
+
+
+<B><P ALIGN="CENTER"><A NAME="Base">Базовые конструкции.</A></P></B>
+<P ALIGN="JUSTIFY">Алфавит допустимых символов в MPDL включает в себя  прописные и строчные буквы латинского алфавита (они  не  различаются), цифры, непечатаемые знаки, такие, как пробел, табуляция, возврат каретки, перевод строки, и специальные символы:</P></DIR>
+<UL>
+<P ALIGN="JUSTIFY"><LI>[  ]&#9;&#9;-- используются в адресации регистровых битов</LI></P>
+<P ALIGN="JUSTIFY"><LI>;&#9;&#9;-- указывает на поле комментария</LI></P>
+<P ALIGN="JUSTIFY"><LI>LF, CR&#9;-- ограничитель операторов языка</LI></P>
+<P ALIGN="JUSTIFY"><LI>,&#9;&#9;-- разделитель операндов</LI></P>
+<P ALIGN="JUSTIFY"><LI>пробел&#9;-- разделитель полей оператора</LI></P>
+<P ALIGN="JUSTIFY"><LI>@, _&#9;&#9;-- используются для формирования имен</LI></P></UL>
+<P ALIGN="JUSTIFY">Базовым (минимальным) элементом программы является  лексема, состоящая из нескольких  символов.  Лексема  представляет собой имя, отличающееся от всех остальных имен  первыми 31 символами, остальные символы игнорируются.</P>
+<P ALIGN="JUSTIFY">Язык является не чувствительным к регистру букв в  идентификаторах, т.е. 'MyReg' и 'myreG' являются одним и тем  же идентификатором.</P>
+<P ALIGN="JUSTIFY">Имена могут быть: регистров, контактов, метки,  символическое имя константы, имя подпрограммы. Не  допускается  использование зарезервированных имен.</P>
+<P ALIGN="JUSTIFY">Исходный модуль программы на языке МПА представляет  собой последовательность операторов языка, занимающих  по  одной строке (иначе говоря, разграниченных символами CR, LF).</P>
+<P ALIGN="JUSTIFY">Исполняемые операторы транслируются в описание схемы МПА и всегда содержат мнемонику команды, а также до трех операндов. Неисполняемые операторы (директивы)  предназначены  для распределения памяти, описания процедур (подпрограмм),  формирования констант.</P>
+<P ALIGN="JUSTIFY">Общий формат команды языка МПА:</P></FONT>
+<TABLE BORDER CELLSPACING=1 CELLPADDING=9 WIDTH=738>
+<TR><TD WIDTH="25%" VALIGN="TOP">
+<P ALIGN="JUSTIFY">LABEL1:</TD>
+<TD WIDTH="25%" VALIGN="TOP">
+<P ALIGN="JUSTIFY">MOV</TD>
+<TD WIDTH="25%" VALIGN="TOP">
+<P ALIGN="JUSTIFY">DC,C</TD>
+<TD WIDTH="25%" VALIGN="TOP">
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">; загрузка</FONT></TD>
+</TR>
+<TR><TD WIDTH="25%" VALIGN="TOP">
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Поле меток</FONT></TD>
+<TD WIDTH="25%" VALIGN="TOP">
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Поле кода операции</FONT></TD>
+<TD WIDTH="25%" VALIGN="TOP">
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Поле операндов</FONT></TD>
+<TD WIDTH="25%" VALIGN="TOP">
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Поле комментариев</FONT></TD>
+</TR>
+</TABLE>
+<P ALIGN="JUSTIFY"></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Метка - определяемый пользователем идентификатор,  соответствующий команде, у которой она появляется.</P>
+<P ALIGN="JUSTIFY">Все команды имеют мнемонику, которая является зарезервированным именем. Наличие операндов зависит от команды. В качестве операндов могут использоваться символы  и  константы. Поле операндов ограничивается точкой с запятой  либо  символом CR. В случае нескольких операндов они разделяются  запятой. Поле комментариев может</FONT> <FONT FACE="Times New Roman">содержать любой набор символов, наличие его не обязательно. Признак начала комментария – “;” (точка с запятой). Язык воспринимает числа в четырех  системах счисления. Каждая из них  определяется  буквой,  которая следует за числом:</P>
+<UL>
+<P ALIGN="JUSTIFY"><LI>B или b - двоичное</LI></P>
+<P ALIGN="JUSTIFY"><LI>O или o - восьмеричное</LI></P>
+<P ALIGN="JUSTIFY"><LI>D или d - десятичное</LI></P>
+<P ALIGN="JUSTIFY"><LI>H или h - шестнадцатеричное</LI></P></UL>
+<P ALIGN="JUSTIFY">Суффикс десятичного числа может быть опущен - все  числа по умолчанию считаются десятичными.  Если  шестнадцатеричное число начинается с буквы, то перед ним ставится 0 (ноль).</P>
+<P ALIGN="JUSTIFY">Операнд - символическое имя регистра или константы. Имена регистров и констант должны быть определены с помощью директив объявления.</P>
+<P ALIGN="JUSTIFY">Операнд может содержать до 31 символа.  Первым  символом могут быть @,_ или любая буква латинского  алфавита  в  верхнем или нижнем регистре. Остальные символы -  любые  латинские буквы, цифры, @, _, [, ].</P>
+</FONT><P ALIGN="JUSTIFY">&nbsp;</P>
+
+
+<B><FONT FACE="Times New Roman"><P ALIGN="CENTER"><A NAME="Struct">Структура программы на языке MPDL.</A></P></B>
+<FONT FACE="Times New Roman"><P>Микропрограмма должна быть организована следующим образом:</P>
+
+<UL>
+<LI>в начале файла идут  директивы  описания     внешних контактов и внутренних регистров,  используемых     в микропрограмме;</LI>
+<LI>затем следует  раздел тестов микропрограммы, эта часть может быть опущена;</LI>
+<LI>далее следует собственно микропрограмма, заканчивающаяся ключевым словом END;</LI>
+<LI>в конце файла описываются процедуры с помощью директив: PROC name - начало процедуры и ENDP - окончание процедуры.</LI></UL>
+
+</FONT><DIR>
+
+<FONT FACE="Times New Roman"><P>Пример:</P>
+</FONT></DIR>
+
+<P>&#9;&#9;&#9;&#9;&#9;; <FONT FACE="Times New Roman">Описание регистров и контактов</P>
+</FONT><P>X&#9;&#9;contIn&#9;&#9;<FONT FACE="Times New Roman">8&#9;&#9;&#9;; объявление контактов</P>
+</FONT><P>Y&#9;&#9;contIn&#9;&#9;3</P>
+<P>G&#9;&#9;contOut&#9;1</P>
+<P>Rx&#9;&#9;reg&#9;&#9;<FONT FACE="Times New Roman">&#9;8&#9;&#9;&#9;; объявление регистров</P>
+</FONT><P>Ry&#9;&#9;reg&#9;&#9;&#9;3</P>
+<DIR>
+<DIR>
+<DIR>
+<DIR>
+<DIR>
+<DIR>
+
+<FONT FACE="Times New Roman"><P>&#9;&#9;&#9;&#9;; раздел тестов</P></DIR>
+</DIR>
+</DIR>
+</DIR>
+
+</FONT><P>nop&#9;;$S x=011000000b&#9;<FONT FACE="Times New Roman">; задание входных воздействий</P>
+</FONT><P>tcall prcd&#9;&#9;&#9;&#9;&#9;<FONT FACE="Times New Roman">&#9;; вызов микропрограммы для обработки</P>
+</FONT><P>nop&#9;&#9;&#9;&#9;<FONT FACE="Times New Roman">&#9;&#9;&#9;; входных данных</P>
+</FONT><P>nop&#9;;<FONT FACE="Times New Roman">$T Y=6&#9;&#9;&#9;&#9;; сравнение выхода с эталоном</P>
+</FONT></DIR>
+</DIR>
+
+<P>prcd: &#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;<FONT FACE="Times New Roman">; начало микропрограммы</P><DIR>
+<DIR>
+
+</FONT><P>mov&#9;x,rx</P>
+<P>clr&#9;&#9;ry</P>
+<P>clr&#9;&#9;g</P></DIR>
+
+<P>ml: jnz&#9;&#9;rx[0],g1</P><DIR>
+
+<P>shr          rx</P>
+<P>inc          ry</P>
+<P>jnz&#9;&#9;ry,ml</P>
+<P>jmp&#9;&#9;e</P></DIR>
+
+<P>g1: set &#9;&#9;g</P>
+<P>e:&#9;  mov&#9;&#9;ry,y</P>
+<P>end&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;<FONT FACE="Times New Roman">; окончание микропрограммы</P>
+</FONT>
+<P>&nbsp;</P></DIR>
+
+
+<B><FONT FACE="Times New Roman"><P ALIGN="CENTER"><A NAME="Test">Тестирование – проверка корректности алгоритма.</A></P></B>
+<FONT FACE="Times New Roman"><P>Раздел тестов должен начинаться ключевым словом TEST. Далее возможно использование следующих команд:</P>
+<P>;$S&#9;&#9;-- Store: присвоить значение;</P>
+<P>;$T&#9;&#9;-- Test: протестировать (сравнить со значением);</P>
+<P>tcall&#9;-- вызвать микропрограмму;</P>
+<P>nop&#9;-- эта команда является 'пустой', по ней ничего не происходит;</P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY">Теневая команда $S</P>
+</B></FONT><FONT FACE="Times New Roman"><P>Формат:</P><DIR>
+
+</FONT><P>nop&#9;;$S &lt;name&gt; = &lt;value&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P>Присвоить значение &lt;value&gt; регистру или контакту.</P>
+<P>&lt;name&gt; -- идентификатор, определяющий регистр или внешние контакты (должен быть определен в разделе микропрограммы)</P>
+<P>&lt;value&gt;- присваиваемое значение</P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY">Теневая команда $T</P>
+</B></FONT><FONT FACE="Times New Roman"><P>Формат:</P><DIR>
+
+</FONT><P>nop&#9;;$T &lt;name&gt; = &lt;value&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P>Проверка на равенство.</P>
+<P>&lt;name&gt; - идентификатор, определяющий регистр или внешние контакты (должен быть определен в разделе микропрограммы)</P>
+<P>&lt;value&gt; - проверяемое значение</P></FONT>
+
+<B><P ALIGN="CENTER"><A NAME="Command">Команды языка MPDL.</A></P></B>
+<B><P ALIGN="JUSTIFY"><a name="Operand">Очередность операндов.</a></P>
+</B><P ALIGN="JUSTIFY">В языке определены два  способа  очередности  операндов. Основным является следующий способ: в командах,  формирующих результат, операнд-приемник результата находится на  последней позиции, например:</P><DIR>
+<P ALIGN="JUSTIFY">ADD&#9;A,B,A&#9;; A = A + B ,&#9;B не изменяются;</P>
+<P ALIGN="JUSTIFY">SUB&#9;A,B,C&#9;; C = A - B ,&#9;A и B не изменяются;</P>
+<P ALIGN="JUSTIFY">NEG&#9;A,B&#9;; B = -A,&#9;&#9;A не изменяется;</P></DIR>
+<P ALIGN="JUSTIFY">Исключением является команда MOV, где приемник – всегда первый операнд:</P><DIR>
+<P ALIGN="JUSTIFY">MOV&#9;A,B&#9;; A = B,&#9;&#9;B не изменяется;</P></DIR>
+<P ALIGN="JUSTIFY">Однако, если приемником результата является один из операндов, участвующих в операции, то допустимо опустить явное указание приемника результата, и тогда приемником  будет  считаться  первый операнд:</P><DIR>
+<P ALIGN="JUSTIFY">ADD&#9;A,B&#9;; аналогично "ADD A,B,A", однако немного короче;</P>
+<P ALIGN="JUSTIFY">NEG&#9;B&#9;&#9;; то же что "NEG B,B";</P>
+</FONT><P ALIGN="JUSTIFY">MOV&#9;A,B&#9;; A = B;</P></DIR>
+
+<B><FONT FACE="Times New Roman"><P ALIGN="JUSTIFY"><a name="Adres">Способы адресации</a></P></B>
+<FONT FACE="Times New Roman"><P>Операнды в командах могут иметь вид:</P>
+<OL>
+
+<LI>просто имя объявленного регистра или контакта,  например:  </LI>
+<P>not a&#9;; инвертировать регистр</FONT> a</P>
+<FONT FACE="Times New Roman">
+<LI>имя регистра или контакта с явным  указанием  номера бита, причем нумерация битов идет справа налево, т.е. младший бит имеет номер 0 и находится справа, например:</LI>
+<P>not a[0]&#9;; инвертировать младший бит регистра a</P>
+<LI>имя регистра или  контакта  с  явным  указанием  начального бита и  количества  битов участвующих в операции, например: </LI>
+
+</FONT><P>not a[2] <FONT FACE="Times New Roman">: 4&#9;; в операции участвуют биты : 2, 3, 4, 5</P></DIR>
+<P>Очевидно, что при данном способе  адресации  операнд должен умещаться в объявленном регистре.</P>
+<LI>имя массива с явным указанием индекса, например:
+<P>not Array[i]; инертировать i-ую ячейку массива</P>
+<P>
+</FONT></DIR>
+</DIR>
+</OL>
+
+<B><P ALIGN="JUSTIFY"><a name="Directive">Директивы.</a></P></B>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY"><a name="reg">Директива REG - объявление внутреннего регистра</a></P><DIR>
+
+<P ALIGN="JUSTIFY">Формат: </P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">&lt;name&gt;  reg  &lt;num&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Директива объявления внутренней памяти.</P>
+<P ALIGN="JUSTIFY">&lt;name&gt; - имя объявляемого регистра,</P>
+<P ALIGN="JUSTIFY">&lt;num&gt;  - его размерность в битах.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY"><a name="reg">Директива ARR - объявление массива регистров</a></P><DIR>
+
+<P ALIGN="JUSTIFY">Формат: </P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">&lt;name&gt;  ARR  &lt;[num]:size&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Директива объявления массива.</P>
+<P ALIGN="JUSTIFY">&lt;name&gt; - имя объявляемого массива,</P>
+<P ALIGN="JUSTIFY">&lt;num&gt;  - количество ячеек в массиве</P>
+<P ALIGN="JUSTIFY">&lt;size&gt;  - размерность одной ячейки в битах</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a ARR [8]:16</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY"><a name="flag">Директива FLAG - объявление внутреннего  регистра размерностью  в 1 бит</a></P><DIR>
+
+<P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">&lt;name&gt;  flag</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Директива объявления памяти.</P>
+<P ALIGN="JUSTIFY">&lt;name&gt; - имя объявляемого регистра размерности в 1 бит.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a flag</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY"><a name="reg">Директивы CONTIN, CONTOUT - объявление внешних контактов</a></P><DIR>
+
+<P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+<P ALIGN="JUSTIFY">&lt;name&gt;  contIn  &lt;num&gt;</P>
+<P ALIGN="JUSTIFY">&lt;name&gt;  contOut  &lt;num&gt;</P></DIR></DIR>
+
+<P ALIGN="JUSTIFY">Директива объявления внешних контактов.</P>
+<P ALIGN="JUSTIFY">&lt;name&gt; - имя группы контактов,</P>
+<P ALIGN="JUSTIFY">&lt;num&gt;  - количество контактов в группе.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+<P ALIGN="JUSTIFY">da  contIn   8</P>
+<P ALIGN="JUSTIFY">db  contOut  8</P>
+
+<P ALIGN="JUSTIFY">Директива PROC</P><DIR>
+
+<P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">&lt;proc_name&gt;  proc</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Объявление  начала тела процедуры.</P></DIR>
+
+<P ALIGN="JUSTIFY">Директива ENDP</P><DIR>
+
+<P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">&lt;proc_name&gt;  endp</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Объявление конца тела процедуры.</P></DIR>
+
+<B><P ALIGN="JUSTIFY"><a name="Common">Команды общего назначения.</a></P>
+</B><P ALIGN="JUSTIFY">Команда CALL</P><DIR>
+
+<P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">call &lt;proc_name&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Вызов процедуры.</P></DIR>
+
+<P ALIGN="JUSTIFY">Команда RET</P><DIR>
+
+<P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">ret</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Возврат из процедуры.</P></DIR>
+
+<P ALIGN="JUSTIFY"><a name="mov">Команда MOV</a></P><DIR>
+
+<P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">mov &lt;dst&gt;, &lt;src&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Переместить бит или регистр.</P>
+<P ALIGN="JUSTIFY">Команда также употребляется для загрузки/выгрузки на внешние контакты.</P></DIR>
+
+<P ALIGN="JUSTIFY"><a name="clr">Команда CLR</a></P><DIR>
+
+<P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">clr  &lt;dst&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Очистить бит или регистр (обнулить).</P></DIR>
+
+<P ALIGN="JUSTIFY"><a name="set">Команда SET</a></P><DIR>
+
+<P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">set &lt;dst&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Установка бита или регистра в 1.</P></DIR>
+
+<P ALIGN="JUSTIFY"><a name="nop">Команда NOP</a></P><DIR>
+
+<P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">nop</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Команда, по которой ничего не делается, не имеет операндов.</P></DIR>
+
+<B><P ALIGN="JUSTIFY"><a name="Arithmetic">Арифметические команды.</a></P>
+</B><P ALIGN="JUSTIFY">Формат: в операциях, где участвуют два регистра (ADD, ADC, SUB, SBB) если употребляется двухоперандный формат, то результат  заносится в первый операнд, если трехоперандный -- то результат помещается в третий   операнд. Возможно указание числовой константы в поле источника.</P>
+</FONT><P ALIGN="JUSTIFY"><a name="add">ADD.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">add  &lt;src_1&gt;, &lt;src_2&gt;, &lt;dst&gt;</P>
+<P ALIGN="JUSTIFY">add  &lt;dst&gt;,   &lt;src&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Сложить  регистры. Если был перенос, то устанавливается флаг CF. Все операнды должны быть одинакового размера.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">c reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">add a, b, c ; с = a + b</P>
+</FONT><P ALIGN="JUSTIFY">add a, b    ; a = a + b</P>
+<P ALIGN="JUSTIFY"><a name="adc">ADC.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">adc  &lt;src_1&gt;, &lt;src_2&gt;, &lt;dst&gt;</P>
+<P ALIGN="JUSTIFY">adc  &lt;dst&gt;,   &lt;src&gt;</P>
+<P ALIGN="JUSTIFY">adc  &lt;dst&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Сложить  регистры с переносом. В однооперандной форме регистр складывается с флагом CF, например:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">c reg 8</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">adс a, b, c ;  с = a + b + CF</P>
+</FONT><P ALIGN="JUSTIFY">adc a, b    ;  a = a + b + CF</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">adс c       ;  с = c + CF  - эквивалентно a</FONT>dd c, CF</P>
+<P ALIGN="JUSTIFY">&nbsp;</P>
+<P ALIGN="JUSTIFY"><a name="inc">INC.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">inc  &lt;src&gt;,&lt;dst&gt;</P>
+<P ALIGN="JUSTIFY">inc  &lt;dst&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Инкремент  регистра. При этой команде устанавливается внутренний  флаг переноса CF (если  был перенос) .</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">inc a,b   ;b=++a</P>
+<P ALIGN="JUSTIFY">inc b     ;++b</P>
+<P ALIGN="JUSTIFY"><a name="dec">DEC.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">dec  &lt;dst&gt;</P>
+<P ALIGN="JUSTIFY">dec  &lt;src&gt;,&lt;dst&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Декремент  регистра ( сложение с -1 ). CF не устанавливается.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">dec a,b ;b=--a</P>
+<P ALIGN="JUSTIFY">dec b   ;--b</P>
+<P ALIGN="JUSTIFY"><a name="neg">NEG.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">neg  &lt;dst&gt;</P>
+<P ALIGN="JUSTIFY">neg  &lt;src&gt;, &lt;dst&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Умножить на -1 регистр. В двухоперандной форме записи операция совершается над первым операндом , результат заносится во второй операнд.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">neg a, b ; b = -a</P>
+<P ALIGN="JUSTIFY">neg a    ; a = -a</P>
+<P ALIGN="JUSTIFY">&nbsp;</P>
+<P ALIGN="JUSTIFY"><a name="sub">SUB.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">sub  &lt;src_1&gt;, &lt;src_2&gt;, &lt;dst&gt;</P>
+<P ALIGN="JUSTIFY">sub&#9; &lt;dst&gt;,   &lt;src&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Вычесть  регистры. Все операнды должны быть одинакового размера.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">c reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">sub a, b, c ; с = a - b</P>
+</FONT><P ALIGN="JUSTIFY">sub a, b    ; a = a - b</P>
+<P ALIGN="JUSTIFY">&nbsp;</P>
+
+<P ALIGN="JUSTIFY"><a name="sbb">SBB.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">sbb  &lt;src_1&gt;, &lt;src_2&gt;, &lt;dst&gt;</P>
+<P ALIGN="JUSTIFY">sbb  &lt;dst&gt;,   &lt;src&gt;</P>
+<P ALIGN="JUSTIFY">sbb  &lt;src&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Вычесть регистры и от результата отнять CF. Все операнды должны быть одинакового размера.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">c reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">sbb a, b, c ; с = a - b - CF</P>
+</FONT><P ALIGN="JUSTIFY">sbb a, b    ; a = a - b - CF</P>
+<P ALIGN="JUSTIFY">sbb a       ; a = a - CF</P>
+<P ALIGN="JUSTIFY">&nbsp;</P>
+
+<P ALIGN="JUSTIFY"><a name="mul">MUL.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">MUL  &lt;src_1&gt;, &lt;src_2&gt;, &lt;dst&gt;</P>
+</DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Умножить регистры. Размер операнда-приемника должен быть в два раза больше, чем размер операндов-источников.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">c reg 16</P>
+<P ALIGN="JUSTIFY">...</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">mul a, b, c ; с = a * b</P>
+<P ALIGN="JUSTIFY">&nbsp;</P>
+
+<P ALIGN="JUSTIFY"><a name="div">DIV.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">DIV  &lt;src_1&gt;, &lt;src_2&gt;, &lt;dst&gt;</P>
+<P ALIGN="JUSTIFY">DIV  &lt;dst&gt;,   &lt;src&gt;</P>
+</DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Разделить регистры.  Все операнды должны быть одинакового размера.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">c reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">div a, b, c ; с = a / b</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">div a, b    ; a = a / b</P>
+<P ALIGN="JUSTIFY">&nbsp;</P>
+
+<P ALIGN="JUSTIFY"><a name="mod">MOD.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">MOD  &lt;src_1&gt;, &lt;src_2&gt;, &lt;dst&gt;</P>
+<P ALIGN="JUSTIFY">MOD  &lt;dst&gt;,   &lt;src&gt;</P>
+</DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Получить остаток от деления регистров.  Все операнды должны быть одинакового размера.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">c reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">mod a, b, c ; с = a % b</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">mod a, b    ; a = a % b</P>
+<P ALIGN="JUSTIFY">&nbsp;</P>
+
+<B><FONT FACE="Times New Roman"><P ALIGN="JUSTIFY"><a name="Logic">Логические команды.</a></P>
+</B><P ALIGN="JUSTIFY">Формат: в операциях, где участвуют два регистра (AND, OR, XOR) если употребляется двухоперандный формат, то результат  заносится в первый операнд, если трехоперандный - то результат помещается в третий операнд. Возможно указание числовой константы в поле источника.</P>
+</FONT><P ALIGN="JUSTIFY"><a name="and">AND.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">and  &lt;dst&gt;,  &lt;src&gt;</P>
+<P ALIGN="JUSTIFY">and  &lt;src1&gt;, &lt;src2&gt;, &lt;dst&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Поразрядное логическое И .</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">c reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">and a,b   ; a = a &amp; b</P>
+<P ALIGN="JUSTIFY">and a,b,c ; c = a &amp; b</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">and a[0,4],b[4,4],c[0,4]&#9;; в младшие 4 бита регистра c заносится</P><DIR>
+<DIR>
+<DIR>
+<DIR>
+<DIR>
+<DIR>
+<DIR>
+
+<P ALIGN="JUSTIFY">; результат поразрядного логического</P>
+<P ALIGN="JUSTIFY">; умножения младших 4 битов регистра a</P>
+<P ALIGN="JUSTIFY">; и старших 4 битов регистра b</P></DIR>
+</DIR>
+</DIR>
+</DIR>
+</DIR>
+</DIR>
+</DIR>
+
+</FONT><P ALIGN="JUSTIFY">OR.</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY"><a name="or">or.</a>  &lt;dst&gt;,  &lt;src&gt;</P>
+<P ALIGN="JUSTIFY">or  &lt;src1&gt;, &lt;src2&gt;, &lt;dst&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Поразрядное логическое ИЛИ.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">c reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">or a,b   ; a = a | b</P>
+<P ALIGN="JUSTIFY">or a,b,c ; c = a | b</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">or a[0,4],b[4,4],c[0,4]  ; в младшие 4 бита регистра c заносится</P><DIR>
+<DIR>
+<DIR>
+<DIR>
+<DIR>
+<DIR>
+
+<P ALIGN="JUSTIFY">; результат поразрядного логического</P>
+<P ALIGN="JUSTIFY">; сложения младших 4 битов регистра a</P><DIR>
+
+<P ALIGN="JUSTIFY">; и старших 4 битов регистра b</P></DIR>
+</DIR>
+</DIR>
+</DIR>
+</DIR>
+</DIR>
+</DIR>
+
+</FONT><P ALIGN="JUSTIFY"><a name="xor">XOR.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">xor  &lt;dst&gt;,  &lt;src&gt;</P>
+<P ALIGN="JUSTIFY">xor  &lt;src1&gt;, &lt;src2&gt;, &lt;dst&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Поразрядное логическое ИСКЛЮЧАЮЩЕЕ ИЛИ (сложение по модулю 2).</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">c reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">xor a,b   ; a = a + b</P>
+<P ALIGN="JUSTIFY">xor a,b,c ; c = a + b</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">xor a[0,4],b[4,4],c[0,4] ; в младшие 4 бита регистра c заносится</P><DIR>
+<DIR>
+<DIR>
+<DIR>
+<DIR>
+<DIR>
+
+<P ALIGN="JUSTIFY">; результат поразрядного логического</P>
+<P ALIGN="JUSTIFY">; сложения по модулю 2 младших 4 битов</P>
+<P ALIGN="JUSTIFY">; регистра a и старших 4 битов регистра b</P></DIR>
+</DIR>
+</DIR>
+</DIR>
+</DIR>
+</DIR>
+
+</FONT><P ALIGN="JUSTIFY"><a name="not">NOT.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">not  &lt;dst&gt;</P>
+<P ALIGN="JUSTIFY">not  &lt;src&gt;, &lt;dst&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Инвертирование бита или регистра.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">not a   <FONT FACE="Times New Roman">      ; все биты в регистре изменились на противоположные</P>
+</FONT><P ALIGN="JUSTIFY">not b[0]      ; b[0] = ^b[0]</P>
+<P ALIGN="JUSTIFY">not a[8],b[4] ; b[4] = ^a[8]</P>
+<B><FONT FACE="Times New Roman"><P ALIGN="JUSTIFY"><a name="Shift">Команды сдвигов.</a></P>
+</B><P ALIGN="JUSTIFY">Формат: при однооперандной форме записи регистр свигается на один разряд. При двухоперандной - на количество битов, указанное во втором операнде.</P>
+<P ALIGN="JUSTIFY">При трехоперандной форме записи первый операнд должен быть регистром-источником, над которым совершается сдвиг на число разрядов, указанное во втором операнде, и результат операции заносится в третий операнд -- регистр-приемник.</P>
+</FONT><P ALIGN="JUSTIFY"><a name="shl">SHL.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">shl  &lt;dst&gt;, &lt;count&gt;</P>
+<P ALIGN="JUSTIFY">shl  &lt;dst&gt;</P>
+<P ALIGN="JUSTIFY">shl  &lt;src&gt;, &lt;count&gt;, &lt;dst&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Cдвиг логический влево регистра на &lt;count&gt; позиций.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">c reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">shl a           &#9;;&#9; a = a &lt;&lt; 1</P>
+<P ALIGN="JUSTIFY">shl a,3,c       &#9;; c = a &lt;&lt; 3</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">shl b[0,4],4    &#9;; 4 младших разряда регистра b переносятся</P><DIR>
+<DIR>
+<DIR>
+<DIR>
+
+<P ALIGN="JUSTIFY">; в 4 старших разряда</P></DIR>
+</DIR>
+</DIR>
+</DIR>
+
+</FONT><P ALIGN="JUSTIFY">SHR</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат </P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">shr  &lt;dst&gt;, &lt;count&gt;</P>
+<P ALIGN="JUSTIFY">shr  &lt;dst&gt;</P>
+<P ALIGN="JUSTIFY">shr  &lt;src&gt;, &lt;count&gt;, &lt;dst&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Cдвиг логический вправо регистра на &lt;count&gt; позиций.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">c reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">shr a           &#9;; a = a &gt;&gt; 1</P>
+<P ALIGN="JUSTIFY">shr a,2,c       &#9;; c = a &gt;&gt; 2</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">shr b[4,4],4    &#9;; 4 старших разряда регистра b переносятся</P><DIR>
+<DIR>
+<DIR>
+<DIR>
+
+<P ALIGN="JUSTIFY">; в 4 младших разряда</P></DIR>
+</DIR>
+</DIR>
+</DIR>
+
+</FONT><P ALIGN="JUSTIFY"><a name="sal">SAL.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">sal  &lt;dst&gt;, &lt;count&gt;</P>
+<P ALIGN="JUSTIFY">sal  &lt;dst&gt;</P>
+<P ALIGN="JUSTIFY">sal  &lt;src&gt;, &lt;count&gt;, &lt;dst&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Cдвиг арифметический влево регистра на &lt;count&gt; позиций.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">c reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">sal a&#9;&#9;&#9;; a = a &lt;&lt; 1</P>
+<P ALIGN="JUSTIFY">sal a,3,c&#9;&#9;; c = a &lt;&lt; 3</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">sal b[0,4],4&#9;; 4 младших разряда регистра b переносятся</P><DIR>
+<DIR>
+<DIR>
+<DIR>
+
+<P ALIGN="JUSTIFY">; в 4 старших разряда</P></DIR>
+</DIR>
+</DIR>
+</DIR>
+
+</FONT><P ALIGN="JUSTIFY"><a name="sar">SAR.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">sar  &lt;dst&gt;, &lt;count&gt;</P>
+<P ALIGN="JUSTIFY">sar  &lt;dst&gt;</P>
+<P ALIGN="JUSTIFY">sar  &lt;src&gt;, &lt;count&gt;, &lt;dst&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Cдвиг арифметический вправо регистра на &lt;count&gt; позиций.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">c reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">sar a           &#9;; a = a &gt;&gt; 1</P>
+<P ALIGN="JUSTIFY">sar a,2,c       &#9;; c = a &gt;&gt; 2</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">sar b[4,4],4    &#9;; 4 старших разряда регистра b сдвигаются</P><DIR>
+<DIR>
+<DIR>
+<DIR>
+
+<P ALIGN="JUSTIFY">; в 4 младших разряда с заполнением старших</P>
+<P ALIGN="JUSTIFY">; высвобождаемых разрядов знаковым битом</P></DIR>
+</DIR>
+</DIR>
+</DIR>
+
+</FONT><P ALIGN="JUSTIFY"><a name="rol">ROL.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">rol  &lt;dst&gt;, &lt;count&gt;</P>
+<P ALIGN="JUSTIFY">rol  &lt;dst&gt;</P>
+<P ALIGN="JUSTIFY">rol  &lt;src&gt;, &lt;count&gt;, &lt;dst&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Cдвиг циклический влево регистра на &lt;count&gt; позиций.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">c reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">rol a      &#9;; a = a &lt;&lt; 1</P>
+<P ALIGN="JUSTIFY">rol b,4    &#9;; b = b &lt;&lt; 4</P>
+<P ALIGN="JUSTIFY">rol a,2,b  &#9;; b = a &lt;&lt; 2</P>
+<P ALIGN="JUSTIFY"><a name="ror">ROR.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">ror  &lt;dst&gt;, &lt;count&gt;</P>
+<P ALIGN="JUSTIFY">ror  &lt;dst&gt;</P>
+<P ALIGN="JUSTIFY">ror  &lt;src&gt;, &lt;count&gt;, &lt;dst&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Cдвиг циклический вправо регистра на &lt;count&gt; позиций.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">c reg 8</P>
+<P ALIGN="JUSTIFY">…</P>
+<P ALIGN="JUSTIFY">ror a       &#9;; a = a &gt;&gt; 1</P>
+<P ALIGN="JUSTIFY">ror b,4     &#9;; b = b &gt;&gt; 4</P>
+<P ALIGN="JUSTIFY">ror a,2,c   &#9;; c = a &gt;&gt; 2</P>
+<P ALIGN="JUSTIFY"><a name="rcl">RCL.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">rcl  &lt;dst&gt;, &lt;count&gt;</P>
+<P ALIGN="JUSTIFY">rcl  &lt;dst&gt;</P>
+<P ALIGN="JUSTIFY">rcl  &lt;src&gt;, &lt;count&gt;, &lt;dst&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Cдвиг влево регистра через флаг CF на &lt;count&gt; позиций.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">c reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">rcl a      &#9;; a = (aCF) &lt;&lt; 1</P>
+<P ALIGN="JUSTIFY">rcl b,4    &#9;; b = (bCF) &lt;&lt; 4</P>
+<P ALIGN="JUSTIFY">rcl a,5,c  &#9;; c = (aCF) &lt;&lt; 5</P>
+<P ALIGN="JUSTIFY"><a name="rcr">RCR.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">rcr  &lt;dst&gt;, &lt;count&gt;</P>
+<P ALIGN="JUSTIFY">rcr  &lt;dst&gt;</P>
+<P ALIGN="JUSTIFY">rcr  &lt;src&gt;, &lt;count&gt;, &lt;dst&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Cдвиг вправо регистра через флаг CF на &lt;count&gt; позиций.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">c reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">rcr a       &#9;; a = (aCF) &gt;&gt; 1</P>
+<P ALIGN="JUSTIFY">rcr b,4     &#9;; b = (bCF) &gt;&gt; 4</P>
+<P ALIGN="JUSTIFY">rcr a,3,c   &#9;; c = (aCF) &gt;&gt; 3</P>
+<B><FONT FACE="Times New Roman"><P ALIGN="JUSTIFY"><a name="DoubleShift">Команды двойных сдвигов.</a></P>
+</B><P ALIGN="JUSTIFY">Формат: команды двойного сдвига могут существовать в двух-  и  в  трех- операндной форме. В любом случае первые два операнда являются сборным регистром ,старшая часть которого образована первым операндом ,а младшая - вторым. Сдвиг выполняется на 1 разряд по умолчанию или на количество разрядов, указанное в третьем операнде.</P>
+</FONT><P ALIGN="JUSTIFY"><a name="shld">SHLD.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">shld  &lt;src1&gt;, &lt;src2&gt;</P>
+<P ALIGN="JUSTIFY">shld  &lt;src1&gt;, &lt;src2&gt;, &lt;count&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Cдвиг логический двойной влево регистров.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">shld a,b   ; регистр ab сдвигается  на 1 разряд</P>
+<P ALIGN="JUSTIFY">shld a,b,3 ; регистр ab сдвигается  на 3 разряда</P>
+</FONT><P ALIGN="JUSTIFY"><a name="shrd">SHRD.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">shrd  &lt;src1&gt;, &lt;src2&gt;</P>
+<P ALIGN="JUSTIFY">shrd  &lt;src1&gt;, &lt;src2&gt;, &lt;count&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Cдвиг логический двойной вправо регистров.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">shrd a,b   ; регистр ab сдвигается  на 1 разряд</P>
+<P ALIGN="JUSTIFY">shrd a,b,3 ; регистр ab сдвигается  на 3 разряда</P>
+</FONT><P ALIGN="JUSTIFY"><a name="sald">SALD.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">sald  &lt;src1&gt;, &lt;src2&gt;</P>
+<P ALIGN="JUSTIFY">sald  &lt;src1&gt;, &lt;src2&gt;, &lt;count&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Cдвиг арифметический двойной влево регистров.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">sald a,b   ; регистр ab сдвигается  на 1 разряд</P>
+<P ALIGN="JUSTIFY">sald a,b,3 ; регистр ab сдвигается  на 3 разряда</P>
+</FONT><P ALIGN="JUSTIFY"><a name="sard">SARD.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">sard  &lt;src1&gt;, &lt;src2&gt;</P>
+<P ALIGN="JUSTIFY">sard  &lt;src1&gt;, &lt;src2&gt;, &lt;count&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Cдвиг арифметический двойной вправо регистров.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">sard a,b   ; регистр ab сдвигается  на 1 разряд</P>
+<P ALIGN="JUSTIFY">sard a,b,3 ; регистр ab сдвигается  на 3 разряда</P>
+</FONT><P ALIGN="JUSTIFY"><a name="rold">ROLD.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">rold  &lt;src1&gt;, &lt;src2&gt;</P>
+<P ALIGN="JUSTIFY">rold  &lt;src1&gt;, &lt;src2&gt;, &lt;count&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Cдвиг циклический двойной влево регистров.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">rold a,b   ; регистр ab сдвигается  на 1 разряд</P>
+<P ALIGN="JUSTIFY">rold a,b,3 ; регистр ab сдвигается  на 3 разряда</P>
+</FONT><P ALIGN="JUSTIFY"><a name="rord">RORD.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">rord  &lt;src1&gt;, &lt;src2&gt;</P>
+<P ALIGN="JUSTIFY">rord  &lt;src1&gt;, &lt;src2&gt;, &lt;count&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Cдвиг циклический двойной вправо регистров.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">rord a,b   ; регистр ab сдвигается  на 1 разряд</P>
+<P ALIGN="JUSTIFY">rord a,b,3 ; регистр ab сдвигается  на 3 разряда</P>
+</FONT><P ALIGN="JUSTIFY"><a name="rcld">RCLD.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">rcld  &lt;src1&gt;, &lt;src2&gt;</P>
+<P ALIGN="JUSTIFY">rcld  &lt;src1&gt;, &lt;src2&gt;, &lt;count&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Cдвиг двойной влево регистров через флаг CF.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">rcld a,b   ; регистр CFab сдвигается  на 1 разряд</P>
+<P ALIGN="JUSTIFY">rcld a,b,3 ; регистр CFab сдвигается  на 3 разряда</P>
+</FONT><P ALIGN="JUSTIFY"><a name="rcrd">RCRD.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">rcrd  &lt;src1&gt;, &lt;src2&gt;</P>
+<P ALIGN="JUSTIFY">rcrd  &lt;src1&gt;, &lt;src2&gt;, &lt;count&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Cдвиг двойной вправо регистров через флаг CF.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">rcrd a,b   ; регистр abCF сдвигается  на 1 разряд</P>
+<P ALIGN="JUSTIFY">rcrd a,b,3 ; регистр abCF сдвигается  на 3 разряда</P>
+<B><P ALIGN="JUSTIFY"><a name="Jumps">Переходы.</a></P>
+</B></FONT><P ALIGN="JUSTIFY"><a name="jump">JUMP.</a></P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">jump  &lt;label&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Безусловный переход на &lt;label&gt;.</P>
+</FONT><P ALIGN="JUSTIFY">JA</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY"> ja  &lt;src1&gt;, &lt;src2&gt;, &lt;label&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Альтернативные мнемоники  jnbe, jug, junle.</P>
+<P ALIGN="JUSTIFY">&lt;src1&gt;, &lt;src2&gt;  интерпретируются как беззнаковые.</P>
+<P ALIGN="JUSTIFY">Перейти на &lt;label&gt;, если  src1&gt;src2.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">ja a,b, label_1</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">label_1  ja b[0,4],a[0,4], label_2</P>
+<P ALIGN="JUSTIFY">JAE.</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">jae  &lt;src1&gt;, &lt;src2&gt;, &lt;label&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Альтернативная мнемоника  jnb, juge, junl.</P>
+<P ALIGN="JUSTIFY">&lt;src1&gt;, &lt;src2&gt;  интерпретируются как беззнаковые.</P>
+<P ALIGN="JUSTIFY">Перейти на &lt;label&gt;, если  src1&gt;=src2.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">jae a,b, label_1</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">label_1  jae b[8],a[8], label_2</P>
+<P ALIGN="JUSTIFY">JB.</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">jb  &lt;src1&gt;, &lt;src2&gt;, &lt;label&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Альтернативная мнемоника  jnae, junge, jul</P>
+<P ALIGN="JUSTIFY">&lt;src1&gt;, &lt;src2&gt;  интерпретируются как беззнаковые.</P>
+<P ALIGN="JUSTIFY">Перейти на &lt;label&gt;, если  src1 &lt; src2.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">jb a,b, label_1</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">label_1  jb b[8],a[8], label_2</P>
+<P ALIGN="JUSTIFY">JBE.</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">jbe  &lt;src1&gt;, &lt;src2&gt;, &lt;label&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Альтернативная мнемоника</FONT>  jna, jule, jung.</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">&lt;src1&gt;, &lt;src2&gt;  интерпретируются как беззнаковые.</P>
+<P ALIGN="JUSTIFY">Перейти на &lt;label&gt;, если  src1 &lt;= src2.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">jbe a,b, label_1</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">label_1  jbe b[8],a[8], label_2</P>
+<P ALIGN="JUSTIFY">JC.</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">jc  &lt;label&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Перейти на &lt;label&gt;, если установлен флаг переноса CF. Флаг переноса автоматически устанавливается при выполнении некоторых инструкций (inc, add, adc, сдвигов).</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">add a,b</P>
+<P ALIGN="JUSTIFY">jc  label</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">label   ...</P>
+<P ALIGN="JUSTIFY">JNC.</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">jnc  &lt;label&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Перейти на &lt;label&gt;, если сброшен флаг переноса CF. Флаг переноса автоматически устанавливается при выполнении некоторых инструкций (inc, add, adc, сдвигов).</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">add a,b</P>
+<P ALIGN="JUSTIFY">jnc  label</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">label   ...</P>
+<P ALIGN="JUSTIFY">JG.</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY"> jg  &lt;src1&gt;, &lt;src2&gt;, &lt;label&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Альтернативная мнемоника  jnle.</P>
+</FONT><P ALIGN="JUSTIFY">&lt;src1&gt;, &lt;<FONT FACE="Times New Roman">src2&gt;  интерпретируются как знаковые.</P>
+<P ALIGN="JUSTIFY">Перейти на &lt;label&gt;, если  src1 &gt; src2.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">jg a,b, label_1</P>
+<P ALIGN="JUSTIFY">JGE.</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY"> jge  &lt;src1&gt;, &lt;src2&gt;, &lt;label&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Альтернативная мнемоника  jnl .</P>
+<P ALIGN="JUSTIFY">&lt;src1&gt;, &lt;src2&gt;  интерпретируются как знаковые.</P>
+<P ALIGN="JUSTIFY">Перейти на &lt;label&gt;, если  src1 &gt;= src2.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">jge a,b, label_1</P>
+<P ALIGN="JUSTIFY">JL.</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY"> jl  &lt;src1&gt;, &lt;src2&gt;, &lt;label&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Альтернативная мнемоника  jnge .</P>
+<P ALIGN="JUSTIFY">&lt;src1&gt;, &lt;src2&gt;  интерпретируются как знаковые.</P>
+<P ALIGN="JUSTIFY">Перейти на &lt;label&gt;, если  src1 &lt; src2.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">jl a,b, label_1</P>
+<P ALIGN="JUSTIFY">JLE.</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">jle  &lt;src1&gt;, &lt;src2&gt;, &lt;label&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Альтернативная мнемоника  jng .</P>
+<P ALIGN="JUSTIFY">&lt;src1&gt;, &lt;src2&gt;  интерпретируются как знаковые.</P>
+<P ALIGN="JUSTIFY">Перейти на label, если  src1 &lt;= src2.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">jle a,b, label_1</P>
+<P ALIGN="JUSTIFY">JEQ.</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">jeq  &lt;src1&gt;, &lt;src2&gt;, &lt;label&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Альтернативная мнемоника  je.</P>
+<P ALIGN="JUSTIFY">Перейти на &lt;label&gt;, если  src1 = src2.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">jeq a,b, label_1</P>
+<P ALIGN="JUSTIFY">JNEQ.</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">jneq  &lt;src1&gt;, &lt;src2&gt;, &lt;label&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Альтернативная мнемоника  jne.</P>
+<P ALIGN="JUSTIFY">Перейти на &lt;label&gt;, если  src2 != src2.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">jneq a,b, label_1</P>
+<P ALIGN="JUSTIFY">JZ.</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">jz  &lt;reg&gt;, &lt;label&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Перейти на &lt;label&gt;, если reg=0.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">jz a,label_1</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">label_1  jz b[8],label_2</P>
+<P ALIGN="JUSTIFY">JNZ.</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">jnz  &lt;reg&gt;, &lt;label&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Перейти на &lt;label&gt;, если reg!=0.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">jnz a,label_1</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">label_1  jnz b[8],label_2</P>
+<P ALIGN="JUSTIFY">JODD.</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY"> jodd  &lt;reg&gt;, &lt;label&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Альтернативная мнемоника  JNEVEN.</P>
+<P ALIGN="JUSTIFY">Перейти на &lt;label&gt;, если младший байт регистра &lt;reg&gt; равен 1 (число в регистре нечетно).</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">jodd b, label_1</P>
+<P ALIGN="JUSTIFY">JEVEN.</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY"> jeven  &lt;reg&gt;, &lt;label&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Альтернативная мнемоника  JNODD.</P>
+<P ALIGN="JUSTIFY">Перейти на &lt;label&gt;, если младший байт регистра &lt;reg&gt; равен 0 (число в регистре четно - делится на 2 без остатка).</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">jeven a, label_1</P>
+<P ALIGN="JUSTIFY">JP.</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY"> jp  &lt;reg&gt;, &lt;label&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Перейти на &lt;label&gt;, если число единиц в регистре четно - т.е. сумма всех битов регистра по модулю 2 равна нулю.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">jp a, label_1</P>
+<P ALIGN="JUSTIFY">JNP.</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">jnp  &lt;reg&gt;, &lt;label&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Перейти на &lt;label&gt;, если число единиц в регистре нечетно -- т.е. сумма всех битов регистра по модулю 2 равна единице.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">jnp a, label_1</P>
+<P ALIGN="JUSTIFY">JNEG.</P>
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Формат:</P><DIR>
+
+</FONT><P ALIGN="JUSTIFY">jneg  &lt;reg&gt;, &lt;label&gt;</P></DIR>
+
+<FONT FACE="Times New Roman"><P ALIGN="JUSTIFY">Перейти на &lt;label&gt;, если reg&lt;0.</P>
+<P ALIGN="JUSTIFY">Пример:</P>
+</FONT><P ALIGN="JUSTIFY">a reg 8</P>
+<P ALIGN="JUSTIFY">b reg 8</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">jneg a,label_1</P>
+<P ALIGN="JUSTIFY">...</P>
+<P ALIGN="JUSTIFY">label_1  jneg b[8],label_2</P>
+<P ALIGN="JUSTIFY"></P></BODY>
+</HTML>

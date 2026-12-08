@@ -1,0 +1,43 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<title>File of memory &quot;Intel HEX&quot;</title>
+</head>
+
+<body background="fon.jpg">
+
+<p align="center"><strong><u><font color="#0000FF">File of memory &quot;Intel HEX&quot;</font></u></strong></p>
+
+<p>Intel 8-bit Hex File Format - this usual textual file. Information is presented in the
+manner of record. Each record this textual line in the file. Record can go in the free
+order. Values are presented in the manner of 2 or 4 numerals in the hexadecimal numeration
+(reckoning) system.</p>
+
+<p>Format of record:<br>
+:LLAAAARRDDDD......DDDDCC </p>
+
+<table border="1" width="95%" height="135">
+  <tr>
+    <td width="19%" height="129">LL<br>
+    AAAA<br>
+    RR<br>
+    DD<br>
+    CC<br>
+    </td>
+    <td width="81%" valign="top" height="129">Field of length. Length of record in bytes.<br>
+    Field of address. Address of first byte.<br>
+    Field of type записи.&nbsp; 00 - data, 01 - an end of record.<br>
+    Field of data.<br>
+    Field of control total. Addition all given pre-recorded modulo 256.</td>
+  </tr>
+</table>
+
+<p><small>Example: <br>
+:06010000010203040506E4 <br>
+:00000001FF <br>
+</small><br>
+<small>The first record in the example store from the address 100H numbers from 1 before
+6. The second record informs on last record in the file.</small></p>
+</body>
+</html>

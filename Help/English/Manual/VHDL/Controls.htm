@@ -1,0 +1,74 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<title>Control construction</title>
+</head>
+
+<body background="fon.jpg">
+<b><i>
+
+<p align="center"></i></b><strong><font color="#0000FF"><u>Control construction</u></font></strong><i></p>
+</i>
+
+<p>VHDL has following parallel designs for making a conditional logic: 
+
+<ul>
+  <li>condition of appointment of signal</li>
+  <li>purpose of chosen signal</li>
+</ul>
+
+<p>VHDL has following consequent designs for making a conditional logic: 
+
+<ul>
+  <li>if</li>
+  <li>case</li>
+</ul>
+
+<p>Examples of parallel expressions of appointment of signals on condition:<br>
+<small>entity control_stmts is<br>
+&nbsp; port (a, b, c: boolean; m: out boolean);<br>
+end control_stmts;<br>
+architecture example of control_stmts is<br>
+begin<br>
+&nbsp; m &lt;= b when a else c;<br>
+end example;</small></p>
+
+<p>All possible variants must be taken account into case-expression (this condition is
+guaranteed by use others):<br>
+<small>entity control_stmts is<br>
+&nbsp; port (sel:bit_vector(0 to 1);a,b,c,d : bit;m: out bit);<br>
+end control_stmts;<br>
+architecture example of control_stmts is<br>
+begin<br>
+&nbsp; with sel select<br>
+&nbsp;&nbsp;&nbsp; m &lt;= c when b&quot;00&quot;, <br>
+&nbsp;&nbsp;&nbsp; m &lt;= d when b&quot;01&quot;,<br>
+&nbsp;&nbsp;&nbsp; m &lt;= a when b&quot;10&quot;,<br>
+&nbsp;&nbsp;&nbsp; m &lt;= b when others;<br>
+end example;</small></p>
+
+<p>This function can be marketed using consequent expressions in the process. Condition in
+if--expression must be type boolean:<br>
+<small>entity control_stmts is<br>
+&nbsp; port (a, b, c: boolean; m: out boolean);<br>
+end control_stmts;<br>
+architecture example of control_stmts is<br>
+begin<br>
+&nbsp; process (a, b, c)<br>
+&nbsp;&nbsp;&nbsp; variable n: boolean;<br>
+&nbsp; begin<br>
+&nbsp;&nbsp;&nbsp; if a then n := b;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else n := c;<br>
+&nbsp;&nbsp;&nbsp; end if;<br>
+&nbsp;&nbsp;&nbsp; m &lt;= n;<br>
+&nbsp; end process;<br>
+end example;</small></p>
+
+<p>When using case-expressions a compiling usually occupies time less and is synthesized
+logic with the smaller delay of signal, than when using embedded by if-expressions.</p>
+
+<p>If-expressions and selective appointment of signals are also used for the determination
+of registers.</p>
+</body>
+</html>

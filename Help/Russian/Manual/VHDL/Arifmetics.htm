@@ -1,0 +1,48 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<title>Арифметические операторы</title>
+</head>
+
+<body background="fon.jpg">
+
+<p align="center"><b>Арифметические операторы</b></p>
+
+<ul>
+  <li>+ сложение</li>
+	<li>- вычитание</li>
+	<li>* умножение</li>
+	<li>/ деление</li>
+	<li>mod целочисленное деление</li>
+	<li>rem остаток от деления</li>
+	<li>abs абсолютное значение</li>
+	<li>** степень</li>
+</ul>
+
+<p>Если сложение ( +, - ) выливается в довольно
+большую схему, то умножение (*, /, mod, rem) – в очень
+большую. Возможны некоторые оптимизации, когда
+значение справа является константой или
+степенью двойки.</p>
+
+<p>Оператор (abs) не дает логики. Оператор (**)
+поддерживается только если его аргументы –
+константы.</p>
+
+<p><small>package example_arithmetic is<br>
+&nbsp; type small_int is range 0 to 7;<br>
+end example_arithmetic;<br>
+use work.example_arithmetic.all;<br>
+<br>
+entity arithmetic is<br>
+&nbsp; port (a, b: in small_int; m: out small_int);<br>
+end arithmetic;<br>
+architecture example of arithmetic is<br>
+begin<br>
+&nbsp; m &lt;= a + b;<br>
+end example;<br>
+</small></p>
+
+</body>
+</html>

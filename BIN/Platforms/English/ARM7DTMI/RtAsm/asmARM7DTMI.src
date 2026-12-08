@@ -1,0 +1,12 @@
+Describe = Assembler source text for ARM7DTMI
+Masks = *.asm, *.inc, *.arm
+Script = Scripts\ARM7DTMI.ccs
+Translator = $ExeRelative(..\as\as.exe) -LasmARM7DTMI.dll $AbsSourceFileName
+ExecuteDir = translator
+Path = 
+OutputExt = obj
+BeforeDelFiles = 
+AfterDelFiles = 
+Intermediate =
+HelpIndex = ..\as\Help\English\AsmDescribe.Idx
+Icon = Icons\Asm.ico, Icons\Inc.ico, Icons\Asm.ico

@@ -1,0 +1,36 @@
+object FormShowDemo: TFormShowDemo
+  Left = 290
+  Top = 194
+  BorderStyle = bsToolWindow
+  ClientHeight = 50
+  ClientWidth = 104
+  Color = clBlack
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  FormStyle = fsStayOnTop
+  OldCreateOrder = True
+  Position = poDefaultPosOnly
+  Scaled = False
+  OnCreate = FormCreate
+  PixelsPerInch = 96
+  TextHeight = 16
+  object Label1: TLabel
+    Left = 9
+    Top = 4
+    Width = 19
+    Height = 42
+    Caption = '0'
+    Color = clWhite
+    Font.Charset = RUSSIAN_CHARSET
+    Font.Color = clWhite
+    Font.Height = -35
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentColor = False
+    ParentFont = False
+    Transparent = True
+  end
+end

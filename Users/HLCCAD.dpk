@@ -1,0 +1,50 @@
+package HLCCAD;
+
+{$R *.RES}
+{$ALIGN ON}
+{$ASSERTIONS ON}
+{$BOOLEVAL OFF}
+{$DEBUGINFO ON}
+{$EXTENDEDSYNTAX ON}
+{$IMPORTEDDATA ON}
+{$IOCHECKS ON}
+{$LOCALSYMBOLS ON}
+{$LONGSTRINGS ON}
+{$OPENSTRINGS ON}
+{$OPTIMIZATION OFF}
+{$OVERFLOWCHECKS OFF}
+{$RANGECHECKS OFF}
+{$REFERENCEINFO OFF}
+{$SAFEDIVIDE OFF}
+{$STACKFRAMES OFF}
+{$TYPEDADDRESS OFF}
+{$VARSTRINGCHECKS ON}
+{$WRITEABLECONST ON}
+{$MINENUMSIZE 1}
+{$IMAGEBASE $400000}
+{$DESCRIPTION 'HLCCAD components'}
+{$DESIGNONLY}
+{$IMPLICITBUILD ON}
+
+requires
+  vcl,
+  vclsmp,
+  vclx,
+  designide;
+
+contains
+  UImageWithScroll in 'UImageWithScroll.pas',
+  EditDelay in 'EditDelay.pas',
+  TimeNavigator in 'TimeNavigator.pas',
+  LongScrollBar in 'LongScrollBar.pas',
+  CheckMoveListBoxes in 'CheckMoveListBoxes.pas',
+  Label3D in 'Label3d.pas',
+  Lbledit in 'Lbledit.pas',
+  Lbox in 'Lbox.pas',
+  arrowbtn in 'Arrowbtn.pas',
+  EditTime in 'EditTime.pas',
+  MenuBar in 'MENUBAR.PAS',
+  uTreeView in 'uTreeView.pas',
+  uHidablePanel in 'uHidablePanel.pas';
+
+end.

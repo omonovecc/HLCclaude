@@ -1,0 +1,11 @@
+Describe = Код в формате Intel HEX для AT90S2313
+Masks = *.hex
+Script = Scripts\Hex.ccs
+Translator = $CopyToOutputFile
+ExecuteDir = project
+Path = 
+OutputExt = hex
+BeforeDelFiles = 
+AfterDelFiles = 
+Intermediate =
+HelpIndex = 

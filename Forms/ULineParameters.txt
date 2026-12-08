@@ -1,0 +1,110 @@
+object LineParametersForm: TLineParametersForm
+  Left = 271
+  Top = 142
+  HelpContext = 1
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsDialog
+  Caption = 'Line parameters'
+  ClientHeight = 77
+  ClientWidth = 301
+  Color = clBtnFace
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  HelpFile = 'Windows\LineParameters.htm'
+  OldCreateOrder = True
+  Position = poScreenCenter
+  Scaled = False
+  OnHelp = FormHelp
+  PixelsPerInch = 96
+  TextHeight = 16
+  object LabelLName: TLabel
+    Left = 4
+    Top = 6
+    Width = 85
+    Height = 16
+    AutoSize = False
+    Caption = 'Left name'
+    FocusControl = EditLName
+  end
+  object LabelRName: TLabel
+    Left = 4
+    Top = 28
+    Width = 85
+    Height = 16
+    AutoSize = False
+    Caption = '&Right name'
+    FocusControl = EditRName
+  end
+  object LabelType: TLabel
+    Left = 3
+    Top = 53
+    Width = 86
+    Height = 16
+    AutoSize = False
+    Caption = '&Type'
+    FocusControl = ComboBoxLineType
+  end
+  object EditLName: TEdit
+    Left = 96
+    Top = 5
+    Width = 105
+    Height = 24
+    MaxLength = 250
+    TabOrder = 0
+    Text = 'EditLName'
+  end
+  object EditRName: TEdit
+    Left = 96
+    Top = 28
+    Width = 105
+    Height = 24
+    MaxLength = 250
+    TabOrder = 1
+    Text = 'EditRName'
+  end
+  object ComboBoxLineType: TComboBox
+    Left = 96
+    Top = 51
+    Width = 105
+    Height = 22
+    Style = csOwnerDrawFixed
+    ItemHeight = 16
+    TabOrder = 2
+    Items.Strings = (
+      'LINE'
+      'BUS')
+  end
+  object ButtonOk: TButton
+    Left = 208
+    Top = 5
+    Width = 89
+    Height = 20
+    Caption = 'O&k'
+    Default = True
+    ModalResult = 1
+    TabOrder = 3
+    OnClick = ButtonOkClick
+  end
+  object ButtonCancel: TButton
+    Left = 208
+    Top = 28
+    Width = 89
+    Height = 20
+    Cancel = True
+    Caption = 'Cancel'
+    ModalResult = 2
+    TabOrder = 4
+  end
+  object ButtonDelete: TButton
+    Left = 208
+    Top = 51
+    Width = 89
+    Height = 20
+    Caption = '&Delete'
+    ModalResult = 3
+    TabOrder = 5
+  end
+end

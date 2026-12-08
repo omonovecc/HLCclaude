@@ -1,0 +1,1190 @@
+unit UProject;
+
+interface
+
+Uses
+  {$IFDEF MemHeap} MemHeap, {$ENDIF}
+  Forms, Windows, SysUtils, Classes, ComCtrls, Dialogs, Controls,
+  UCMConsts, USystem, UResourceFile, UDeviceParameter,
+  {$IFDEF Debug}
+  MemoryWizard,
+  {$ENDIF}
+  SystemPlus;
+
+Type
+  TCopyType = (ctOne,ctProject,ctAll);
+
+  TProject = class;
+  TProjectItem = class;
+
+  TNodeData = class
+    Project  : TProject;
+    ProjectName : string;
+    FileName : string;
+    IsFolder : boolean;
+    Constructor Create(AProject : TProject; aProjectName,aFileName : string; aIsFolder : boolean);
+    Destructor  Destroy; override;
+    Function    CopyTo : TNodeData;
+  End;
+
+  TProjectItemType = (itProject,itFolder,itCorpus);
+  TProjectItemRecord = record
+    Project  : TProject;
+    FileName : string;
+    Type_    : TProjectItemType;
+    Node     : TTreeNode;
+  End;
+
+  RChangeName = record
+    Project          : TProject;
+    FileName,NewName : string;
+  End;
+
+  TProjectItemConnect = class{$IFDEF Debug}(TBase){$ENDIF}
+    Name,FileName,ProjectName : string;
+    IsFolder : boolean;
+    Constructor CreateFrom(P : TProjectItem);
+    Constructor Create(aName,aFileName,aProjectName : string; aIsFolder : boolean);
+    {$IFDEF MemHeap}
+    Destructor  Destroy; override;
+    {$ENDIF}
+  End;
+
+  TProjectItem = class{$IFDEF Debug}(TBase){$ENDIF}
+  private
+    Function  GetConnect(Index : integer) : TProjectItemConnect;
+    Function  GetProjectItem(Index : integer) : TProjectItem;
+  public
+    Name,FileName : String;
+    Project       : TProject;
+    CountLink     : integer;
+    Children      : TNList;
+    IsFolder      : boolean;
+    property Connect[Index : integer] : TProjectItemConnect read GetConnect; Default;
+    property Item[Index : integer] : TProjectItem read GetProjectItem;
+
+    Constructor Create(AName,AFileName,AProjectName : string);
+    Constructor CreateFirst;
+    Destructor  Destroy; override;
+    Function    ReadData(Stream : TNStream) : boolean;
+    Function    ReadDataOnly(Stream : TNStream) : boolean;
+    Function    WriteData(Stream : TNStream) : boolean;
+    Function    InsertChild(Index : integer; Name : string; P : TProjectItem) : boolean;
+    Procedure   DeleteChild(P : TProjectItemConnect);
+    Procedure   DeleteChildByName(AFileName : string; P : TProject);
+    Procedure   Link;
+    Function    UnLink : boolean;
+    Function    GetProjectName : string;
+    Function    Save : boolean;
+
+    Function    ChildByName(AFileName : string; P : TProject) : TProjectItemConnect;
+    Function    ChildByCaption(aCaption : string) : TProjectItem;
+    Function    Count : integer;
+    Procedure   ClearAll;
+    Procedure   UnlinkAll;
+  End;
+
+  // TProject - работа с файлом проекта 
+  TProject = class{$IFDEF Debug}(TBase){$ENDIF}
+  private
+    Function  GetStream : TNStream;
+    Function  GetReadOnly : boolean;
+    Procedure SetReadOnly(B : boolean);
+    Function  GetProtect : boolean;
+    Procedure SetProtect(B : boolean);
+    Function  GetHide : boolean;
+    Procedure SetHide(B : boolean);
+  public
+    Name,FileName,TempFileName : string; { Имя и имя файла проекта }
+    Params   : TDeviceParameters;
+    Password : string;
+    Link     : longint;   { Количество пользователей (=0 => Уничтожение)}
+    Flags    : word;
+    ResFile  : TResourceFile;
+
+    property Stream     : TNStream read GetStream;
+    property ReadOnly   : boolean  read GetReadOnly write SetReadOnly;
+    property Protect    : boolean  read GetProtect  write SetProtect;
+    property HideScheme : boolean  read GetHide     write SetHide;
+
+    Constructor Create(AFileName : string);
+    Destructor  Destroy; Override;
+    Procedure   SetFlag(AFlag : word; Enable : boolean);
+    Function    GetFlag(AFlag : word) : boolean;
+
+    Function    Save : boolean;
+    Function    PrepareForRead(AName : string) : boolean;
+    Function    PrepareForWrite(AName : string) : boolean;
+    Procedure   AfterWrite;
+    Function    ExistData(AFileName : string) : boolean;
+    Procedure   DeleteData(AFileName : string);
+    Procedure   DeleteThis(aFileName : string);
+
+    Function    NewItem(aName,aFileName : string) : TProjectItem;
+    Function    NewFileName : string;
+    Function    GetPointName(FileName : string) : string;
+
+    Function    ShortFileName : string;
+    Function    PrepareClose : boolean;
+
+    Function    GetItem(FileName : string) : TProjectItem;
+    Function    AddChild(ParentName : string; Child : TProjectItem; Index : integer) : boolean;
+    Procedure   DeleteChild(ParentName : string; Child : TProjectItem);
+    Procedure   DeleteChildByName(ParentName,ChildName : string; P : TProject);
+
+    Function    NewDevice(ParentName,AName : string) : string;
+    Function    NewFolder(ParentName,aName : string; Index : integer) : string;
+    Procedure   InsertDevice(ParentName,DeviceName,FileName : string; P : TProject);
+    Procedure   DeleteDevice(ParentName,FileName : string; P : TProject);
+    Procedure   ChangeDeviceName(FileName,Name : string; P : TProject);
+
+    Function    FindFirst(FullName : string) : TProjectItem;
+
+    Procedure   Rename(OldName,NewName : string);
+  End;
+
+Function  GetProject(AFileName : string) : TProject;
+Procedure FreeProject(AFileName : string);
+Procedure InitProjectList;
+Procedure DoneProjectList;
+Procedure CreateProject(FileName : string);
+Procedure LoadProject(AFileName : string);
+Procedure ClearProjects;
+Function  GetProjectAt(I : integer) : TProject;
+Function  GetProjectFileNameAt(I : integer) : string;
+Procedure RenameProject(ProjectName,NewName : string);
+Function  IsEqualProject(FileName1,FileName2 : string) : boolean;
+
+Const
+  ProjectSignature  : string = 'HLCCAD Project file';
+  ProjectRootName   : string = 'ProjectRoot48621327';
+  ProjectHideDevice : string = 'ProjectHide82190756';
+  ProjectInfo       : string = 'Project information';
+  ProjectPassword   : string = 'Project 17263861239';
+  ProjectParameters : string = 'Project 73716818176';
+  ProjectAnnotate   : string = 'Project annot';
+
+  pfReadOnly   = 1;
+  pfProtect    = 2;
+  pfHideScheme = 4;
+
+  PPP          : pointer = nil; 
+
+Var
+  ListProject : TNList;
+
+implementation
+
+Uses
+  UProjectInspector, UConsts, UMain, UCorpus, UScheme,
+  ULanguage, Phrase, UCopyForm;
+
+Type
+  TwixStrings = record
+    A,B : string;
+  End;
+
+Const
+  cEqualNames : TwixStrings = (A:'';B:'');
+  StopRename  : boolean = false;
+  FormCopy    : TFormCopy = nil;
+
+{------------------- TNodeData -----------------------------------}
+Constructor TNodeData.Create(AProject : TProject; aProjectName,aFileName : string; aIsFolder : boolean);
+Begin
+  {$IFDEF MemHeap} RegClass(Self); {$ENDIF}
+  Inherited Create;
+  Project:=AProject;
+  ProjectName:=aProjectName;
+  FileName:=aFileName;
+  IsFolder:=aIsFolder;
+End;
+
+Destructor  TNodeData.Destroy;
+Begin
+  {$IFDEF MemHeap} UnRegClass(Self); {$ENDIF}
+  Inherited;
+End;
+
+Function    TNodeData.CopyTo : TNodeData;
+Begin
+  Result:=TNodeData.Create(Project,ProjectName,FileName,IsFolder);
+End;
+{----------------- TProjectItemConnect --------------------}
+Constructor TProjectItemConnect.CreateFrom;
+Begin
+  {$IFDEF MemHeap} RegClass(Self); {$ENDIF}
+  Inherited Create;
+  Name       :=P.Name;
+  FileName   :=P.FileName;
+  ProjectName:=P.Project.FileName;
+  IsFolder   :=P.IsFolder;
+End;
+
+Constructor TProjectItemConnect.Create(aName,aFileName,aProjectName : string; aIsFolder : boolean);
+Begin
+  {$IFDEF MemHeap} RegClass(Self); {$ENDIF}
+  Inherited Create;
+  Name       :=aName;
+  FileName   :=aFileName;
+  ProjectName:=aProjectName;
+  IsFolder   :=aIsFolder;
+End;
+
+{$IFDEF MemHeap}
+Destructor  TProjectItemConnect.Destroy;
+Begin
+  UnRegClass(Self);
+  Inherited;
+End;
+{$ENDIF}
+{----------------- TProjectItem --------------------}
+Function    TProjectItem.GetProjectItem(Index : integer) : TProjectItem;
+Var P : TProject;
+Begin
+  Result:=nil;
+  With Connect[Index] do
+    Begin
+      P:=GetProject(ProjectName);
+      if Not Assigned(P) then Exit;
+      Result:=P.GetItem(FileName);
+    End;
+End;
+
+Function    TProjectItem.GetConnect(Index : integer) : TProjectItemConnect;
+Begin
+  if ValidIndexList(Index,Children) then Result:=Children[Index]
+    else Result:=nil;
+End;
+
+Constructor TProjectItem.Create(AName,AFileName,AProjectName : string);
+Begin
+  {$IFDEF MemHeap} RegClass(Self); {$ENDIF}
+  Inherited Create;
+  Children:=nil; CountLink:=0;
+  Project:=GetProject(AProjectName);
+  if Not Assigned(Project) then Fail;
+  Name:=AName;
+  FileName:=AFileName;
+  Children:=TNList.Create;
+End;
+
+Constructor TProjectItem.CreateFirst;
+Begin
+  {$IFDEF MemHeap} RegClass(Self); {$ENDIF}
+  Inherited Create;
+  Name:='';
+  FileName:=ProjectRootName;
+  Project:=nil;
+  Children:=TNList.Create;
+  CountLink:=0;
+End;
+
+Destructor  TProjectItem.Destroy;
+Begin
+  {$IFDEF MemHeap} UnRegClass(Self); {$ENDIF}
+  Children.Free;
+  Inherited Destroy;
+End;
+
+Function    TProjectItem.ReadData(Stream : TNStream) : boolean;
+Var
+  I,K             : integer;
+  AFileName,AName,S : string;
+//  Pos             : longint;
+//  AProject        : TProject;
+  V               : word;
+  F               : boolean;
+Begin
+//  Result:=False;
+  V:=Stream.ReadWord;
+  if V>3 then InvalidNumberVersion(3);
+  Self.Name:=Stream.ReadStr;
+  CountLink:=Stream.ReadInt;
+  if V>2 then IsFolder:=Stream.ReadBoolean;
+  Children.FreeAll;
+  Stream.Read(K,SizeOf(K));
+  For I:=1 to K do
+    Begin
+      S:=Stream.ReadStr;
+///      AProject:=GetProject(S);
+///      if Not Assigned(AProject) then
+///        raise EReadError.Create(S);
+      AFileName:=Stream.ReadStr;
+      if V=0 then aName:='???'
+{        Begin
+          Pos:=Stream.Position;
+          AName:=AProject.GetPointName(AFileName);
+          if AName=#1 then Exit;
+          Stream.SeekFromBegin(Pos);
+        End}
+      else AName:=Stream.ReadStr;
+      if V>1 then F:=Stream.ReadBoolean
+        else F:=False;
+      Children.Add(
+        TProjectItemConnect.Create(AName,AFileName,S,F));
+    End;
+  Result:=True;
+End;
+
+Function    TProjectItem.ReadDataOnly(Stream : TNStream) : boolean;
+Var V : word;
+Begin
+  V:=Stream.ReadWord;
+  if V>3 then InvalidNumberVersion(3);
+  Self.Name:=Stream.ReadStr;
+  CountLink:=Stream.ReadInt;
+  if V>2 then IsFolder:=Stream.ReadBoolean;
+  Children.FreeAll;
+  Result:=True;
+End;
+
+Function    TProjectItem.WriteData(Stream : TNStream) : boolean;
+Var
+  I : integer;
+Begin
+  Stream.WriteWord(3);
+  Stream.WriteStr(Name);
+  Stream.WriteInt(CountLink);
+  Stream.WriteBoolean(IsFolder);
+  Stream.Write(Children.Count,SizeOf(Children.Count));
+  For I:=0 to Children.Count-1 do
+    With Connect[I] do
+      Begin
+        Stream.WriteStr(ExtractFileName(ProjectName));
+        Stream.WriteStr(FileName);
+        Stream.WriteStr(Name);
+        Stream.WriteBoolean(IsFolder);
+      End;
+  WriteData:=True;
+End;
+
+Function    TProjectItem.InsertChild(Index : integer; Name : string; P : TProjectItem) : boolean;
+Var
+  PC : TProjectItemConnect;
+  S  : string;
+Begin
+  Result:=False;
+  { Вставим в список сыновей }
+  if Not Assigned(P) then Exit;
+  if Name='' then Name:=P.Name;
+  PC:=TProjectItemConnect.Create(Name,P.FileName,P.Project.FileName,P.IsFolder);
+  if Index>-1 then
+    Begin
+      if Index>Children.Count then Children.Add(PC)
+        else Children.Insert(Index,PC);
+    End else Children.Add(PC);
+  if P.Project=Project then P.Link;
+  P.Save;
+  { Сообщим дереву об изменении }
+  S:=FileName;
+  if S=ProjectRootName then S:='';
+  Result:=True;
+End;
+
+Procedure   TProjectItem.DeleteChild(P : TProjectItemConnect);
+Var
+  List : TStringList; { Список элементов для удаления }
+  Prj  : TProject;
+  I    : integer;
+
+  Function  ANotNeed(ItemName : string) : boolean;
+  Var
+    Itm : TProjectItem;
+    Cnt : TProjectItemConnect;
+    I   : integer;
+  Begin
+    Result:=True;
+    Itm:=Prj.GetItem(ItemName);
+    if Not Assigned(Itm) then Exit;
+    try
+      if Itm.Project<>Self.Project then Exit;
+      { Если не нужен родитель }
+      if Itm.UnLink then
+        Begin
+          { Не нужны и дети }
+          For I:=0 to Itm.Count-1 do
+            Begin
+              Cnt:=Itm[I];
+              if EqualFileName(ItemName,Cnt.FileName) then Continue;
+              { Если общий проект }
+              if EqualFileName(Cnt.ProjectName,Prj.FileName) then
+                { Можно ли удалить ребенка }
+                Result:=Result and ANotNeed(Cnt.FileName);
+            End;
+          { Если дети смогли удалится - значит и родитель тоже }
+          if Result then List.Add(ItemName);
+        End
+      else
+        { Сохраним ради LinkCount }
+        Itm.Save;
+    except
+      on E : Exception do ErrorBox(E.Message,0);
+    End;
+    Itm.Free;
+  End;
+
+Begin
+  if Not Assigned(P) then Exit;
+  { Нужно ли удалять элемент совсем }
+  List:=TStringList.Create;
+  Prj:=Project;
+  try
+    if ANotNeed(P.FileName) then
+      For I:=List.Count-1 downto 0 do Project.DeleteData(List[I]);
+  except
+    on E : Exception do ErrorBox(E.Message,0);
+  End;
+  List.Free;
+  Children.FreeItem(P);
+End;
+
+Function    TProjectItem.ChildByName(AFileName : string; P : TProject) : TProjectItemConnect;
+Var I : integer;
+Begin
+  { Поиск узла-сына}
+  For I:=0 to Count-1 do
+    Begin
+      Result:=Connect[I];
+      if (Result.FileName=AFileName) and
+        IsEqualProject(Result.ProjectName,P.FileName) then Exit;
+    End;
+  Result:=nil;
+End;
+
+Function    TProjectItem.ChildByCaption(aCaption : string) : TProjectItem;
+Var
+  I : integer;
+  P : TProjectItemConnect;
+Begin
+  { Поиск узла-сына}
+  For I:=0 to Count-1 do
+    Begin
+      P:=Connect[I];                  
+      if CompareText(P.Name,aCaption)=0 then
+        Begin
+          Result:=Item[I];
+          Exit;
+        End;
+    End;
+  Result:=nil;
+End;
+
+Procedure   TProjectItem.DeleteChildByName(AFileName : string; P : TProject);
+Begin
+  DeleteChild(ChildByName(AFileName,P));
+End;
+
+Procedure   TProjectItem.Link;
+Begin
+  Inc(CountLink);
+End;
+
+Function    TProjectItem.UnLink;
+Begin
+  if CountLink>0 then Dec(CountLink);
+  UnLink:=CountLink=0;
+End;
+
+Function    TProjectItem.GetProjectName : string;
+Begin
+  if Assigned(Project) then
+    Result:=Project.FileName else Result:='';
+End;
+
+Function    TProjectItem.Count : integer;
+Begin
+  Count:=Children.Count;
+End;
+
+Procedure   TProjectItem.ClearAll;
+Begin
+  Children.FreeAll;
+End;
+
+Procedure   TProjectItem.UnlinkAll;
+Begin
+  While Count>0 do DeleteChild(Connect[0]);
+End;
+
+Function    TProjectItem.Save : boolean;
+Begin
+  Result:=False;
+  if Project.PrepareForWrite(FileName) then
+    if WriteData(Project.Stream) then
+      Begin
+        Project.AfterWrite;
+        Result:=True;
+      End;
+End;
+{-------------------------------- TProject -----------------------------}
+Function  TProject.GetReadOnly : boolean;
+Begin
+  Result:=GetFlag(pfReadOnly);
+End;
+
+Procedure TProject.SetReadOnly(B : boolean);
+Begin
+  SetFlag(pfReadOnly,B);
+End;
+
+Function  TProject.GetProtect : boolean;
+Begin
+  Result:=GetFlag(pfProtect);
+End;
+
+Procedure TProject.SetProtect(B : boolean);
+Begin
+  SetFlag(pfProtect,B);
+End;
+
+Function  TProject.GetHide : boolean;
+Begin
+  Result:=GetFlag(pfHideScheme);
+End;
+
+Procedure TProject.SetHide(B : boolean);
+Begin
+  SetFlag(pfHideScheme,B);
+End;
+
+Procedure   TProject.InsertDevice(ParentName,DeviceName,FileName : string; P : TProject);
+Var
+  DeviceItem : TProjectItem;
+Begin
+  if Not Assigned(P) then Exit;
+  if Length(ParentName)=0 then ParentName:=ProjectRootName
+    else ParentName:=SetExt(ParentName,PointExt);
+  FileName  :=SetExt(FileName  ,PointExt);
+  DeviceItem:=TProjectItem.Create(DeviceName,FileName,P.FileName);
+  if Not Assigned(DeviceItem) then Exit;
+  if P.PrepareForRead(DeviceItem.FileName) then
+    if Not DeviceItem.ReadData(P.Stream) then
+      Begin DeviceItem.Free; Exit; End;
+  if Not AddChild(ParentName,DeviceItem,-1) then
+    Begin DeviceItem.Free; Exit; End;
+  ProjectInspector.InsertDevice(ParentName,DeviceName,FileName,Self,P,True);
+End;
+
+Procedure   TProject.DeleteDevice(ParentName,FileName : string; P : TProject);
+Begin
+  if Not Assigned(P) then Exit;
+  if Length(ParentName)=0 then ParentName:=ProjectRootName
+    else ParentName:=SetExt(ParentName,PointExt);
+  FileName  :=SetExt(FileName  ,PointExt);
+  DeleteChildByName(ParentName,FileName,P);
+  ProjectInspector.DeleteDevice(ParentName,FileName,Self,P);
+End;
+
+Procedure   TProject.ChangeDeviceName(FileName,Name : string; P : TProject);
+Var
+  PI : TProjectItem;
+  RC : RChangeName;
+Begin
+  if Not Assigned(P) then Exit;
+  FileName:=SetExt(FileName,PointExt);
+  PI:=GetItem(FileName);  if Not Assigned(PI) then Exit;
+  PI.Name:=Name;
+  if PI.Save then
+    ProjectInspector.ChangeDeviceName(FileName,Name,P);
+  PI.Free;
+  RC.Project:=P; RC.FileName:=FileName; RC.NewName:=Name;
+  SendAppMessage(cmRefreshTitle,Longint(@RC));
+End;
+
+Function    TProject.GetStream : TNStream;
+Begin
+  Result:=ResFile.Stream;
+End;
+
+Constructor TProject.Create(AFileName : string);
+Const
+  cPath : string = '\\amhts_reev\rpasps\rp\lLHCCDAB\IN';
+Var
+  S      : string;
+  Stream : TNStream;
+  P      : TProjectItem;
+  I      : integer;
+  Pos    : longint;
+  Mode   : word;
+  {$IFDEF GSU}
+  C      : char;
+  {$ENDIF}
+  Procedure AError;
+  Begin
+    raise Exception.Create(Format(Ph(pherAccessDenied),[AFileName]));
+  End;
+Begin
+  {$IFDEF MemHeap} RegClass(Self); {$ENDIF}
+  {$IFDEF GSU}
+  S:=cPath; I:=2;
+  While I<Length(S) do
+    Begin C:=S[I]; S[I]:=S[I-1]; S[I-1]:=C; Inc(I,2); End;
+  try
+    PPP:=TFileStream.Create(s+'\device.cur',fmOpenRead);
+    TObject(PPP).Free;
+  except
+    raise Exception.Create('Эта версия программы предназначена для использования только в Гомельском госуниверситете.');
+  End;
+  {$ENDIF}
+  if AFileName='' then Exit;
+  if Not ExistFile(AFileName) then AError;
+  Inherited Create;
+  Params:=TDeviceParameters.Create;
+  Stream:=TNStream.Create(AFileName,fmOpenRead+fmShareDenyNone);
+  try
+    { Проверим сигнатуру файла }
+    S:=SetLenStr(S,Length(ProjectRootName),True);
+    Stream.Read(S[1],Length(ProjectRootName));
+    if S<>ProjectSignature then
+      raise EDataFormatError.Create(aFileName);
+
+    FileName:=AFileName;
+    Flags:=Stream.ReadWord;
+    Link:=1;
+    Pos:=Stream.Position;
+  except
+    Stream.Free; raise;
+  End;
+  Stream.Free;
+  if GetFlag(pfReadOnly) then
+    Begin
+      Mode:=fmOpenRead;
+      TempFileName:=AFileName;
+    End
+  else
+    Begin
+      TempFileName:=TMPPath+GetFreeFileName(TempExt);
+      if Not CopyFile(AFileName,TempFileName) then
+        raise EAccessDenied.Create(TempFileName);
+      Mode:=fmOpenReadWrite;
+    End;
+  Stream:=TNStream.Create(TempFileName,Mode+fmShareDenyWrite);
+  Stream.Seek(Pos,soFromBeginning);
+  ResFile:=TResourceFile.Create(Stream,GetFlag(pfReadOnly));
+  if Not Assigned(ResFile) then
+    Begin
+      AError; Fail;
+    End;
+  if PrepareForRead(ProjectInfo) then
+    Name:=Stream.ReadStr;
+  if PrepareForRead(ProjectPassword) then
+    try Password:=SystemExchange(Stream.ReadStr,33,256);
+    except Password:=''; End;
+  if PrepareForRead(ProjectParameters) then
+    try Params.AsStringInfo:=Stream.ReadStr;
+    except End;
+  if PrepareForRead(ProjectRootName) then
+    Begin
+      ListProject.Add(Self);
+      try
+        P:=GetItem(ProjectRootName);
+        if Assigned(P) then
+          Begin
+            ProjectInspector.AddProject(Self);
+            ProjectInspector.TreeView.Items.BeginUpdate;
+            try
+              For I:=0 to P.Count-1 do
+                ProjectInspector.InsertDevice('',P.Connect[I].Name,
+                  P.Connect[I].FileName,Self,Self,
+                  Not P.Connect[I].IsFolder);
+            finally
+              ProjectInspector.TreeView.Items.EndUpdate;
+            End;
+            P.Free;
+            Exit;
+          End;
+        P.Free;
+      except
+        ListProject.Delete(ListProject.IndexOf(Self)); raise;
+      End;
+    End;
+  AError;
+  I:=ListProject.IndexOf(Self);
+  if I>=0 then ListProject.Delete(I);
+  if Not ResFile.ReadOnly then EraseFile(TempFileName);
+  ResFile.Free;
+End;
+
+Destructor  TProject.Destroy;
+Var F : boolean;
+Begin
+  {$IFDEF MemHeap} UnRegClass(Self); {$ENDIF}
+  ProjectInspector.DeleteProject(FileName);
+  if Assigned(ResFile) then
+    Begin
+      try
+        if Not ResFile.ReadOnly then
+          if Not Save then
+            raise EWriteError.CreateFMT(Ph(pherWriteFile),[FileName]);
+      except
+        on E : Exception do ErrorBox(E.Message,0);
+      End;       
+      F:=Not ResFile.ReadOnly;
+      ResFile.Free;
+      if F then EraseFile(TempFileName);
+    End;
+  Inherited Destroy;
+End;
+
+Function    TProject.Save : boolean;
+Var S : string;
+Begin
+  Result:=False;
+  if ResFile.ReadOnly then Exit;
+  Stream.SeekFromBegin(19);
+  Stream.WriteWord(Flags);
+  if PrepareForWrite(ProjectInfo) then
+    Begin
+      Stream.WriteStr(Name);
+      AfterWrite;
+    End;
+  if PrepareForWrite(ProjectPassword) then
+    Begin
+      Stream.WriteStr(SystemExchange(Password,256,33));
+      AfterWrite;
+    End;
+  if PrepareForWrite(ProjectParameters) then
+    Begin
+      Stream.WriteStr(Params.AsStringInfo);
+      AfterWrite;
+    End;
+  S:=TMPPath+GetFreeFileName(TempExt);
+  CreateFile(S);
+  if ResFile.SwitchTo(TNStream.Create(S,fmOpenReadWrite+fmShareDenyWrite)) then
+    Begin
+      EraseFile(TempFileName);
+      TempFileName:=S;
+      if CopyStreamToFile(ResFile.Stream,TempFileName,FileName) then Result:=True;
+    End;
+End;
+
+Function    TProject.PrepareForRead(AName : string) : boolean;
+Begin
+  PrepareForRead:=ResFile.PrepareForRead(AName);
+End;
+
+Function    TProject.PrepareForWrite(AName : string) : boolean;
+Begin
+  Result:=Not ReadOnly;
+  if Result then
+    Result:=ResFile.PrepareForWrite(AName);
+End;
+
+Procedure   TProject.AfterWrite;
+Begin
+  ResFile.AfterWrite;
+End;
+
+Function    TProject.ExistData(AFileName : string) : boolean;
+Begin
+  ExistData:=(ResFile.ItemByKey(AFileName)<>nil);
+End;
+
+Procedure   TProject.DeleteData(AFileName : string);
+Begin
+  ResFile.Delete(AFileName);
+  AFileName:=DeleteExt(AFileName);
+  ResFile.Delete(AFileName+PointExt);
+  ResFile.Delete(AFileName+CorpusExt);
+  ResFile.Delete(AFileName+SchemeExt);
+  ResFile.Delete(AFileName+AnnExt);
+End;
+
+Procedure   TProject.DeleteThis(aFileName : string);
+Begin
+  ResFile.Delete(AFileName);
+End;
+
+Function    TProject.NewFileName : string;
+Var
+  S : string;
+  I : integer;
+Begin
+  S:='              ';
+  Repeat
+    For I:=1 to Length(S) do
+      S[I]:=Char(Byte('A')+Random(25));
+    if FUserSetFileName then
+      S:=InputBox('Input file name','File name',S);
+  Until Not ExistData(S+PointExt);
+  NewFileName:=S;
+End;
+
+Function    TProject.NewItem(aName,aFileName : string) : TProjectItem;
+Begin
+  Result:=TProjectItem.Create(aName,aFileName,FileName);
+  try
+    Result.Save;
+  except
+    Result.Free; raise;
+  End;
+End;
+
+Function    TProject.NewDevice(ParentName,AName : string) : string;
+Var P : TProjectItem;
+Begin
+  Result:='';
+  Result:=NewFileName+PointExt;
+  if ParentName='' then ParentName:=ProjectRootName;
+  P:=TProjectItem.Create(AName,Result,FileName);
+  try
+    if AddChild(ParentName,P,-1) then
+      Begin
+        P.Save;
+        if ParentName=ProjectRootName then ParentName:='';
+        ProjectInspector.InsertDevice(ParentName,P.Name,P.FileName,Self,P.Project,True);
+      End
+    else Result:='';
+  finally
+    P.Free;
+  End;
+End;
+
+Function    TProject.NewFolder(ParentName,aName : string; Index : integer) : string;
+Var P : TProjectItem;
+Begin
+  Result:='';
+  Result:=NewFileName+PointExt;
+  if ParentName='' then ParentName:=ProjectRootName;
+  P:=TProjectItem.Create(AName,Result,FileName);
+  P.IsFolder:=True;
+  try
+    if AddChild(ParentName,P,Index) then
+      Begin
+        P.Save;
+        if ParentName=ProjectRootName then ParentName:='';
+        ProjectInspector.InsertDevice(ParentName,P.Name,P.FileName,Self,P.Project,False);
+      End
+    else Result:='';
+  finally
+    P.Free;
+  End;
+End;
+
+Function    TProject.GetPointName(FileName : string) : string;
+Var P : TProjectItem;
+Begin
+  Result:='';
+  FileName:=SetExt(FileName,PointExt);
+  if PrepareForRead(FileName) then
+    Begin
+      P:=TProjectItem.Create('',FileName,Self.FileName);
+      try
+        if Not P.ReadDataOnly(Stream) then
+          Begin P.Free; Result:=''; Exit; End;
+        Result:=P.Name;
+      finally
+        P.Free;
+      End;
+    End
+  else Result:=#1;
+End;
+
+Function    TProject.ShortFileName : string;
+Begin
+  Result:=ExtractFileName(FileName);
+End;
+
+Function    TProject.PrepareClose : boolean;
+Begin
+  PrepareClose:=False;
+  if SendAppMessage(cmIsOpenProjectEditor,Longint(Self))<>0 then
+    if MessageDlg(Ph(phdeCloseProjectEditor),
+      mtConfirmation,[mbYes,mbNo],0)=mrNo then Exit;
+  if SendAppMessage(cmCloseProjectEditors,Longint(Self))<>0 then Exit;
+  FreeProject(FileName);
+  PrepareClose:=True;
+End;
+
+Function    TProject.GetItem(FileName : string) : TProjectItem;
+Begin
+  Result:=nil;
+  if PrepareForRead(FileName) then
+    Begin
+      Result:=TProjectItem.Create('',FileName,Self.FileName);
+      if Assigned(Result) then
+        try
+          if Not Result.ReadData(Stream) then
+            Begin Result.Free; Result:=nil; Exit; End;
+        except
+          Result.Free; raise;
+        End;
+    End;
+End;
+
+Function    TProject.AddChild(ParentName : string; Child : TProjectItem; Index : integer) : boolean;
+Var Parent : TProjectItem;
+Begin
+  Result:=False;
+  Parent:=GetItem(ParentName);
+  if Not Assigned(Parent) then Begin Child.Free; Exit; End;
+  if Not Parent.InsertChild(Index,'',Child) then
+    Begin Parent.Free; Exit; End;
+  Result:=Parent.Save;
+  Parent.Free;
+End;
+
+Procedure   TProject.DeleteChild(ParentName : string; Child : TProjectItem);
+Var Parent : TProjectItem;
+Begin
+  Parent:=GetItem(ParentName);
+  if Not Assigned(Parent) then Exit;
+  Parent.DeleteChild(Parent.ChildByName(Child.FileName,Child.Project));
+End;
+
+Procedure   TProject.DeleteChildByName(ParentName,ChildName : string; P : TProject);
+Var Parent : TProjectItem;
+Begin
+  if ParentName='' then ParentName:=ProjectRootName;
+  Parent:=GetItem(ParentName);
+  if Not Assigned(Parent) then Exit;
+  Parent.DeleteChildByName(ChildName,P);
+  Parent.Save;
+  Parent.Free;
+End;
+
+Procedure TProject.SetFlag(AFlag : word; Enable : boolean);
+Begin
+  if Enable then
+    Flags:=Flags or AFlag
+  else
+    Flags:=Flags and Not AFlag;
+End;
+Function  TProject.GetFlag(AFlag : word) : boolean;
+Begin
+  GetFlag:=(Flags and AFlag)=AFlag;
+End;
+
+Function    TProject.FindFirst(FullName : string) : TProjectItem;
+Var SS : string;
+  Function  aGetSubDir(Var S : string) : string;
+  Var
+    I : integer;
+    F : boolean;
+  Begin
+    Result:=''; F:=False;
+    For I:=1 to Length(S) do
+      if S[I]='\' then Begin F:=True; Break; End;
+    if Not F then I:=Length(S)+1;
+    Result:=Copy(S,1,I-1);
+    Delete(S,1,I);
+  End;
+Begin
+  Result:=GetItem(ProjectRootName);
+  if Not Assigned(Result) then Exit;
+  While Length(FullName)>0 do
+    Begin
+      SS:=aGetSubDir(FullName);
+      Result:=Result.ChildByCaption(SS);
+      if Not Assigned(Result) then Exit;
+    End;
+End;
+
+Procedure   TProject.Rename(OldName,NewName : string);
+Var
+  I : integer;
+  Item : TResourceItem;
+  S    : string;
+
+  Function aChange(S : string) : string;
+  Begin
+    if EqualFileName(S,OldName) then Result:=NewName
+      else Result:=S;
+  End;
+  Procedure aCheckPoint;
+  Var
+    P : TProjectItem;
+    I : integer;
+  Begin
+    P:=GetItem(Item.Key);
+    try
+      For I:=0 to P.Count-1 do
+        With P.Connect[I] do ProjectName:=aChange(ProjectName);
+      P.Save;
+    finally
+      P.Free;
+    End;
+  End;
+  Procedure aCheckCorpus;
+  Var
+    C : TCorpus;
+  Begin
+    C:=TCorpus.CreateFromProject(Self,Item.Key,nil);
+    try C.Save;
+    finally
+      C.Free;
+    End;
+  End;
+  Procedure aCheckScheme;
+  Var
+    S : TScheme;
+  Begin
+    S:=TScheme.CreateFromProject(Self,'',Item.Key);
+    try
+      S.Save;
+    finally
+      S.Free;
+    End;
+  End;
+Begin
+  S:=Name; if Length(S)=0 then S:=ExtractFileName(FileName);
+  FormCopy.Push(S);
+  For I:=0 to ResFile.Index.Count-1 do
+    Begin
+      Item:=ResFile.Index[I];
+      if Item.Key=ProjectRootName then S:=PointExt
+        else S:=ExtractFileExt(Item.Key);
+      if S=PointExt then aCheckPoint
+{        else
+      if S=CorpusExt then aCheckCorpus}
+        else
+      if S=SchemeExt then aCheckScheme;
+    End;
+  Save;
+  FormCopy.Pop;
+End;
+{----------------------------------------------------}
+Function  GetProject(AFileName : string) : TProject;
+Var I : integer;
+Begin
+  aFileName:=MyUpperCase(ExtractFileName(aFileName));
+  if aFileName=MyUpperCase(ExtractFileName(cEqualNames.A)) then
+    aFileName:=MyUpperCase(ExtractFileName(cEqualNames.B));
+  For I:=0 to ListProject.Count-1 do
+    if MyUpperCase(TProject(ListProject.Items[I]).ShortFileName)=aFileName then
+      Begin
+        Result:=TProject(ListProject.Items[I]);
+        Exit;
+      End;
+  Result:=nil;
+End;
+
+Procedure LoadProject(AFileName : string);
+Begin
+  if aFileName='' then Exit;
+  try
+    if Assigned(GetProject(AFileName)) then Exit;
+    TProject.Create(AFileName);
+    {$IFDEF GSU}
+    MagicSign:=123454322;
+    if Not Assigned(PPP) then Inc(MagicSign) else Dec(MagicSign);
+    {$ENDIF}
+  except
+    on E : Exception do
+      if Assigned(Application.OnException) then Application.OnException(nil,E)
+        else Application.ShowException(E);
+  End;
+End;
+
+Procedure FreeProject(AFileName : string);
+Var P : TProject;
+Begin
+  P:=GetProject(AFileName);
+  if Assigned(P) then ListProject.FreeItem(P);
+End;
+
+Procedure ClearProjects;
+Begin
+  ListProject.FreeAll;
+End;
+
+Procedure InitProjectList;
+Begin
+  ListProject:=TNList.Create;
+End;
+
+Procedure DoneProjectList;
+Begin
+  ListProject.Free;
+End;
+
+Procedure CreateProject(FileName : string);
+Var
+  Stream : TNStream;
+  P      : TResourceFile;
+  I      : TProjectItem;
+Begin
+  Stream:=TNStream.Create(FileName,fmCreate);
+  if Not Assigned(Stream) then Exit;
+  StrOnlyToStream(Stream,ProjectSignature);
+  Stream.WriteWord(0);
+  P:=TResourceFile.CreateNew(Stream);
+  if Assigned(P) then
+    Begin
+      I:=TProjectItem.CreateFirst;
+      if Not Assigned(I) then Exit;
+      if P.PrepareForWrite(I.FileName) then
+        Begin
+          if Not I.WriteData(Stream) then
+            Begin
+              I.Free;
+              P.Free;
+              EraseFile(FileName);
+              Exit;
+            End;
+          P.AfterWrite;
+        End;
+      I.Free;
+      P.Free;
+    End
+  else Stream.Free;
+End;
+
+Function  GetProjectAt(I : integer) : TProject;
+Begin
+  Result:=TProject(ListProject[I]);
+End;
+
+Function  GetProjectFileNameAt(I : integer) : string;
+Begin
+  Result:=GetProjectAt(I).FileName;
+End;
+
+Procedure RenameStop(S : TObject);
+Begin
+  StopRename:=True;
+End;
+
+Procedure RenameProject(ProjectName,NewName : string);
+Var
+  I : integer;
+  P : TProject;
+Begin
+  cEqualNames.B:=NewName;
+  cEqualNames.A:=ProjectName;
+  StopRename:=False;
+  FormCopy:=CreateCopyForm(True,@RenameStop);
+  Application.ProcessMessages;
+  try
+    FormCopy.Push('Prepare...');
+    For I:=0 to ListProject.Count-1 do
+      Begin
+        P:=ListProject[I];
+        if EqualFileName(P.FileName,ProjectName) then
+          P.FileName:=NewName;
+        if StopRename then Exit;
+        Application.ProcessMessages;
+      End;
+    FormCopy.Pop;
+    For I:=0 to ListProject.Count-1 do
+      Begin
+        P:=ListProject[I];
+        P.Rename(ProjectName,NewName);
+        if StopRename then Exit;
+        Application.ProcessMessages;
+      End;
+  finally
+    cEqualNames.B:='';
+    cEqualNames.A:='';
+    FormCopy.Release; FormCopy:=nil;
+  End;
+End;
+
+Function  IsEqualProject(FileName1,FileName2 : string) : boolean;
+Begin
+  Result:=StrIComp(PChar(ExtractFileName(FileName1)),
+    PChar(ExtractFileName(FileName2)))=0;
+End;
+
+End.

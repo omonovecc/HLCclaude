@@ -1,0 +1,151 @@
+object TextParametersForm: TTextParametersForm
+  Left = 258
+  Top = 141
+  Width = 364
+  Height = 201
+  HelpContext = 1
+  BorderIcons = [biSystemMenu]
+  Caption = 'Text parameters'
+  Color = clBtnFace
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  HelpFile = 'Windows\TextParameters.htm'
+  OldCreateOrder = True
+  Position = poScreenCenter
+  Scaled = False
+  OnCreate = FormCreate
+  OnHelp = FormHelp
+  PixelsPerInch = 96
+  TextHeight = 16
+  object LabelText: TLabel
+    Left = 4
+    Top = 8
+    Width = 25
+    Height = 16
+    Caption = '&Text'
+    FocusControl = EditText
+  end
+  object PanelText: TPanel
+    Left = 0
+    Top = 114
+    Width = 356
+    Height = 60
+    Align = alBottom
+    BevelOuter = bvLowered
+    BorderWidth = 2
+    BorderStyle = bsSingle
+    Caption = 'PanelText'
+    TabOrder = 2
+    object Image: TImageWithScroll
+      Left = 3
+      Top = 3
+      Width = 346
+      Height = 50
+      Align = alClient
+    end
+  end
+  object GroupBoxStyle: TGroupBox
+    Left = 4
+    Top = 53
+    Width = 285
+    Height = 55
+    Caption = '&Style'
+    TabOrder = 1
+    object CheckBoxBold: TCheckBox
+      Left = 8
+      Top = 16
+      Width = 137
+      Height = 17
+      Caption = '&Bold'
+      TabOrder = 0
+      OnClick = Draw
+    end
+    object CheckBoxItalic: TCheckBox
+      Left = 8
+      Top = 33
+      Width = 137
+      Height = 17
+      Caption = '&Italic'
+      TabOrder = 1
+      OnClick = Draw
+    end
+    object CheckBoxStrikeout: TCheckBox
+      Left = 148
+      Top = 33
+      Width = 129
+      Height = 17
+      Caption = 'Stri&keout'
+      TabOrder = 3
+      OnClick = Draw
+    end
+    object CheckBoxUnderline: TCheckBox
+      Left = 148
+      Top = 16
+      Width = 129
+      Height = 17
+      Caption = '&Underline'
+      TabOrder = 2
+      OnClick = Draw
+    end
+  end
+  object EditText: TEdit
+    Left = 44
+    Top = 4
+    Width = 157
+    Height = 21
+    AutoSize = False
+    TabOrder = 0
+    Text = 'EditText'
+    OnChange = Draw
+  end
+  object ButtonOk: TButton
+    Left = 272
+    Top = 4
+    Width = 81
+    Height = 21
+    Caption = 'O&k'
+    Default = True
+    ModalResult = 1
+    TabOrder = 3
+  end
+  object ButtonCancel: TButton
+    Left = 272
+    Top = 28
+    Width = 81
+    Height = 21
+    Cancel = True
+    Caption = 'Cancel'
+    ModalResult = 2
+    TabOrder = 4
+  end
+  object EditSize_: TEdit
+    Left = 204
+    Top = 4
+    Width = 41
+    Height = 24
+    TabOrder = 5
+    Text = '0'
+    OnChange = Draw
+  end
+  object EditSize: TUpDown
+    Left = 245
+    Top = 4
+    Width = 16
+    Height = 24
+    Associate = EditSize_
+    Min = 0
+    Position = 0
+    TabOrder = 6
+    Wrap = False
+  end
+  object ColorBox: TEditColor
+    Left = 44
+    Top = 32
+    Width = 157
+    Height = 23
+    TabOrder = 7
+  end
+end

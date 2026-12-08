@@ -1,0 +1,94 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<title>Подпрограммы и циклы</title>
+</head>
+
+<body background="fon.jpg">
+<b>
+
+<p align="center"><big><font color="#0000FF"><u>Подпрограммы и циклы</u></font></big></p>
+</b>
+
+<p>VHDL имеет следующие конструкции для
+дублирования логики:
+
+<ul>
+  <li>generate</li>
+  <li>loop</li>
+  <li>for loop</li>
+  <li>while loop</li>
+  <li>function</li>
+  <li>procedure</li>
+</ul>
+
+<p>Эти конструкции синтезируются в логику,
+которая дублируется для каждого вызова
+подпрограммы и для каждой итерации цикла. </p>
+
+<p>Индексы в циклах должны быть константами, иначе
+логика дублируется для всех возможных значений
+индекса, что может дать весьма большую схему.</p>
+
+<p><small>entity loop_stmt is<br>
+&nbsp; port (a: bit_vector (0 to 3); <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; m: out bit_vector (0 to 3));<br>
+end loop_stmt;<br>
+architecture example of loop_stmt is<br>
+begin<br>
+&nbsp; process (a)<br>
+&nbsp;&nbsp;&nbsp; variable b:bit;<br>
+&nbsp; begin<br>
+&nbsp;&nbsp;&nbsp; b := '1';<br>
+&nbsp;&nbsp;&nbsp; for i in 0 to 3 loop --don't need to declare i<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b := a(3-i) and b;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; m(i) &lt;= b;<br>
+&nbsp;&nbsp;&nbsp; end loop;<br>
+&nbsp; end process;<br>
+end example;</small><br>
+</p>
+
+<p>В цикле должна быть возможна оценка количества
+итераций во время компиляции. Это накладывает
+ограничения на while-цикл (а какже for-цикл). Эти циклы
+обязательно должны заканчиваться по условию,
+зависящему только от металогического выражения
+(вычисляемого во время компиляции). Если же цикл
+кончается по условию, зависящему от сигнала, то в
+результате получится бесконечный цикл.</p>
+
+<p>Циклы могут заканчиваться по exit, или же
+отдельные итерации могут обрываться по next. При
+симуляции exit или next могут ускорить процесс
+симуляции, однако для синтеза, где каждая
+итерация выливается в железо, ускорение (работы
+схемы) сомнительно. Наоборот, exit или next могут
+синтезироваться в логику, от которой зависит
+следующая итерация, что в результате дает цепную
+структуру с большой задержкой прохождения
+сигнала.</p>
+
+<p>Функция всегда заканчивается return со значением
+возврата. Return может использоваться и в
+процедурах, но никакого значения не возвращается</p>
+
+<p><small>entity subprograms is<br>
+&nbsp; port (a: bit_vector (0 to 2); <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; m: out bit_vector (0 to 2));<br>
+end subprograms;<br>
+architecture example of subprograms is<br>
+&nbsp; function simple (w, x, y: bit) return bit is<br>
+&nbsp; begin<br>
+&nbsp;&nbsp;&nbsp; return (w and x) or y;<br>
+&nbsp; end;<br>
+begin<br>
+&nbsp; process (a)<br>
+&nbsp; begin<br>
+&nbsp;&nbsp;&nbsp; m(0) &lt;= simple(a(0), a(1), a(2));<br>
+&nbsp;&nbsp;&nbsp; m(1) &lt;= simple(a(2), a(0), a(1));<br>
+&nbsp;&nbsp;&nbsp; m(2) &lt;= simple(a(1), a(2), a(0));<br>
+&nbsp; end process;<br>
+end example;</small></p>
+</body>
+</html>

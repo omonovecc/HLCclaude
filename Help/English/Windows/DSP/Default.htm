@@ -1,0 +1,73 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<TITLE>DSP Viewer</TITLE>
+</head>
+
+<BODY BGCOLOR="#FFFFFF" background="..\..\picture\fon.jpg" text="#000000" link="#0000FF" vlink="#808080" alink="#996600">
+
+<B>
+<P ALIGN="CENTER">Mapping of signals.</P>
+
+</B><P ALIGN="CENTER"><IMG SRC="DspViewer.gif" ></P>
+<P>&#9; This window is intended for the analysis (mapping and listening) of digital signals.</P>
+<P>&#9; At designing the window of the signal analysis (DSP analysis) the main advantages of mapping signals of the existing popular sound editors such as: Sound Forge, Wave Lab, Cool Edit and Golden Wave, were taken into account. All editors allow to view different sound files, which it is possible to consider as digital signals, and also allow to change intervals of review (scrolling), scale (zooming) and to edit separate samples. The window of the analysis is oriented to usage of &quot mouse&quot for execution of all enumerated function (except editing), and also additional functions. Main properties of the window of the analysis:</P>
+                                                                                                                                                          
+<UL>
+<P ALIGN="JUSTIFY"><LI>Possibility of simultaneous mapping of large number of signals on wide time intervals. It is possible to consider a signal as data from some bus with a minimum quantity of lines equal 2. Most significant bit of such bus is considered as sign. In the system HLCCAD a minimum time interval is 1 picosecond (1ps=10<SUP>-12</SUP> sec.), therefore task was to have possibility to view signals on an interval about 100 000 s. with sampling rate (SR) 1ps. </LI></P>
+<P ALIGN="JUSTIFY"><LI>By pushing and holding the left mouse button it is possible to fulfil scrolling, i.e. to displace viewport with mouse movement.</LI></P>
+<P ALIGN="JUSTIFY"><LI>By pushing and holding the left mouse button with Shift key it is possible to fulfil zooming, i.e. to change limits of review of a signal on vertical axis. On an axis of samples zooming happens concerning zero. If the time axis (value of samples is equal to zero) is in viewport, zooming happens simultaneously and symmetric for two sides.</LI></P>
+<P ALIGN="JUSTIFY"><LI>In parameters of signals it is possible to install a current signal (is mapped more fatly) and to change a number system. The number system can be selected from the drop down list (2 (binary), 8 (octal), 10 (decimal), 16 (hex), 256 (char), 3, 4, 5, 6, 7, 9, 11, 12, 13, 14, 15) or it is possible to enter any number system in an interval [2,256].</LI></P>
+<P ALIGN="JUSTIFY"><LI>It is possible to select from parameters of a line one of four types of connection of points: a straight line (connection by a segment), Stair, Frequency (mapping only of segments from a time axis to values of samples), Approximating (cubic approximating of four neighbouring samples with some smoothness in places of joining).</LI></P></UL>
+
+<P ALIGN="JUSTIFY">There is an area in the window of the analysis  - panel of fast buttons, which allow easily to control properties of mapping. The assignments of icons is represented in the table.</P>
+<P ALIGN="CENTER"><IMG SRC="DspToolBar.gif" WIDTH=601 HEIGHT=19></P>
+<P ALIGN="CENTER">Fig. The panel of fast buttons</P>
+<P ALIGN="CENTER"><CENTER><TABLE BORDER CELLSPACING=1 CELLPADDING=9 WIDTH=743>
+<TR><TD WIDTH="21%" VALIGN="TOP">
+<P ALIGN="CENTER">Icon</TD>
+<TD WIDTH="79%" VALIGN="TOP">
+<P ALIGN="CENTER">Function</TD>
+</TR>
+<TR><TD WIDTH="21%" VALIGN="TOP">
+<P ALIGN="JUSTIFY"><IMG SRC="..\..\picture\DspSaveBtn.gif"></TD>
+<TD WIDTH="79%" VALIGN="TOP">
+<P ALIGN="JUSTIFY">Saves a current signal in the Wave format with given parameters</TD>
+</TR>
+<TR><TD WIDTH="21%" VALIGN="TOP">
+<P ALIGN="JUSTIFY"><IMG SRC="..\..\picture\DspPlayBtn.gif"></TD>
+<TD WIDTH="79%" VALIGN="TOP">
+<P ALIGN="JUSTIFY">Plays a current signal If the audio equipment (sound card) is installed, otherwise displays diagnostic error message.</TD>
+</TR>
+<TR><TD WIDTH="21%" VALIGN="TOP">
+<P ALIGN="JUSTIFY"><IMG SRC="..\..\picture\DspRepaintBtn.gif"></TD>
+<TD WIDTH="79%" VALIGN="TOP">
+<P ALIGN="JUSTIFY">Redraws all signals and viewport.</TD>
+</TR>
+<TR><TD WIDTH="21%" VALIGN="TOP">
+<P ALIGN="JUSTIFY"><IMG SRC="..\..\picture\DspZoomBtn.gif"><IMG SRC="..\..\picture\DspZoomBtn_.gif"></TD>
+<TD WIDTH="79%" VALIGN="TOP">
+<P ALIGN="JUSTIFY">Installs (in a pressed status) or removes automatic zooming of signals.</TD>
+</TR>
+<TR><TD WIDTH="21%" VALIGN="TOP">
+<P ALIGN="JUSTIFY"><IMG SRC="..\..\picture\DspLegendBtn.gif"><IMG SRC="..\..\picture\DspLegendBtn_.gif"></TD>
+<TD WIDTH="79%" VALIGN="TOP">
+<P ALIGN="JUSTIFY">Maps or hides a legend - list of names of all signals with the indicating of their colour.</TD>
+</TR>
+<TR><TD WIDTH="21%" VALIGN="TOP">
+<P ALIGN="JUSTIFY"><IMG SRC="..\..\picture\DspOptions.gif"><IMG SRC="..\..\picture\DspOptions_.gif"></TD>
+<TD WIDTH="79%" VALIGN="TOP">
+<P ALIGN="JUSTIFY">Maps or hides the options panel.</TD>
+</TR>
+</TABLE>
+</CENTER></P>
+
+<UL>
+
+<P ALIGN="JUSTIFY"><LI>It is possible to view a legend of all signals - list of names of signals with the indicating of their colour.</LI></P>
+<P ALIGN="JUSTIFY"><LI>It is possible to change an amount of divisions on two axes, and with increasing of an interval of mapping on a time axis the amount of divisions automatically diminishes for optimum layout of all labels.</LI></P>
+<P ALIGN="JUSTIFY"><LI>Saving of a current signal in the sound format. This property is necessary that the outcomes of conversions could be used in any sound editor. From all spectrum of existing sound formats, such as: Wave, PCM, ADPCM, MOD, AU, AIFF, MP3, VQF, VOC the Wave format  was selected. This format is one of formats of files of the RIFF set  (Resource Interchange File Format). Apart from ordinary discrete values, number of bit, number of channels and values of audio levels, in wave file can be added also additional set of parameters, for example: labels of positions for synchronization, total of discrete values, order of playback of different parts of the sound file, and additional text information. It is possible to install on the options panel the main parameters of Wave files: sampling rate (48000, 44100, 32000, 22050, 16000, 11025, 8000, 6000 and 5500 Hz) and number of bit (8,16) for values of samples. Thus it is possible to save a signal with any parameters, that allows to create the sound file with a professional tonal quality (signal frequency 48000 and 44100; 16 bits).</LI></P>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,131 @@
+object SchemeParametersForm: TSchemeParametersForm
+  Left = 169
+  Top = 109
+  HelpContext = 1
+  BorderStyle = bsDialog
+  Caption = 'Scheme parameters'
+  ClientHeight = 140
+  ClientWidth = 340
+  Color = clBtnFace
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  HelpFile = 'Windows\SchemeParameters.htm'
+  OldCreateOrder = True
+  Position = poScreenCenter
+  Scaled = False
+  OnCreate = FormCreate
+  OnHelp = FormHelp
+  PixelsPerInch = 120
+  TextHeight = 16
+  object LabelTestFile: TLabel
+    Left = 8
+    Top = 94
+    Width = 97
+    Height = 16
+    AutoSize = False
+    Caption = 'Test file'
+  end
+  object GroupBoxName: TGroupBox
+    Left = 0
+    Top = 0
+    Width = 337
+    Height = 86
+    TabOrder = 0
+    object LabelProjectName: TLabel
+      Left = 8
+      Top = 28
+      Width = 105
+      Height = 16
+      AutoSize = False
+      Caption = 'Project name'
+    end
+    object LabelModified: TLabel
+      Left = 8
+      Top = 44
+      Width = 105
+      Height = 16
+      AutoSize = False
+      Caption = 'Modified time'
+    end
+    object LabelTime: TLabel
+      Left = 120
+      Top = 45
+      Width = 207
+      Height = 16
+      AutoSize = False
+      Caption = '<>'
+    end
+    object EditProjectName: TLabel
+      Left = 120
+      Top = 26
+      Width = 208
+      Height = 16
+      AutoSize = False
+      Caption = '<>'
+    end
+    object EditName: TLabel
+      Left = 120
+      Top = 12
+      Width = 207
+      Height = 16
+      AutoSize = False
+      Caption = '<>'
+    end
+    object LabelName: TLabel
+      Left = 8
+      Top = 12
+      Width = 105
+      Height = 16
+      AutoSize = False
+      Caption = 'Name'
+    end
+    object LabelCountPackages_: TLabel
+      Left = 8
+      Top = 63
+      Width = 105
+      Height = 16
+      AutoSize = False
+      Caption = 'Count packages'
+    end
+    object LabelCountPackages: TLabel
+      Left = 120
+      Top = 63
+      Width = 208
+      Height = 16
+      AutoSize = False
+      Caption = '<>'
+    end
+  end
+  object ButtonOk: TButton
+    Left = 172
+    Top = 117
+    Width = 82
+    Height = 20
+    Caption = 'O&k'
+    Default = True
+    ModalResult = 1
+    TabOrder = 1
+  end
+  object ButtonCancel: TButton
+    Left = 256
+    Top = 117
+    Width = 80
+    Height = 20
+    Cancel = True
+    Caption = 'Cancel'
+    ModalResult = 2
+    TabOrder = 2
+  end
+  object EditTestFile: TEditFileName
+    Left = 120
+    Top = 92
+    Width = 217
+    Height = 21
+    BorderStyle = bsSingle
+    Enabled = True
+    TabOrder = 3
+  end
+end

@@ -1,0 +1,11 @@
+Describe = PPD sources
+Masks = *.ppd
+Script = Scripts\PPD.ccs
+Translator = $CopyToOutputFile
+ExecuteDir = project
+Path = 
+OutputExt = ppd
+BeforeDelFiles = 
+AfterDelFiles = 
+Intermediate =
+HelpIndex =

@@ -1,0 +1,16 @@
+Input_contacts_count = 3
+
+D1
+D2
+D3
+
+Output_contacts_count = 1
+
+Q1
+
+Table
+
+  1  *  *    0
+  *  1  *    0
+  *  *  1    0
+  *  *  *    1

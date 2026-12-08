@@ -1,0 +1,260 @@
+object ColorEditorForm: TColorEditorForm
+  Left = 226
+  Top = 101
+  HelpContext = 1
+  BorderStyle = bsDialog
+  Caption = 'Palette editor'
+  ClientHeight = 391
+  ClientWidth = 670
+  Color = clBtnFace
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -14
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  HelpFile = 'Windows\ColorEditor.htm'
+  OldCreateOrder = True
+  Position = poScreenCenter
+  ShowHint = True
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnHelp = FormHelp
+  PixelsPerInch = 120
+  TextHeight = 17
+  object Bevel1: TBevel
+    Left = 0
+    Top = 354
+    Width = 670
+    Height = 4
+    Align = alBottom
+    Shape = bsBottomLine
+  end
+  object PanelList: TPanel
+    Left = 0
+    Top = 0
+    Width = 213
+    Height = 354
+    Align = alLeft
+    BevelOuter = bvNone
+    TabOrder = 0
+    object LabelElements_: TLabel
+      Left = 8
+      Top = 5
+      Width = 64
+      Height = 17
+      Caption = '&Elements :'
+    end
+    object List: TListBox
+      Left = 8
+      Top = 24
+      Width = 197
+      Height = 328
+      ItemHeight = 17
+      TabOrder = 0
+      OnClick = ListClick
+    end
+  end
+  object PanelEditor: TPanel
+    Left = 213
+    Top = 0
+    Width = 190
+    Height = 354
+    Align = alLeft
+    BevelOuter = bvNone
+    TabOrder = 1
+    object LabelColor: TLabel
+      Left = 10
+      Top = 10
+      Width = 32
+      Height = 17
+      Caption = 'Color'
+    end
+    object PanelColors: TPanel
+      Left = 8
+      Top = 29
+      Width = 174
+      Height = 174
+      BevelInner = bvRaised
+      BevelOuter = bvLowered
+      Caption = 'PanelColors'
+      TabOrder = 0
+      object Color: TColorGrid
+        Left = 3
+        Top = 3
+        Width = 160
+        Height = 160
+        BackgroundEnabled = False
+        TabOrder = 0
+        TabStop = True
+        OnChange = ColorChange
+      end
+    end
+    object GroupText: TGroupBox
+      Left = 8
+      Top = 203
+      Width = 174
+      Height = 150
+      Caption = 'Text attributes :'
+      TabOrder = 1
+      object CheckBold: TCheckBox
+        Left = 8
+        Top = 78
+        Width = 158
+        Height = 17
+        Caption = '&Bold'
+        TabOrder = 2
+        OnClick = ColorChange
+      end
+      object CheckItalic: TCheckBox
+        Left = 8
+        Top = 102
+        Width = 158
+        Height = 17
+        Caption = '&Italic'
+        TabOrder = 3
+        OnClick = ColorChange
+      end
+      object CheckUnderline: TCheckBox
+        Left = 8
+        Top = 126
+        Width = 158
+        Height = 17
+        Caption = '&Underline'
+        TabOrder = 4
+        OnClick = ColorChange
+      end
+      object FontName: TComboBox
+        Left = 8
+        Top = 18
+        Width = 150
+        Height = 25
+        ItemHeight = 17
+        Sorted = True
+        TabOrder = 0
+        OnChange = ColorChange
+      end
+      object Size: TSpinEdit
+        Left = 8
+        Top = 46
+        Width = 150
+        Height = 27
+        MaxValue = 32
+        MinValue = 2
+        TabOrder = 1
+        Value = 2
+        OnChange = ColorChange
+      end
+    end
+  end
+  object PanelImage: TPanel
+    Left = 403
+    Top = 0
+    Width = 267
+    Height = 354
+    Align = alClient
+    BevelOuter = bvLowered
+    BevelWidth = 2
+    TabOrder = 2
+    object Image: TImageWithScroll
+      Left = 2
+      Top = 2
+      Width = 263
+      Height = 350
+      Align = alClient
+    end
+  end
+  object PanelBottom: TPanel
+    Left = 0
+    Top = 358
+    Width = 670
+    Height = 33
+    Align = alBottom
+    BevelOuter = bvNone
+    TabOrder = 3
+    object ButtonLoad: TSpeedButton
+      Left = 9
+      Top = 3
+      Width = 30
+      Height = 30
+      Hint = 'Load palette'
+      Flat = True
+      Glyph.Data = {
+        72010000424D7201000000000000760000002800000015000000150000000100
+        040000000000FC00000000000000000000001000000010000000000000000000
+        80000080000000808000800000008000800080800000C0C0C000808080000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+        7777777770007777777777777777777770007777777777777777777770007777
+        77777777777777777000777800000000000007777000777007B7B7B7B7B7B077
+        70007770F07B7B7B7B7B707770007770B0B7B7B7B7B7B70770007770FB0B7B7B
+        7B7B7B0770007770BF07B7B7B7B7B7B070007770FBF000007B7B7B7070007770
+        BFBFBFBF0000000770007770FBFBFBFBFBFB077770007770BFBFBFBFBFBF0777
+        70007770FBFBF000000077777000777700000777777777777000777777777777
+        7777777770007777777777777777777770007777777777777777777770007777
+        77777777777777777000777777777777777777777000}
+      Spacing = 0
+      OnClick = ButtonLoadClick
+    end
+    object ButtonSave: TSpeedButton
+      Left = 39
+      Top = 3
+      Width = 30
+      Height = 30
+      Hint = 'Save palette'
+      Flat = True
+      Glyph.Data = {
+        72010000424D7201000000000000760000002800000015000000150000000100
+        040000000000FC00000000000000000000001000000010000000000000000000
+        80000080000000808000800000008000800080800000C0C0C000808080000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+        7777777770007777777777777777777770007777777777777777777770007777
+        8000000000000877700077770CC08CCF770CC077700077770CC08CCF770CC077
+        700077770CC07887770CC077700077770CC60000006CC077700077770CCCCCCC
+        CCCCC077700077770C6000000006C077700077770C0FFFFFFFF0C07770007777
+        0C0FFFFFFFF0C077700077770C0FFFFFFFF0C077700077770C0FFFFFFFF0C077
+        70007777000FFFFFFFF00077700077770C0FFFFFFFF0C0777000777780000000
+        0000087770007777777777777777777770007777777777777777777770007777
+        77777777777777777000777777777777777777777000}
+      OnClick = ButtonSaveClick
+    end
+    object ButtonDefault: TSpeedButton
+      Left = 76
+      Top = 3
+      Width = 30
+      Height = 30
+      Hint = 'Get default palette'
+      Flat = True
+      Glyph.Data = {
+        42010000424D4201000000000000760000002800000011000000110000000100
+        040000000000CC00000000000000000000001000000010000000000000000000
+        80000080000000808000800000008000800080800000C0C0C000808080000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+        7777700000007077707777777777700000007707707777777777700000007700
+        007777777777700000007770707777000777700000007770007770FBF0777000
+        00007777007770BFBF0770000000777777000BFBFBF070000000777770BFBFB0
+        BFB07000000077770BFBFB0C0BF07000000077770FB0BFB0BFB0700000007777
+        0B0A0BFBFBF07000000077770FB0BFB0BFB070000000777770FBFB090BF07000
+        00007777770FBFB0BF0770000000777777700BFBF07770000000777777770000
+        077770000000}
+      OnClick = ButtonDefaultClick
+    end
+    object ButtonOk: TBitBtn
+      Left = 432
+      Top = 4
+      Width = 103
+      Height = 27
+      Caption = 'O&k'
+      ModalResult = 1
+      TabOrder = 0
+    end
+    object ButtonCancel: TBitBtn
+      Left = 549
+      Top = 3
+      Width = 104
+      Height = 27
+      Cancel = True
+      Caption = 'Cancel'
+      ModalResult = 2
+      TabOrder = 1
+    end
+  end
+end

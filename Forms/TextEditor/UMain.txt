@@ -1,0 +1,50 @@
+object MainForm: TMainForm
+  Left = 254
+  Top = 173
+  Width = 354
+  Height = 198
+  Caption = 'MainForm'
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  PixelsPerInch = 120
+  TextHeight = 16
+  object Panel1: TPanel
+    Left = 194
+    Top = 0
+    Width = 152
+    Height = 166
+    Align = alRight
+    BevelOuter = bvNone
+    TabOrder = 0
+    object ButtonLines: TButton
+      Left = 32
+      Top = 16
+      Width = 97
+      Height = 25
+      Caption = 'Edit lines...'
+      TabOrder = 0
+      OnClick = ButtonLinesClick
+    end
+    object ButtonFile: TButton
+      Left = 32
+      Top = 56
+      Width = 97
+      Height = 25
+      Caption = 'Edit text file...'
+      TabOrder = 1
+      OnClick = ButtonFileClick
+    end
+  end
+  object Panel2: TPanel
+    Left = 0
+    Top = 0
+    Width = 194
+    Height = 166
+    Align = alClient
+    BevelOuter = bvNone
+    TabOrder = 1
+  end
+end

@@ -1,0 +1,80 @@
+object ObjectsViewer: TObjectsViewer
+  Left = 277
+  Top = 17
+  Width = 518
+  Height = 492
+  Caption = 'ObjectsViewer'
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -10
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  OldCreateOrder = True
+  PopupMenu = PopupMenu1
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Panel1: TPanel
+    Left = 0
+    Top = 0
+    Width = 510
+    Height = 465
+    Align = alClient
+    Caption = 'Panel1'
+    TabOrder = 0
+    object Splitter1: TSplitter
+      Left = 189
+      Top = 1
+      Width = 3
+      Height = 463
+      Cursor = crHSplit
+    end
+    object Memo1: TMemo
+      Left = 192
+      Top = 1
+      Width = 317
+      Height = 463
+      Align = alClient
+      TabOrder = 0
+    end
+    object TreeView1: TTreeView
+      Left = 1
+      Top = 1
+      Width = 188
+      Height = 463
+      Align = alLeft
+      Indent = 19
+      SortType = stText
+      TabOrder = 1
+      OnDblClick = TreeView1DblClick
+      OnDeletion = TreeView1Deletion
+      OnKeyDown = TreeView1KeyDown
+      OnKeyUp = TreeView1KeyUp
+      OnMouseDown = TreeView1MouseDown
+    end
+  end
+  object PopupMenu1: TPopupMenu
+    OnPopup = PopupMenu1Popup
+    Left = 16
+    Top = 16
+    object Ontop1: TMenuItem
+      Caption = 'On &top'
+      OnClick = Ontop1Click
+    end
+    object Fresh1: TMenuItem
+      Caption = '&Fresh'
+      OnClick = Fresh1Click
+    end
+    object Collapse1: TMenuItem
+      Caption = '&Collapse'
+      OnClick = Collapse1Click
+    end
+    object Expand1: TMenuItem
+      Caption = '&Expand'
+      OnClick = Expand1Click
+    end
+  end
+end

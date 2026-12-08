@@ -1,0 +1,12 @@
+Describe = Текст на C для AT90S2313
+Masks = *.c, *.h
+Script = Scripts\C.ccs
+Translator = $Filter($ExeRelative(..\translators-support\iar-avr\msg.exe) --iar-avr, "C:\Apps\iccavr.exe" --debug --dependencies=i $RelSourceName.dep --cpu=2313 --memory_model t $RelSourceFileName -o $RelSourceName.r90)
+ExecuteDir = project
+Path = 
+OutputExt = r90
+BeforeDelFiles = 
+AfterDelFiles = 
+Intermediate =
+HelpIndex = 
+Icon = Icons\C.ico, Icons\H.ico

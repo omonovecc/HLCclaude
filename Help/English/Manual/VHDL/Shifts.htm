@@ -1,0 +1,51 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<title>Shift operators</title>
+</head>
+
+<body background="fon.jpg">
+
+<p align="center"><strong><font color="#0000FF"><u>Shift operators</u></font></strong></p>
+
+<p>VHDL has following operators of shift:
+
+<ul>
+  <li>sll </li>
+  <li>srl </li>
+  <li>sla </li>
+  <li>sra </li>
+  <li>rol </li>
+  <li>ror </li>
+</ul>
+
+<p>Left operand can be an univariate array of type BIT илиr BOOLEAN, but right must be
+a type INTEGER. If right operand - a constant or металогическое expression,
+no logic is not synthesized.</p>
+
+<p><small>entity sr_1 is <br>
+&nbsp; port (a, b,c: in bit_vector (5 downto 0 ); <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ctl : integer range 0 to 2**5 -1; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; w,x,y: out bit_vector (5 downto 0);<br>
+end sr_1;<br>
+architecture example of sr_1 is<br>
+begin<br>
+&nbsp; w &lt;= a sll ctl;-- shift left , fill with '0'<br>
+&nbsp; x &lt;= a sra ctl;-- shift right, fill with a'left[a(5)]<br>
+&nbsp; y &lt;= a rol ctl; -- rotate left <br>
+end example;</small><br>
+</p>
+
+<p>Negative right operand means that shift occurs in the inverse direction. If right
+argument not constant and not металогическое expression and has a type,
+which can take a negative value, конструируется a structure with the
+possibility of shift in both directions. This can cost highly in scheme dearly, for
+instance:</p>
+
+<p><small>function to_natural ( arg : bit_vector) return natural;<br>
+function to_integer ( arg : bit_vector) return integer;<br>
+call to_natural (bv);<br>
+call to_integer (bv); ------ EXPENSIVE</small></p>
+</body>
+</html>

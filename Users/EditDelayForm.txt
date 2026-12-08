@@ -1,0 +1,70 @@
+object InputDelayForm: TInputDelayForm
+  Left = 248
+  Top = 116
+  BorderStyle = bsDialog
+  ClientHeight = 68
+  ClientWidth = 288
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -10
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  OldCreateOrder = True
+  Position = poScreenCenter
+  Scaled = False
+  PixelsPerInch = 96
+  TextHeight = 13
+  object LabelTitle: TLabel
+    Left = 7
+    Top = 17
+    Width = 30
+    Height = 13
+    Caption = '&Delay:'
+    FocusControl = EditDelay
+  end
+  object ButtonOk: TButton
+    Left = 150
+    Top = 46
+    Width = 60
+    Height = 20
+    Caption = 'Ok'
+    Default = True
+    ModalResult = 1
+    TabOrder = 0
+  end
+  object ButtonCancel: TButton
+    Left = 221
+    Top = 46
+    Width = 61
+    Height = 20
+    Cancel = True
+    Caption = 'Cancel'
+    ModalResult = 2
+    TabOrder = 1
+  end
+  object Panel: TPanel
+    Left = 46
+    Top = 13
+    Width = 130
+    Height = 22
+    BevelOuter = bvNone
+    TabOrder = 2
+    object EditDelay: TEditDelay
+      Left = 26
+      Top = 0
+      Width = 85
+      Height = 22
+      MaxLength = 15
+      MaxValue = 0
+      MinValue = 0
+      TabOrder = 0
+      Value = 0
+      OnKeyDown = EditDelayKeyDown
+      ItemIndex = 0
+      Text = '0'
+      Filter = False
+      Editing = False
+    end
+  end
+end

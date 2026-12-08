@@ -1,0 +1,285 @@
+object EnumeratesTypesForm: TEnumeratesTypesForm
+  Left = 220
+  Top = 30
+  Width = 478
+  Height = 449
+  HelpContext = 1
+  BorderIcons = [biSystemMenu, biMaximize]
+  Caption = 'Enumerates types'
+  Color = clBtnFace
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  HelpFile = 'Windows\EnumerateTypes.htm'
+  OldCreateOrder = True
+  Position = poScreenCenter
+  Scaled = False
+  ShowHint = True
+  OnCreate = FormCreate
+  OnHelp = FormHelp
+  OnResize = FormResize
+  PixelsPerInch = 96
+  TextHeight = 16
+  object PageControl: TPageControl
+    Left = 0
+    Top = 0
+    Width = 470
+    Height = 420
+    ActivePage = PageMain
+    Align = alClient
+    TabOrder = 0
+    OnChanging = PageControlChanging
+    object PageMain: TTabSheet
+      Caption = 'List'
+      object List: TListBox
+        Left = 0
+        Top = 0
+        Width = 317
+        Height = 389
+        Align = alClient
+        ItemHeight = 16
+        TabOrder = 0
+        OnDblClick = ListDblClick
+        OnKeyDown = ListKeyDown
+      end
+      object PanelButtons: TPanel
+        Left = 317
+        Top = 0
+        Width = 145
+        Height = 389
+        Align = alRight
+        BevelOuter = bvNone
+        TabOrder = 1
+        object ButtonClose: TBitBtn
+          Left = 16
+          Top = 16
+          Width = 121
+          Height = 27
+          Caption = 'Clos&e'
+          TabOrder = 0
+          OnClick = ButtonCloseClick
+        end
+        object ButtonInsert: TBitBtn
+          Left = 16
+          Top = 128
+          Width = 121
+          Height = 27
+          Caption = '&Insert...'
+          TabOrder = 3
+          OnClick = ButtonInsertClick
+          Glyph.Data = {
+            72010000424D7201000000000000760000002800000015000000150000000100
+            040000000000FC00000000000000000000001000000010000000000000000000
+            80000080000000808000800000008000800080800000C0C0C000808080000000
+            FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+            7777777770007777777777777777777770007777777777777777777770007777
+            7777777777777777700077777777777777777777700077777777000007777777
+            7000777777770AAA077777777000777777770AAA077777777000777770000AAA
+            000077777000777770AAAAAAAAA077777000777770AAAAAAAAA0777770007777
+            70AAAAAAAAA077777000777770000AAA000077777000777777770AAA07777777
+            7000777777770AAA077777777000777777770000077777777000777777777777
+            7777777770007777777777777777777770007777777777777777777770007777
+            77777777777777777000777777777777777777777000}
+        end
+        object ButtonDelete: TBitBtn
+          Left = 16
+          Top = 160
+          Width = 121
+          Height = 27
+          Caption = '&Delete'
+          TabOrder = 4
+          OnClick = ButtonDeleteClick
+          Glyph.Data = {
+            72010000424D7201000000000000760000002800000015000000150000000100
+            040000000000FC00000000000000000000001000000010000000000000000000
+            80000080000000808000800000008000800080800000C0C0C000808080000000
+            FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+            7777777770007777777777777777777770007777777777777777777770007777
+            7777777777777777700077777777777777777777700077777777777777777777
+            7000777777777777777777777000777777777777777777777000777770000000
+            0000777770007777709999999990777770007777709999999990777770007777
+            7099999999907777700077777000000000007777700077777777777777777777
+            7000777777777777777777777000777777777777777777777000777777777777
+            7777777770007777777777777777777770007777777777777777777770007777
+            77777777777777777000777777777777777777777000}
+        end
+        object ButtonClear: TBitBtn
+          Left = 16
+          Top = 232
+          Width = 121
+          Height = 27
+          Caption = '&Clear'
+          TabOrder = 6
+          OnClick = ButtonClearClick
+        end
+        object ButtonEdit: TBitBtn
+          Left = 16
+          Top = 96
+          Width = 121
+          Height = 27
+          Caption = '&Edit...'
+          TabOrder = 2
+          OnClick = ButtonEditClick
+        end
+        object ButtonChangeName: TBitBtn
+          Left = 16
+          Top = 64
+          Width = 121
+          Height = 27
+          Caption = '&Change name...'
+          TabOrder = 1
+          OnClick = ButtonChangeNameClick
+        end
+        object ButtonSave: TBitBtn
+          Left = 16
+          Top = 312
+          Width = 121
+          Height = 27
+          Caption = '&Save...'
+          TabOrder = 8
+          OnClick = ButtonSaveClick
+          Glyph.Data = {
+            72010000424D7201000000000000760000002800000015000000150000000100
+            040000000000FC00000000000000000000001000000010000000000000000000
+            80000080000000808000800000008000800080800000C0C0C000808080000000
+            FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+            7777777770007777777777777777777770007777777777777777777770007777
+            8000000000000877700077770CC08CCF770CC077700077770CC08CCF770CC077
+            700077770CC07887770CC077700077770CC60000006CC077700077770CCCCCCC
+            CCCCC077700077770C6000000006C077700077770C0FFFFFFFF0C07770007777
+            0C0FFFFFFFF0C077700077770C0FFFFFFFF0C077700077770C0FFFFFFFF0C077
+            70007777000FFFFFFFF00077700077770C0FFFFFFFF0C0777000777780000000
+            0000087770007777777777777777777770007777777777777777777770007777
+            77777777777777777000777777777777777777777000}
+        end
+        object ButtonLoad: TBitBtn
+          Left = 16
+          Top = 280
+          Width = 121
+          Height = 27
+          Caption = '&Load...'
+          TabOrder = 7
+          OnClick = ButtonLoadClick
+          Glyph.Data = {
+            72010000424D7201000000000000760000002800000015000000150000000100
+            040000000000FC00000000000000000000001000000010000000000000000000
+            80000080000000808000800000008000800080800000C0C0C000808080000000
+            FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+            7777777770007777777777777777777770007777777777777777777770007777
+            77777777777777777000777800000000000007777000777007B7B7B7B7B7B077
+            70007770F07B7B7B7B7B707770007770B0B7B7B7B7B7B70770007770FB0B7B7B
+            7B7B7B0770007770BF07B7B7B7B7B7B070007770FBF000007B7B7B7070007770
+            BFBFBFBF0000000770007770FBFBFBFBFBFB077770007770BFBFBFBFBFBF0777
+            70007770FBFBF000000077777000777700000777777777777000777777777777
+            7777777770007777777777777777777770007777777777777777777770007777
+            77777777777777777000777777777777777777777000}
+        end
+        object ButtonCopy: TBitBtn
+          Left = 16
+          Top = 200
+          Width = 121
+          Height = 27
+          Caption = 'Cop&y'
+          TabOrder = 5
+          OnClick = ButtonCopyClick
+        end
+      end
+    end
+    object PageEditor: TTabSheet
+      Caption = 'Editor'
+      object Grid: TStringGrid
+        Left = 0
+        Top = 0
+        Width = 317
+        Height = 389
+        Align = alClient
+        ColCount = 4
+        DefaultColWidth = 24
+        RowCount = 2
+        Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goRowMoving, goEditing]
+        ScrollBars = ssVertical
+        TabOrder = 0
+        OnKeyDown = GridKeyDown
+        OnSetEditText = GridSetEditText
+        ColWidths = (
+          24
+          113
+          35
+          159)
+      end
+      object PanelEButton: TPanel
+        Left = 317
+        Top = 0
+        Width = 145
+        Height = 389
+        Align = alRight
+        BevelOuter = bvNone
+        TabOrder = 1
+        object ButtonESave: TBitBtn
+          Left = 16
+          Top = 16
+          Width = 121
+          Height = 27
+          Caption = '&Save'
+          TabOrder = 0
+          OnClick = ButtonESaveClick
+        end
+        object ButtonEInsert: TBitBtn
+          Left = 16
+          Top = 64
+          Width = 121
+          Height = 27
+          Caption = '&Insert...'
+          TabOrder = 1
+          OnClick = ButtonEInsertClick
+          Glyph.Data = {
+            72010000424D7201000000000000760000002800000015000000150000000100
+            040000000000FC00000000000000000000001000000010000000000000000000
+            80000080000000808000800000008000800080800000C0C0C000808080000000
+            FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+            7777777770007777777777777777777770007777777777777777777770007777
+            7777777777777777700077777777777777777777700077777777000007777777
+            7000777777770AAA077777777000777777770AAA077777777000777770000AAA
+            000077777000777770AAAAAAAAA077777000777770AAAAAAAAA0777770007777
+            70AAAAAAAAA077777000777770000AAA000077777000777777770AAA07777777
+            7000777777770AAA077777777000777777770000077777777000777777777777
+            7777777770007777777777777777777770007777777777777777777770007777
+            77777777777777777000777777777777777777777000}
+        end
+        object ButtonEDelete: TBitBtn
+          Left = 16
+          Top = 96
+          Width = 121
+          Height = 27
+          Caption = '&Delete'
+          TabOrder = 2
+          OnClick = ButtonEDeleteClick
+          Glyph.Data = {
+            72010000424D7201000000000000760000002800000015000000150000000100
+            040000000000FC00000000000000000000001000000010000000000000000000
+            80000080000000808000800000008000800080800000C0C0C000808080000000
+            FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+            7777777770007777777777777777777770007777777777777777777770007777
+            7777777777777777700077777777777777777777700077777777777777777777
+            7000777777777777777777777000777777777777777777777000777770000000
+            0000777770007777709999999990777770007777709999999990777770007777
+            7099999999907777700077777000000000007777700077777777777777777777
+            7000777777777777777777777000777777777777777777777000777777777777
+            7777777770007777777777777777777770007777777777777777777770007777
+            77777777777777777000777777777777777777777000}
+        end
+        object ButtonEClear: TBitBtn
+          Left = 16
+          Top = 128
+          Width = 121
+          Height = 27
+          Caption = '&Clear'
+          TabOrder = 3
+          OnClick = ButtonEClearClick
+        end
+      end
+    end
+  end
+end

@@ -1,0 +1,254 @@
+unit UVHDLBase;
+
+interface
+
+Uses
+  SysUtils, Classes,
+  UVHDLConsts, USystem, MemoryExt, SystemPlus;
+
+Type
+  TVHOper = (
+    voNOT,
+    voAND,voOR,voXOR,
+    voArrayItem,voMOV,
+    voCE,voCNE,voCG,voCGE,voCL,voCLE,
+    voIF,voFallingEdge,viRisingEdge);
+  TVHOperSet = set of TVHOper;
+Const
+  TVHOperInternal : TVHOperSet = [voArrayItem,voMOV,voCE,voCNE,voCG,voCGE,voCL,voCLE];
+  TVHOperCompare  : TVHOperSet = [voCE,voCNE,voCG,voCGE,voCL,voCLE];
+
+Type
+  TVHSignal = class;
+  TVHArch   = class;
+
+  TVHEntity = class
+    Name           : string;
+    Signals        : TList;     // External contacts
+    Arch           : TVHArch;
+    Constructor Create;
+    Destructor  Destroy;                                                             override;
+  End;
+
+  TVHArch = class
+    Name           : string;
+    Signals        : TList;
+    Components     : TList;     // TVHEntity
+    Links          : TList;
+    Processes      : TList;
+    Constructor Create;
+    Destructor  Destroy;                                                             override;
+  End;
+
+  TVHLink = class
+    Src,Dst        : TVHSignal;
+  End;
+
+  TVHProcess = class
+    Name           : string;
+    Activities     : TList;   // TVHSignal
+    Expressions    : TList;
+    Constructor Create;
+    Destructor  Destroy;                                                             override;
+  End;
+
+  TVHExpression = class
+    Stack          : TList; // TVHStackItem
+    Constructor Create;
+    Destructor  Destroy;                                                             override;
+  End;
+
+  TVHStackItem = class
+    ItemType       : (itVariable,itFunction);
+  End;
+
+  TVHVariable = class(TVHStackItem)
+    Owner          : pointer;
+    Name           : string;
+    BitSize        : integer;
+    Constructor Create;
+  End;
+
+  TVHFunction = class(TVHVariable)
+    Code           : TVHOper;
+    Constructor Create(aCode : TVHOper);
+  End;
+
+  TVHSignal = class(TVHVariable)
+    DirType        : byte;     // in, out, bi
+  End;
+
+  TVHConstant = class(TVHVariable)
+    Value          : pointer;
+  End;
+
+  TVHIF = class(TVHStackItem)
+    Condition      : TVHExpression;
+    ThenStatment,ElseStatement : TVHExpression;
+  End;
+
+{
+  TVHOper = (
+    voNone,
+    voADD,voSUB,
+    voMUL,voDIV,voMOD,
+    voNot,voABS,voSCALE,voNEG,
+    voAND,voOR,voXOR,voNAND,voNOR,voXNOR,
+    voSLL,voSRL,voSLA,voSRA,voROL,voROR,
+    voCE,voCNE,voCG,voCGE,voCL,voCLE,
+    voIndex,voMOV
+  );
+  TVHOperSet = set of TVHOper;
+  TVHOperand  = pointer;
+
+Const
+  VHTwiceOper : TVHOperSet = [
+    voADD,voSUB,
+    voMUL,voDIV,voMOD,
+    voSCALE,
+    voAND,voOR,voXOR,voNAND,voNOR,voXNOR,
+    voSLL,voSRL,voSLA,voSRA,voROL,voROR,
+    voCE,voCNE,voCG,voCGE,voCL,voCLE,
+    voIndex,voMOV];
+  VHOperResult : TVHOperSet = [
+    voADD,voSUB,
+    voMUL,voDIV,voMOD,
+    voSCALE,
+    voAND,voOR,voXOR,voNAND,voNOR,voXNOR,
+    voSLL,voSRL,voSLA,voSRA,voROL,voROR,
+    voCE,voCNE,voCG,voCGE,voCL,voCLE,
+    voIndex];
+}
+Function IntToOper(C : integer) : TVHOper;
+Function OperToStr(O : TVHOper) : string;
+
+implementation
+
+Function IntToOper(C : integer) : TVHOper;
+Begin
+  Result:=voNOT;
+  Case C of
+{    cmvhADD   : Result:=voADD;
+    cmvhSUB   : Result:=voSUB;
+    cmvhMUL   : Result:=voMUL;
+    cmvhDIV   : Result:=voDIV;
+    cmvhMOD   : Result:=voMOD;}
+    cmvhNot   : Result:=voNOT;
+{    cmvhABS   : Result:=voABS;
+    cmvhSCALE : Result:=voSCALE;
+    cmvhNEG   : Result:=voNEG;}
+    cmvhAND   : Result:=voAND;
+    cmvhOR    : Result:=voOR;
+    cmvhXOR   : Result:=voXOR;
+{    cmvhNAND  : Result:=voNAND;
+    cmvhNOR   : Result:=voNOT;
+    cmvhXNOR  : Result:=voXNOR;
+    cmvhSLL   : Result:=voSLL;
+    cmvhSRL   : Result:=voSRL;
+    cmvhSLA   : Result:=voSLA;
+    cmvhSRA   : Result:=voSRA;
+    cmvhROL   : Result:=voROL;
+    cmvhROR   : Result:=voROR;}
+    cmvhCE    : Result:=voCE;
+    cmvhCNE   : Result:=voCNE;
+    cmvhCG    : Result:=voCG;
+    cmvhCGE   : Result:=voCGE;
+    cmvhCL    : Result:=voCL;
+    cmvhCLE   : Result:=voCLE;
+    cmvhIndex : Result:=voArrayItem;
+    cmvhMOV   : Result:=voMOV;
+    cmvhIF    : Result:=voIF;
+    else Abort;
+  End;
+End;
+
+Function OperToStr(O : TVHOper) : string;
+Begin
+  Case O of
+    voNOT       : Result:='NOT';
+    voAND       : Result:='AND';
+    voOR        : Result:='OR';
+    voXOR       : Result:='XOR';
+    voArrayItem : Result:='Index';
+    voMOV       : Result:='MOV';
+    voCE        : Result:='CE';
+    voCNE       : Result:='CNE';
+    voCG        : Result:='CG';
+    voCGE       : Result:='CGE';
+    voCL        : Result:='CL';
+    voCLE       : Result:='CLE';
+    voIF        : Result:='IF';
+    else Result:='Error operation type';
+  End;
+End;
+
+//////////////////// TVHEntity ////////////////////
+Constructor TVHEntity.Create;
+Begin
+  Signals:=TNList.Create;
+End;
+
+Destructor  TVHEntity.Destroy;
+Begin
+  Signals.Free;
+  Inherited;
+End;
+
+//////////////////// TVHArch ////////////////////
+Constructor TVHArch.Create;
+Begin
+  Signals:=TNList.Create;
+  Components:=TNList.Create;
+  Links:=TNList.Create;
+  Processes:=TNList.Create;
+End;
+
+Destructor  TVHArch.Destroy;
+Begin
+  Signals.Free;
+  Components.Free;
+  Links.Free;
+  Processes.Free;
+  Inherited;
+End;
+
+//////////////////// TVHArch ////////////////////
+Constructor TVHProcess.Create;
+Begin
+  Activities:=TNList.Create;
+  Expressions:=TNList.Create;
+End;
+
+Destructor  TVHProcess.Destroy;
+Begin
+  Activities.Free;
+  Expressions.Free;
+  Inherited;
+End;
+
+//////////////////// TVHExpression ////////////////////
+Constructor TVHExpression.Create;
+Begin
+  Stack:=TNList.Create;
+End;
+
+Destructor  TVHExpression.Destroy;
+Begin
+  Stack.Free;
+  Inherited;
+End;
+
+//////////////////// TVHFunction ////////////////////
+Constructor TVHFunction.Create(aCode : TVHOper);
+Begin
+  ItemType:=itFunction;
+  Code:=aCode;
+End;
+
+//////////////////// TVHVariable ////////////////////
+Constructor TVHVariable.Create;
+Begin
+  ItemType:=itVariable;
+End;
+
+end.

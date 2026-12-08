@@ -1,0 +1,42 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<title>Building to logical functions of filters</title>
+</head>
+
+<body background="fon.jpg">
+
+<p align="center"><font color="#0000FF"><u><strong>Building to logical functions of
+filters</strong></u></font></p>
+
+<p>Logical function is presented in the manner of trees. Node takes a value a Truth, if it
+is executed described by it condition (condition to filtrations) and at least one of the
+nodes-sons also takes a value a Truth (if embedded nodes no, the performing this condition
+is not required). Т.о. Standard filters are united in the tree and contact passes such
+filter, if passes before the end on one branches of tree at least. Such presentation model
+to logical functions allows to describe any logical function, as far as supports logical
+operations AND, OR and NOT (negation possible to add in any node).</p>
+
+<p>Instance logical functions and corresponding her trees:</p>
+
+<p>Res=not A1 and (A2 or A3 or A4 and not A5)</p>
+
+<p><font face="Courier New">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; /-&gt; A2<br>
+Res -&gt; <strong><u>A1</u></strong> -&gt; A3 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \-&gt; A4 -&gt; <u><strong>A5</strong></u></font></p>
+
+<p>Besides, be more obvious (though and not such compact) way of logical function
+description - an using the special filters And, OR and NOT, which, as well as files,
+themselves do not realize a filtration, however allow to build logical functions from
+other filters. With using these files a function from afore-cited example possible to
+present so:</p>
+
+<p><font face="Courier New">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; /-&gt; НЕ
+-&gt; A1<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; /&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; /-&gt; A2<br>
+Res -&gt; И -&gt; ИЛИ -&gt; A3<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+\-&gt; НЕ -&gt; A5</font></p>
+</body>
+</html>

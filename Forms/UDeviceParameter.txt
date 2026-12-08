@@ -1,0 +1,128 @@
+object FormDeviceParameter: TFormDeviceParameter
+  Left = 172
+  Top = 150
+  HelpContext = 1
+  BorderStyle = bsDialog
+  Caption = 'Device parameter'
+  ClientHeight = 198
+  ClientWidth = 315
+  Color = clBtnFace
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  HelpFile = 'Windows\DeviceParameters'
+  OldCreateOrder = True
+  Position = poScreenCenter
+  Scaled = False
+  PixelsPerInch = 96
+  TextHeight = 16
+  object LabelType: TLabel
+    Left = 3
+    Top = 40
+    Width = 206
+    Height = 16
+    AutoSize = False
+    Caption = 'Type:'
+  end
+  object LabelName: TLabel
+    Left = 3
+    Top = 3
+    Width = 206
+    Height = 16
+    AutoSize = False
+    Caption = 'Name:'
+  end
+  object LabelParameters: TLabel
+    Left = 3
+    Top = 80
+    Width = 206
+    Height = 16
+    AutoSize = False
+    Caption = 'Parameters:'
+  end
+  object BoxType: TComboBox
+    Left = 3
+    Top = 56
+    Width = 209
+    Height = 22
+    Style = csOwnerDrawFixed
+    ItemHeight = 16
+    TabOrder = 1
+    Items.Strings = (
+      'String'
+      'Number'
+      'Time'
+      'Value'
+      'Enumerate'
+      'Text'
+      'FileName'
+      'Assembler'
+      'Logical'
+      'External'
+      'Project'
+      'ProjectID')
+  end
+  object EditName: TEdit
+    Left = 3
+    Top = 18
+    Width = 209
+    Height = 20
+    AutoSize = False
+    TabOrder = 0
+  end
+  object ButtonOk: TButton
+    Left = 216
+    Top = 3
+    Width = 97
+    Height = 20
+    Caption = 'Ok'
+    Default = True
+    ModalResult = 1
+    TabOrder = 5
+  end
+  object ButtonCancel: TButton
+    Left = 216
+    Top = 27
+    Width = 97
+    Height = 20
+    Cancel = True
+    Caption = 'Cancel'
+    ModalResult = 2
+    TabOrder = 6
+  end
+  object MemoParameters: TMemo
+    Left = 3
+    Top = 96
+    Width = 209
+    Height = 49
+    TabOrder = 2
+    WordWrap = False
+  end
+  object BoxOptions: TGroupBox
+    Left = 3
+    Top = 151
+    Width = 209
+    Height = 40
+    Caption = ' Options '
+    TabOrder = 3
+    object CheckOnMenu: TCheckBox
+      Left = 8
+      Top = 16
+      Width = 153
+      Height = 17
+      Caption = 'On &menu'
+      TabOrder = 0
+    end
+  end
+  object ButtonFromProject: TButton
+    Left = 216
+    Top = 52
+    Width = 97
+    Height = 20
+    Caption = 'From project...'
+    TabOrder = 4
+    OnClick = ButtonFromProjectClick
+  end
+end

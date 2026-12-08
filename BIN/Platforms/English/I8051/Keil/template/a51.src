@@ -1,0 +1,12 @@
+Describe = Assembler source text for I8051
+Masks = *.asm, *.v51, *.a51
+Script = Scripts\I8051.ccs
+Translator = $Filter("$ExeRelative(..\translators-support\keil-8051\msg.exe) --keil", "%bin_path%\a51.exe" $RelSourceFileName SET (LARGE) DEBUG PRINT($RelSourceName.lst) XREF PAGEWIDTH (128) PAGELENGTH (128) EP)
+ExecuteDir = project
+Path = 
+OutputExt = obj
+BeforeDelFiles = 
+AfterDelFiles = 
+Intermediate =
+HelpIndex =
+Icon = Icons\Asm.ico

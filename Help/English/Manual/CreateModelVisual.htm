@@ -1,0 +1,83 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<meta http-equiv="Content-Language" content="ru">
+<title>Создание моделей с визуализацией</title>
+</head>
+
+<body background="../../Russian/fon.jpg">
+
+<p align="center"><b>Создание моделей с
+визуализацией</b></p>
+<p>Любая модель в системе HLCCAD,
+представленная в виде DLL файла, может
+создавать дополнительные окна для
+визуализации или изменения своего
+состояния. Для реализации более тесной
+интеграции этих окон был разработан набор интерфейсов,
+расположенных в модуле InTypesExt. Все методы
+интерфейса используют stdcall соглашение о
+передаче параметров.</p>
+<p>Интерфейс IFormControl, позволяет системе
+получить информацию об окне, а также
+изменять её параметры. Каждое окно
+создаваемое моделью должно поддерживать
+этот интерфейс.&nbsp;</p>
+<ul>
+  <li>Function    _GetCaption : PChar; - получить название
+    окна;</li>
+  <li>    Procedure   _GetBounds(var R : TRect); - получить
+    границы окна;</li>
+  <li>    Procedure   _SetBounds(var B : TRect); - установить
+    границы окна;</li>
+  <li>    Function    _GetType : integer; - получить тип окна. Значение
+    используется при автоматической
+    расстановке окон &quot;черепицей&quot;:
+    <ul>
+      <li>  fnNone - не изменяет своего положения;</li>
+      <li>  ftDebugger - отладчик;</li>
+      <li>  ftViewer - окно просмотра динамики:
+        история контактов или временные
+        диаграммы;</li>
+      <li>  ftVariable - окно просмотра переменных;</li>
+      <li>  ftIndicator - окно индикатора.</li>
+    </ul>
+  </li>
+  <li>Procedure _BringToFront; - вынести на передний план;</li>
+  <li>    Function    _GetActive : boolean; - активен или нет;</li>
+  <li>    Function    _GetVisible : boolean; - виден ли;</li>
+  <li>Procedure   _SetVisible(F : boolean); - изменить
+    видимость.</li>
+</ul>
+<p>Перед созданием самого первого окна
+необходимо установить Handle приложения (Application)
+аналогичным системному, например:
+Application.Handle:=HLCCAD.GetMainHandle;</p>
+<p>Однако поддержки интерфейса IFormControl не
+достаточно. Нужно сообщить системе о новом
+окне. Для этих целей предназначен интерфейс
+ISystemControl.</p>
+<ul>
+  <li>    Procedure   _RegisterWindow(var FI : IFormControl); -
+    регистрация нового окна;</li>
+  <li>    Procedure   _UnRegisterWindow(var FI : IFormControl); -
+    отключение окна.</li>
+</ul>
+<p>Указатель на интерфейс можно получить
+вызвав метод HLCCAD.QueryInterface(IID_ISystemControl,ISCVariable);</p>
+<p>Для сохранения и восстановления
+параметров окон предназначены методы
+другого интерфейса IGeneralControl.&nbsp;</p>
+<ul>
+  <li>   Function    _SaveDesktop : PChar; - получить
+    информацию;</li>
+  <li>    Procedure   _LoadDesktop(S : PChar); - сохранить
+    информацию.</li>
+</ul>
+<p>Допускаются <b>только</b> печатные символы и
+символы перевода строки 10 и 13. </p>
+
+</body>
+
+</html>

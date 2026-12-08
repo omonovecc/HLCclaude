@@ -1,0 +1,1610 @@
+object DeviceEditorForm: TDeviceEditorForm
+  Left = 278
+  Top = 217
+  Width = 610
+  Height = 434
+  HelpContext = 1
+  Caption = 'DeviceEditorForm'
+  Color = clBtnFace
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  Icon.Data = {
+    0000010001002020100000000000E80200001600000028000000200000004000
+    0000010004000000000080020000000000000000000000000000000000000000
+    000000008000008000000080800080000000800080008080000080808000C0C0
+    C0000000FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000007000000000000000000000000000000870700000000000000
+    000000000000078F870700000000000000000000000007F88887070000000000
+    0000000000000077888887000000000007000000000000007788888000000000
+    870700000000000000778800000000078F870700000000000000770000000007
+    F888870700000000000000000000000077888887000000000000000000000000
+    0077888880000000000000000000000000007788000000070000000000000000
+    00000077000000870700000000000000000000000000078F8707000000000000
+    00000000000007F8888707000000000000000000000000778888870000000000
+    0000000000000000778888800000000000000000000000000077880000000000
+    0000000000000000000077000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    000000000000000000000000000000000000000000000000000000000000FFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF7FFFFFFE5FFFFFF
+    C17FFFFF805FFFFF801FFDFF800FF97FC00FF05FF00FE017FC1FE007FF3FE003
+    FFFFF003F7FFFC03E5FFFF07C17FFFCF805FFFFF801FFFFF800FFFFFC00FFFFF
+    F00FFFFFFC1FFFFFFF3FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
+  OldCreateOrder = True
+  Scaled = False
+  ShowHint = True
+  OnActivate = FormActivate
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnDeactivate = FormDeactivate
+  OnHelp = FormHelp
+  OnMouseWheel = FormMouseWheel
+  OnResize = FormResize
+  PixelsPerInch = 96
+  TextHeight = 16
+  object NameControl: TTabControl
+    Left = 0
+    Top = 0
+    Width = 594
+    Height = 396
+    Align = alClient
+    Font.Charset = RUSSIAN_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    MultiLine = True
+    ParentFont = False
+    PopupMenu = DeviceEditorMenu
+    TabOrder = 0
+    Tabs.Strings = (
+      'Device')
+    TabIndex = 0
+    TabStop = False
+    OnChange = NameControlChange
+    OnChanging = NameControlChanging
+    object EditorControl: TPageControl
+      Left = 4
+      Top = 24
+      Width = 586
+      Height = 368
+      ActivePage = SchemeEditor
+      Align = alClient
+      Font.Charset = RUSSIAN_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'Tahoma'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 0
+      TabStop = False
+      OnChange = EditorControlChange
+      OnChanging = EditorControlChanging
+      object CorpusEditor: TTabSheet
+        Caption = 'Corpus'
+        OnEnter = CorpusEditorEnter
+        object Splitter: TSplitter
+          Left = 288
+          Top = 28
+          Width = 1
+          Height = 312
+          Cursor = crHSplit
+          MinSize = 100
+          OnMoved = FormResize
+        end
+        object ButtonPanel: TPanel
+          Left = 0
+          Top = 0
+          Width = 578
+          Height = 28
+          Align = alTop
+          BevelOuter = bvNone
+          Font.Charset = RUSSIAN_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
+          TabOrder = 0
+          object Bevel1: TBevel
+            Left = 278
+            Top = 0
+            Width = 2
+            Height = 28
+            Align = alLeft
+            Shape = bsLeftLine
+          end
+          object Bevel2: TBevel
+            Left = 309
+            Top = 0
+            Width = 2
+            Height = 28
+            Align = alLeft
+            Shape = bsLeftLine
+          end
+          object Bevel3: TBevel
+            Left = 365
+            Top = 0
+            Width = 2
+            Height = 28
+            Align = alLeft
+            Shape = bsLeftLine
+          end
+          object PanelName: TPanel
+            Left = 0
+            Top = 0
+            Width = 278
+            Height = 28
+            Align = alLeft
+            BevelOuter = bvNone
+            TabOrder = 0
+            object LabelCorpusNames: TLabel
+              Left = 2
+              Top = 3
+              Width = 76
+              Height = 16
+              Caption = 'Corpus nam&e'
+            end
+            object CorpusControl: TComboBox
+              Left = 96
+              Top = 1
+              Width = 178
+              Height = 24
+              Style = csDropDownList
+              ItemHeight = 0
+              TabOrder = 0
+              OnChange = CorpusControlChange
+            end
+          end
+          object PanelButtonSave: TPanel
+            Left = 280
+            Top = 0
+            Width = 29
+            Height = 28
+            Align = alLeft
+            BevelOuter = bvNone
+            TabOrder = 1
+            object ButtonSaveCorpus: TSpeedButton
+              Left = 2
+              Top = 1
+              Width = 25
+              Height = 25
+              Hint = 'Save'
+              Enabled = False
+              Flat = True
+              Glyph.Data = {
+                72010000424D7201000000000000760000002800000015000000150000000100
+                040000000000FC00000000000000000000001000000010000000000000000000
+                80000080000000808000800000008000800080800000C0C0C000808080000000
+                FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+                7777777770007777777777777777777770007777777777777777777770007777
+                8000000000000877700077770CC08CCF770CC077700077770CC08CCF770CC077
+                700077770CC07887770CC077700077770CC60000006CC077700077770CCCCCCC
+                CCCCC077700077770C6000000006C077700077770C0FFFFFFFF0C07770007777
+                0C0FFFFFFFF0C077700077770C0FFFFFFFF0C077700077770C0FFFFFFFF0C077
+                70007777000FFFFFFFF00077700077770C0FFFFFFFF0C0777000777780000000
+                0000087770007777777777777777777770007777777777777777777770007777
+                77777777777777777000777777777777777777777000}
+              OnClick = ButtonSaveCorpusClick
+            end
+          end
+          object PanelButtonAdd: TPanel
+            Left = 311
+            Top = 0
+            Width = 54
+            Height = 28
+            Align = alLeft
+            BevelOuter = bvNone
+            TabOrder = 2
+            object ButtonNewContact: TSpeedButton
+              Left = 2
+              Top = 1
+              Width = 25
+              Height = 25
+              Hint = 'New contact'
+              Flat = True
+              Glyph.Data = {
+                72010000424D7201000000000000760000002800000015000000150000000100
+                040000000000FC00000000000000000000001000000010000000000000000000
+                8000008000000080800080000000800080008080000080808000C0C0C0000000
+                FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00888888888888
+                0888888880008888888888880888888880008888888888880888888880008888
+                8888888808888888800088888888888808888888800088888888888808888888
+                8000888888888888088888888000888888888880008888888000888888888808
+                8808888880008888888880888880888880008000000000888880888880008888
+                8888808888808888800088888888880888088888800088888888888000888888
+                8000888888888888088888888000888888888888088888888000888888888888
+                0888888880008888888888880888888880008888888888880888888880008888
+                88888888088888888000888888888888088888888000}
+              OnClick = ButtonNewContactClick
+            end
+            object ButtonNewText: TSpeedButton
+              Left = 27
+              Top = 1
+              Width = 25
+              Height = 25
+              Hint = 'Add text'
+              Flat = True
+              Glyph.Data = {
+                72010000424D7201000000000000760000002800000015000000150000000100
+                040000000000FC00000000000000000000001000000010000000000000000000
+                80000080000000808000800000008000800080800000C0C0C000808080000000
+                FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+                7777777770007777777788888887777770007777777000000087777770007777
+                7770066600777777700077777777066608777777700077777777066608777777
+                7000777777770666087777777000777777770666087777777000777777770666
+                0877777770007777777706660877777770007777777706660877777770007777
+                7777066608777777700077777777066608777777700077778777066608777787
+                7000777088770666087770877000777008770666087700877000777060880666
+                0870608770007770660006660006608770007770000000000000007770007777
+                77777777777777777000777777777777777777777000}
+              OnClick = ButtonNewTextClick
+            end
+          end
+          object PanelButtonSpec: TPanel
+            Left = 367
+            Top = 0
+            Width = 29
+            Height = 28
+            Align = alLeft
+            BevelOuter = bvNone
+            TabOrder = 3
+            object ButtonContact2IO: TSpeedButton
+              Left = 2
+              Top = 1
+              Width = 24
+              Height = 25
+              Hint = 'Contact to IO'
+              Flat = True
+              Glyph.Data = {
+                72010000424D7201000000000000760000002800000015000000150000000100
+                040000000000FC00000000000000000000001000000010000000000000000000
+                80000080000000808000800000008000800080800000C0C0C000808080000000
+                FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+                7777777770007777777777777777777770007777777777777777777770007777
+                7777777777777777700077777777777777777777700077707777777777777777
+                7000777077777777777777777000777077777777777777777000777077777777
+                7000007770007707077777077088880770000077707700007088888000007707
+                0777770770888807700077707777777770000077700077707777777777777777
+                7000777077777777777777777000777077777777777777777000777077777777
+                7777777770007777777777777777777770007777777777777777777770007777
+                77777777777777777000777777777777777777777000}
+              OnClick = ButtonContact2IOClick
+            end
+          end
+        end
+        object PanelProperty: TPanel
+          Left = 0
+          Top = 28
+          Width = 288
+          Height = 312
+          Align = alLeft
+          BevelOuter = bvNone
+          BorderWidth = 1
+          BorderStyle = bsSingle
+          Font.Charset = RUSSIAN_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
+          TabOrder = 1
+          object CLabelName: TLabel
+            Left = 8
+            Top = 29
+            Width = 33
+            Height = 16
+            Caption = '&Name'
+            FocusControl = CEditName
+          end
+          object CLabelProject: TLabel
+            Left = 8
+            Top = 6
+            Width = 40
+            Height = 16
+            Caption = 'Project'
+          end
+          object CLabelModified: TLabel
+            Left = 8
+            Top = 125
+            Width = 48
+            Height = 16
+            Caption = 'Modified'
+          end
+          object CLabelContacts: TLabel
+            Left = 6
+            Top = 171
+            Width = 54
+            Height = 16
+            Caption = '&Contacts:'
+            FocusControl = ContactList
+          end
+          object CLabelComment: TLabel
+            Left = 9
+            Top = 51
+            Width = 55
+            Height = 16
+            Caption = '&Comment'
+          end
+          object CLabelModifiedStr: TLabel
+            Left = 112
+            Top = 125
+            Width = 168
+            Height = 16
+            AutoSize = False
+            Caption = '10.11.00'
+            OnMouseDown = CLabelModifiedStrMouseDown
+          end
+          object CLabelProjectName: TLabel
+            Left = 112
+            Top = 5
+            Width = 111
+            Height = 16
+            Caption = 'CLabelProjectName'
+          end
+          object CButtonUp: TSpeedButton
+            Left = 239
+            Top = 167
+            Width = 20
+            Height = 20
+            Glyph.Data = {
+              92000000424D9200000000000000760000002800000007000000070000000100
+              0400000000001C00000000000000000000001000000010000000000000000000
+              8000008000000080800080000000800080008080000080808000C0C0C0000000
+              FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF0088CCC88088CC
+              C88088CCC880CCCCCCC08CCCCC8088CCC880888C8880}
+            OnClick = CButtonUpClick
+          end
+          object CButtonDown: TSpeedButton
+            Left = 261
+            Top = 167
+            Width = 20
+            Height = 20
+            Glyph.Data = {
+              92000000424D9200000000000000760000002800000007000000070000000100
+              0400000000001C00000000000000000000001000000010000000000000000000
+              8000008000000080800080000000800080008080000080808000C0C0C0000000
+              FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00888C888088CC
+              C8808CCCCC80CCCCCCC088CCC88088CCC88088CCC880}
+            OnClick = CButtonDownClick
+          end
+          object LabelDelay_: TLabel
+            Left = 8
+            Top = 77
+            Width = 31
+            Height = 16
+            Caption = 'Dela&y'
+          end
+          object CLabelHelpFile: TLabel
+            Left = 9
+            Top = 102
+            Width = 46
+            Height = 16
+            Caption = '&Help file'
+          end
+          object ButtonStartHelp: TSpeedButton
+            Left = 261
+            Top = 102
+            Width = 20
+            Height = 20
+            Caption = '?'
+            OnClick = ButtonStartHelpClick
+          end
+          object ContactList: TListBox
+            Left = 1
+            Top = 186
+            Width = 282
+            Height = 121
+            Align = alBottom
+            Font.Charset = RUSSIAN_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -12
+            Font.Name = 'Courier New'
+            Font.Pitch = fpFixed
+            Font.Style = []
+            ItemHeight = 15
+            ParentFont = False
+            PopupMenu = ContactListMenu
+            TabOrder = 5
+            OnClick = ContactListClick
+            OnDblClick = ContactListDblClick
+            OnKeyPress = ContactListKeyPress
+          end
+          object CEditName: TEdit
+            Left = 112
+            Top = 25
+            Width = 169
+            Height = 21
+            AutoSize = False
+            TabOrder = 0
+            Text = 'CEditName'
+            OnChange = CEditNameChange
+          end
+          object CButtonModelType: TButton
+            Left = 7
+            Top = 144
+            Width = 138
+            Height = 21
+            Caption = 'Model t&ype...'
+            TabOrder = 3
+            OnClick = CButtonModelTypeClick
+          end
+          object CEditComment: TMemo
+            Left = 112
+            Top = 48
+            Width = 169
+            Height = 21
+            TabOrder = 1
+            WordWrap = False
+            OnChange = CEditCommentChange
+            OnDblClick = CEditCommentDblClick
+          end
+          object EditDelay: TEditDelay
+            Left = 112
+            Top = 71
+            Width = 169
+            Height = 26
+            AutoSize = False
+            MaxLength = 12
+            MaxValue = 0
+            MinValue = 0
+            TabOrder = 2
+            Value = 0
+            OnChange = CEditNameChange
+            ItemIndex = 0
+            Text = '0'
+            Filter = False
+            Editing = False
+          end
+          object CButtonParameters: TButton
+            Left = 152
+            Top = 144
+            Width = 130
+            Height = 21
+            Caption = 'Parameters...'
+            TabOrder = 4
+            OnClick = CButtonParametersClick
+          end
+          object CEditHelpFile: TEditFileName
+            Left = 112
+            Top = 102
+            Width = 149
+            Height = 21
+            BorderStyle = bsSingle
+            Enabled = True
+            TabOrder = 6
+          end
+        end
+        object CImagePanel: TPanel
+          Left = 289
+          Top = 28
+          Width = 289
+          Height = 312
+          Align = alClient
+          BevelOuter = bvNone
+          BorderStyle = bsSingle
+          Font.Charset = RUSSIAN_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
+          TabOrder = 2
+          object CImage: TImageWithScroll
+            Tag = 1
+            Left = 0
+            Top = 0
+            Width = 118
+            Height = 194
+            OnDblClick = CImageDblClick
+            OnDragOver = CImageDragOver
+            OnMouseDown = CImageMouseDown
+            OnMouseMove = CImageMouseMove
+            OnMouseUp = CImageMouseUp
+            OnStartDrag = CImageStartDrag
+            HorScrollBar = CHScrollBar
+            VerScrollBar = CVScrollBar
+          end
+          object CHScrollBar: TScrollBar
+            Left = 2
+            Top = 235
+            Width = 127
+            Height = 16
+            Ctl3D = False
+            Max = 300
+            PageSize = 0
+            ParentCtl3D = False
+            TabOrder = 0
+            TabStop = False
+            OnChange = CVScrollBarChange
+          end
+          object CVScrollBar: TScrollBar
+            Left = 261
+            Top = 9
+            Width = 16
+            Height = 197
+            Ctl3D = False
+            Kind = sbVertical
+            Max = 300
+            PageSize = 0
+            ParentCtl3D = False
+            TabOrder = 1
+            TabStop = False
+            OnChange = CVScrollBarChange
+          end
+        end
+      end
+      object SchemeEditor: TTabSheet
+        Caption = 'Scheme'
+        PopupMenu = DeviceEditorMenu
+        object SImagePanel: TPanel
+          Left = 0
+          Top = 27
+          Width = 578
+          Height = 313
+          Align = alClient
+          BevelOuter = bvNone
+          BorderStyle = bsSingle
+          Font.Charset = RUSSIAN_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
+          TabOrder = 0
+          object SImage: TImageWithScroll
+            Left = 0
+            Top = 0
+            Width = 509
+            Height = 261
+            OnDblClick = SImageDblClick
+            OnDragDrop = SImageDragDrop
+            OnDragOver = SImageDragOver
+            OnMouseDown = SImageMouseDown
+            OnMouseMove = SImageMouseMove
+            OnMouseUp = SImageMouseUp
+            OnStartDrag = SImageStartDrag
+            HorScrollBar = SHScrollBar
+            VerScrollBar = SVScrollBar
+          end
+          object SHScrollBar: TScrollBar
+            Left = 4
+            Top = 219
+            Width = 453
+            Height = 18
+            Ctl3D = False
+            Max = 3000
+            PageSize = 0
+            ParentCtl3D = False
+            SmallChange = 20
+            TabOrder = 0
+            TabStop = False
+            OnChange = SVScrollBarChange
+          end
+          object SVScrollBar: TScrollBar
+            Left = 455
+            Top = 5
+            Width = 17
+            Height = 204
+            BiDiMode = bdLeftToRight
+            Ctl3D = False
+            Kind = sbVertical
+            Max = 3000
+            PageSize = 0
+            ParentBiDiMode = False
+            ParentCtl3D = False
+            SmallChange = 20
+            TabOrder = 1
+            TabStop = False
+            OnChange = SVScrollBarChange
+          end
+        end
+        object PanelButtons_: TPanel
+          Left = 0
+          Top = 0
+          Width = 578
+          Height = 27
+          Align = alTop
+          BevelOuter = bvNone
+          TabOrder = 1
+          object BevelSPrint: TBevel
+            Left = 30
+            Top = 0
+            Width = 2
+            Height = 27
+            Align = alLeft
+          end
+          object BevelSUndo: TBevel
+            Left = 61
+            Top = 0
+            Width = 2
+            Height = 27
+            Align = alLeft
+          end
+          object BevelSRegime: TBevel
+            Left = 117
+            Top = 0
+            Width = 2
+            Height = 27
+            Align = alLeft
+          end
+          object BevelSModeling: TBevel
+            Left = 390
+            Top = 0
+            Width = 2
+            Height = 27
+            Align = alLeft
+          end
+          object PanelSSave: TPanel
+            Left = 0
+            Top = 0
+            Width = 30
+            Height = 27
+            Align = alLeft
+            BevelOuter = bvNone
+            TabOrder = 0
+            object ButtonSaveScheme: TSpeedButton
+              Left = 3
+              Top = 0
+              Width = 25
+              Height = 26
+              Hint = 'Save'
+              Flat = True
+              Glyph.Data = {
+                72010000424D7201000000000000760000002800000015000000150000000100
+                040000000000FC00000000000000000000001000000010000000000000000000
+                80000080000000808000800000008000800080800000C0C0C000808080000000
+                FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+                7777777770007777777777777777777770007777777777777777777770007777
+                8000000000000877700077770CC08CCF770CC077700077770CC08CCF770CC077
+                700077770CC07887770CC077700077770CC60000006CC077700077770CCCCCCC
+                CCCCC077700077770C6000000006C077700077770C0FFFFFFFF0C07770007777
+                0C0FFFFFFFF0C077700077770C0FFFFFFFF0C077700077770C0FFFFFFFF0C077
+                70007777000FFFFFFFF00077700077770C0FFFFFFFF0C0777000777780000000
+                0000087770007777777777777777777770007777777777777777777770007777
+                77777777777777777000777777777777777777777000}
+              OnClick = ButtonSaveSchemeClick
+            end
+          end
+          object PanelSPrint: TPanel
+            Left = 32
+            Top = 0
+            Width = 29
+            Height = 27
+            Align = alLeft
+            BevelOuter = bvNone
+            TabOrder = 1
+            object ButtonPrint: TSpeedButton
+              Left = 2
+              Top = 0
+              Width = 25
+              Height = 26
+              Hint = 'Print'
+              Flat = True
+              Glyph.Data = {
+                72010000424D7201000000000000760000002800000015000000150000000100
+                040000000000FC00000000000000000000001000000000000000000000000000
+                8000008000000080800080000000800080008080000080808000C0C0C0000000
+                FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00DDDDDDDDDDDD
+                DDDDDDDDD000DDDDDDDDDDDDDDDDDDDDD000DDDDDDDDDDDDDDDDDDDDD000DDDD
+                DDDDDDDDDDDDDDDDD000DDDD00000000000DDDDDD000DDD0888888888080DDDD
+                D000DD000000000000080DDDD000DD0888888BBB88000DDDD000DD0888888777
+                88080DDDD000DD0000000000000880DDD000DD0888888888808080DDD000DDD0
+                00000000080800DDD000DDDD0FFFFFFFF08080DDD000DDDDD0F00000F0000DDD
+                D000DDDDD0FFFFFFFF0DDDDDD000DDDDDD0F00000F0DDDDDD000DDDDDD0FFFFF
+                FFF0DDDDD000DDDDDDD000000000DDDDD000DDDDDDDDDDDDDDDDDDDDD000DDDD
+                DDDDDDDDDDDDDDDDD000DDDDDDDDDDDDDDDDDDDDD000}
+              OnClick = ButtonPrintClick
+            end
+          end
+          object PanelSUndo: TPanel
+            Left = 63
+            Top = 0
+            Width = 54
+            Height = 27
+            Align = alLeft
+            BevelOuter = bvNone
+            TabOrder = 2
+            object ButtonUndo: TSpeedButton
+              Left = 2
+              Top = 0
+              Width = 25
+              Height = 26
+              Hint = 'Undo'
+              Flat = True
+              Glyph.Data = {
+                6E020000424D6E0200000000000076000000280000002A000000150000000100
+                040000000000F801000000000000000000001000000010000000000000000000
+                80000080000000808000800000008000800080800000C0C0C000808080000000
+                FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333333333
+                3333333333333333333333333333330000003333333333333333333333333333
+                3333333333333300000033333333333333333333333333333333333333333300
+                0000333333333333333333333333333333333333333333000000333333333333
+                3333333333333333333333333333330000003333333333333333333333333333
+                3333333333333300000033333333333333333333333333333333333333333300
+                0000333333333333380333333333333333333338333333000000333300000333
+                3308333333333888883333383333330000003333000033333330333333333888
+                8333333383333300000033330003333333303333333338883333333383333300
+                0000333300303333333033333333388383333333833333000000333303330033
+                3308333333333833388333383333330000003333333333000083333333333333
+                3338888333333300000033333333333333333333333333333333333333333300
+                0000333333333333333333333333333333333333333333000000333333333333
+                3333333333333333333333333333330000003333333333333333333333333333
+                3333333333333300000033333333333333333333333333333333333333333300
+                0000333333333333333333333333333333333333333333000000333333333333
+                333333333333333333333333333333000000}
+              NumGlyphs = 2
+              OnClick = ButtonUndoClick
+            end
+            object ButtonRedo: TSpeedButton
+              Left = 27
+              Top = 0
+              Width = 25
+              Height = 26
+              Hint = 'Redo'
+              Flat = True
+              Glyph.Data = {
+                6E020000424D6E0200000000000076000000280000002A000000150000000100
+                040000000000F801000000000000000000001000000010000000000000000000
+                80000080000000808000800000008000800080800000C0C0C000808080000000
+                FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333333333
+                3333333333333333333333333333330000003333333333333333333333333333
+                3333333333333300000033333333333333333333333333333333333333333300
+                0000333333333333333333333333333333333333333333000000333333333333
+                3333333333333333333333333333330000003333333333333333333333333333
+                3333333333333300000033333333333333333333333333333333333333333300
+                0000333333083333333333333333333833333333333333000000333338033333
+                0000033333333338333338888833330000003333303333333000033333333383
+                3333338888333300000033333033333333000333333333833333333888333300
+                0000333330333333303003333333338333333383883333000000333338033330
+                0333033333333338333388333833330000003333338000033333333333333333
+                8888333333333300000033333333333333333333333333333333333333333300
+                0000333333333333333333333333333333333333333333000000333333333333
+                3333333333333333333333333333330000003333333333333333333333333333
+                3333333333333300000033333333333333333333333333333333333333333300
+                0000333333333333333333333333333333333333333333000000333333333333
+                333333333333333333333333333333000000}
+              NumGlyphs = 2
+              OnClick = ButtonRedoClick
+            end
+          end
+          object PanelSRegime: TPanel
+            Left = 119
+            Top = 0
+            Width = 271
+            Height = 27
+            Align = alLeft
+            BevelOuter = bvNone
+            TabOrder = 3
+            object ButtonNone: TSpeedButton
+              Left = 3
+              Top = 0
+              Width = 25
+              Height = 26
+              GroupIndex = 1
+              Down = True
+              Flat = True
+              Glyph.Data = {
+                72010000424D7201000000000000760000002800000015000000150000000100
+                040000000000FC00000000000000000000001000000010000000000000000000
+                80000080000000808000800000008000800080800000C0C0C000808080000000
+                FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+                7777777770007777777777777777777770007777777777770077777770007777
+                77777770FF0777777000777777777770FF077777700077777707770FF0777777
+                700077777700770FF077777770007777770F00FF0777777770007777770FFFFF
+                0777777770007777770FFFFF0000777770007777770FFFFFFF07777770007777
+                770FFFFFF077777770007777770FFFFF0777777770007777770FFFF077777777
+                70007777770FFF077777777770007777770FF0777777777770007777770F0777
+                7777777770007777770077777777777770007777777777777777777770007777
+                77777777777777777000777777777777777777777000}
+              OnClick = ButtonNoneClick
+            end
+            object ButtonLine: TSpeedButton
+              Left = 28
+              Top = 0
+              Width = 26
+              Height = 26
+              Hint = 'Draw lines'
+              GroupIndex = 1
+              Flat = True
+              Glyph.Data = {
+                72010000424D7201000000000000760000002800000015000000150000000100
+                040000000000FC00000000000000000000001000000010000000000000000000
+                80000080000000808000800000008000800080800000C0C0C000808080000000
+                FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+                7777777770007777777777777777777770007777777777777777777770007777
+                77777777777C7777700077777777777777CCC777700077CCCCCCCCCCCCCCCC77
+                700077777777777777CCC7777000777777777777777C77777000777777777777
+                777C77777000777777777777777C77777000777777777777777C777770007777
+                77777777777C77777000777777777777777C77777000777777777777777C7777
+                7000777777777777777C77777000777777777777777C77777000777777777777
+                777C77777000777777777777777C77777000777777777777777C777770007777
+                77777777777777777000777777777777777777777000}
+              OnClick = ButtonLineClick
+            end
+            object ButtonLines: TSpeedButton
+              Left = 54
+              Top = 0
+              Width = 24
+              Height = 26
+              Hint = 'Draw lines'
+              GroupIndex = 1
+              Flat = True
+              Glyph.Data = {
+                72010000424D7201000000000000760000002800000015000000150000000100
+                040000000000FC00000000000000000000001000000010000000000000000000
+                80000080000000808000800000008000800080800000C0C0C000808080000000
+                FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+                777777777000777C77777777777777777000777C77777777777777777000777C
+                77777777777777777000777C77777777777777777000777C7777777777777777
+                7000777C77777777777777777000777C77777777777777777000777C77777777
+                7777C777700077CCC7777777777CCC7770007CCCCCCCCCCCCCCCCCC7700077CC
+                C7777777777CCC777000777C777777777777C77770007777777777777777C777
+                70007777777777777777C77770007777777777777777C7777000777777777777
+                7777C77770007777777777777777C77770007777777777777777C77770007777
+                777777777777C7777000777777777777777777777000}
+              OnClick = ButtonLinesClick
+            end
+            object ButtonBus: TSpeedButton
+              Left = 78
+              Top = 0
+              Width = 25
+              Height = 26
+              Hint = 'Draw busses'
+              GroupIndex = 1
+              Flat = True
+              Glyph.Data = {
+                72010000424D7201000000000000760000002800000015000000150000000100
+                040000000000FC00000000000000000000001000000010000000000000000000
+                80000080000000808000800000008000800080800000C0C0C000808080000000
+                FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+                7777777770007777777777777777777770007777777777777777777770007777
+                7777777777CCC777700077CCCCCCCCCCCCCCCC77700077CCCCCCCCCCCCCCCC77
+                700077CCCCCCCCCCCCCCCC77700077777777777777CCC7777000777777777777
+                77CCC777700077777777777777CCC777700077777777777777CCC77770007777
+                7777777777CCC777700077777777777777CCC777700077777777777777CCC777
+                700077777777777777CCC777700077777777777777CCC7777000777777777777
+                77CCC777700077777777777777CCC777700077777777777777CCC77770007777
+                77777777777777777000777777777777777777777000}
+              OnClick = ButtonBusClick
+            end
+            object ButtonBuses: TSpeedButton
+              Left = 103
+              Top = 0
+              Width = 24
+              Height = 26
+              Hint = 'Draw busses'
+              GroupIndex = 1
+              Flat = True
+              Glyph.Data = {
+                72010000424D7201000000000000760000002800000015000000150000000100
+                040000000000FC00000000000000000000001000000010000000000000000000
+                80000080000000808000800000008000800080800000C0C0C000808080000000
+                FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+                77777777700077CCC777777777777777700077CCC777777777777777700077CC
+                C777777777777777700077CCC777777777777777700077CCC777777777777777
+                700077CCC777777777777777700077CCC777777777777777700077CCC7777777
+                777CCC7770007CCCCCCCCCCCCCCCCCC770007CCCCCCCCCCCCCCCCCC770007CCC
+                CCCCCCCCCCCCCCC7700077CCC7777777777CCC777000777777777777777CCC77
+                7000777777777777777CCC777000777777777777777CCC777000777777777777
+                777CCC777000777777777777777CCC777000777777777777777CCC7770007777
+                77777777777CCC777000777777777777777777777000}
+              OnClick = ButtonBusesClick
+            end
+            object ButtonEraser: TSpeedButton
+              Left = 127
+              Top = 0
+              Width = 28
+              Height = 26
+              Hint = 'Eraser'
+              GroupIndex = 1
+              Flat = True
+              Glyph.Data = {
+                72010000424D7201000000000000760000002800000015000000150000000100
+                040000000000FC00000000000000000000001000000010000000000000000000
+                80000080000000808000800000008000800080800000C0C0C000808080000000
+                FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+                777777777000777777777777777777777000FFFF77777777777777777000FFFF
+                FFF77777777777777000FFFFFFFF8887777777777000FFFFFFF8788877777777
+                7000FFFFFF8877888777777770007777778FF77880777777700077777788FF77
+                880777777000777777788FF77880777770007777777788FF7788077770007777
+                7777708FF77880777000777777777708FF77000770007777777777708FF00330
+                7000777777777777080077337000777777777777700B77737000777777777777
+                7703B777700077777777777777703B777000777777777777777703B770007777
+                77777777777770337000777777777777777777777000}
+              OnClick = ButtonEraserClick
+            end
+            object ButtonBlock: TSpeedButton
+              Left = 155
+              Top = 0
+              Width = 24
+              Height = 26
+              Hint = 'Select block'
+              GroupIndex = 1
+              Flat = True
+              Glyph.Data = {
+                96010000424D9601000000000000760000002800000018000000180000000100
+                0400000000002001000000000000000000001000000010000000000000000000
+                80000080000000808000800000008000800080800000C0C0C000808080000000
+                FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+                7777777777777777777777777777777777777777777777777777777777777770
+                0770007700077000777777707777777777777777777777777777777777777777
+                0777777777777777777777770777777077777777777777770777777077777777
+                7777777777777770777777777777777777777777777777777777777707777777
+                7777777777777777077777707777777777777777077777707777777777777777
+                7777777077777777777777777777777777777777777777770777777777777777
+                7777777707777770777777777777777707777770777777777777777777777770
+                7777777777777777777777700077000770007700077777777777777777777777
+                7777777777777777777777777777777777777777777777777777}
+              OnClick = ButtonBlockClick
+            end
+            object ButtonElasticLine: TSpeedButton
+              Left = 212
+              Top = 0
+              Width = 24
+              Height = 26
+              Hint = 'Elastic'
+              AllowAllUp = True
+              GroupIndex = -1
+              Flat = True
+              Glyph.Data = {
+                72010000424D7201000000000000760000002800000015000000150000000100
+                040000000000FC00000000000000000000001000000010000000000000000000
+                80000080000000808000800000008000800080800000C0C0C000808080000000
+                FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+                7777777770007777777777777777777770007777777777777777777770007777
+                7777777777777777700077777777777777777777700077777777777777777777
+                70007777777777777777777770007777777777777777777770007CCCCC777777
+                777CCCCC70007CCCCCCCC777CCCCCCCC70007CCCCCCCCCCCCCCCCCCC70007CCC
+                CCCCC777CCCCCCCC70007CCCCC777777777CCCCC700077777777777777777777
+                7000777777777777777777777000777777777777777777777000777777777777
+                7777777770007777777777777777777770007777777777777777777770007777
+                77777777777777777000777777777777777777777000}
+              OnClick = ButtonElasticLineClick
+            end
+            object ButtonIO2Contact: TSpeedButton
+              Left = 243
+              Top = 0
+              Width = 25
+              Height = 25
+              Hint = 'Contact to IO'
+              Flat = True
+              Glyph.Data = {
+                72010000424D7201000000000000760000002800000015000000150000000100
+                040000000000FC00000000000000000000001000000010000000000000000000
+                8000008000000080800080000000800080008080000080808000C0C0C0000000
+                FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00888888888888
+                8888888880008888888888888888888880008888888888888888888880008888
+                8888888888888888800088888888888888888888800088888888888888888808
+                8000888888888888888888088000888888888888888888088000000008888888
+                8888880880000777708888808888808080000777770080000880088800000777
+                7088888088888080800000000888888888888808800088888888888888888808
+                8000888888888888888888088000888888888888888888088000888888888888
+                8888880880008888888888888888888880008888888888888888888880008888
+                88888888888888888000888888888888888888888000}
+              OnClick = ButtonIO2ContactClick
+            end
+            object ButtonText: TSpeedButton
+              Left = 179
+              Top = 0
+              Width = 24
+              Height = 26
+              GroupIndex = 1
+              Flat = True
+              Glyph.Data = {
+                DE000000424DDE0000000000000076000000280000000E0000000D0000000100
+                0400000000006800000000000000000000001000000000000000000000000000
+                8000008000000080800080000000800080008080000080808000C0C0C0000000
+                FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00888877777778
+                8800888000000078880088800666008888008888066607888800888806660788
+                8800888806660788880088880666078888008888066607888800888806660788
+                8700077806660788070000770666078007000607066600060700000000000000
+                0800}
+              OnClick = ButtonTextClick
+            end
+          end
+          object PanelSModeling: TPanel
+            Left = 392
+            Top = 0
+            Width = 89
+            Height = 27
+            Align = alLeft
+            BevelOuter = bvNone
+            TabOrder = 4
+            object ButtonRun: TSpeedButton
+              Left = 3
+              Top = 0
+              Width = 25
+              Height = 26
+              Hint = 'Run'
+              Flat = True
+              Glyph.Data = {
+                72010000424D7201000000000000760000002800000015000000150000000100
+                040000000000FC00000000000000000000001000000010000000000000000000
+                80000080000000808000800000008000800080800000C0C0C000808080000000
+                FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+                7777777770007777777777777777777770007777777077777777777770007777
+                7770077777777777700077777770C07777777777700077777770CC0777777777
+                700077777770CCC077777777700077777770CCCC07777777700077777770CCCC
+                C0777777700077777770CCCCCC077777700077777770CCCCCCC0777770007777
+                7770CCCCCC077777700077777770CCCCC0777777700077777770CCCC07777777
+                700077777770CCC077777777700077777770CC0777777777700077777770C077
+                7777777770007777777007777777777770007777777077777777777770007777
+                77777777777777777000777777777777777777777000}
+              OnClick = ButtonRunClick
+            end
+            object ButtonTrace: TSpeedButton
+              Left = 28
+              Top = 0
+              Width = 25
+              Height = 26
+              Hint = 'Trace'
+              Flat = True
+              Glyph.Data = {
+                72010000424D7201000000000000760000002800000015000000150000000100
+                040000000000FC00000000000000000000001000000010000000000000000000
+                80000080000000808000800000008000800080800000C0C0C000808080000000
+                FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+                7777777770007777777888888877777770007777770000000877777770007777
+                770FFFFF0877777770007777770FFFFF0877777770007777770FFFFF08777777
+                70007777770FFFFF0877777770007777770FFFFF087777777000777777000000
+                0777777770007777777777777777707770007777777777777777000770007707
+                7777777777700000700077777777777777777777700077777777777777777777
+                7000777077777777777707777000777777777777777777777000777770777777
+                7707777770007777777707707777777770007777777777777777777770007777
+                77777777777777777000777777777777777777777000}
+              OnClick = ButtonTraceClick
+            end
+            object ButtonCheck: TSpeedButton
+              Left = 53
+              Top = 0
+              Width = 25
+              Height = 26
+              Hint = 'Check'
+              Flat = True
+              Glyph.Data = {
+                72010000424D7201000000000000760000002800000015000000150000000100
+                040000000000FC00000000000000000000001000000010000000000000000000
+                80000080000000808000800000008000800080800000C0C0C000808080000000
+                FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+                777777777000777777774F777777777770007777777444F77777777770007777
+                774444F777777777700077777444F44F7777777770007777444F7744F7777777
+                7000777774F77774F777777770007777777777774F7777777000777777777777
+                74F777777000777777777777774F777770007777777000000774F77770007777
+                7770000007774F77700077777000000000077477700077777770000007777777
+                7000777770000000000777777000777777700000077777777000777770000000
+                0007777770007777777000000777777770007777777000000777777770007777
+                77777777777777777000777777777777777777777000}
+              OnClick = ButtonCheckClick
+            end
+          end
+        end
+      end
+    end
+  end
+  object SchemePopupMenu: TPopupMenu
+    OnPopup = SchemePopupMenuPopup
+    Left = 324
+    object MSchemeCorpus: TMenuItem
+      Caption = '&Corpus...'
+      OnClick = MSchemeCorpusClick
+    end
+    object MSchemeParameters: TMenuItem
+      Caption = '&Parameters...'
+      OnClick = MSchemeParametersClick
+    end
+    object MSchemeTestEditor: TMenuItem
+      Caption = '&Test editor...'
+      OnClick = MSchemeTestEditorClick
+    end
+    object MSchemeSetdelay: TMenuItem
+      Caption = 'Set delay...'
+      OnClick = MSchemeSetdelayClick
+    end
+    object MSchemeSaveAsBitmap: TMenuItem
+      Caption = 'Save as bitmap...'
+      OnClick = MSchemeSaveAsBitmapClick
+    end
+    object N1: TMenuItem
+      Caption = '-'
+    end
+    object MSchemeNewInOut: TMenuItem
+      Caption = 'New &IN/OUT...'
+      OnClick = MSchemeNewInOutClick
+    end
+    object MSchemeNewDevice: TMenuItem
+      Caption = 'New &device...'
+      OnClick = MSchemeNewDeviceClick
+    end
+    object MSchemeNewBlackBox: TMenuItem
+      Caption = 'New BlackBox'
+      object TMenuItem
+      end
+    end
+    object N10: TMenuItem
+      Caption = '-'
+    end
+    object MSchemePaste: TMenuItem
+      Caption = '&Paste'
+      OnClick = MSchemePasteClick
+    end
+    object N13: TMenuItem
+      Caption = '-'
+    end
+    object MSchemeClosePage: TMenuItem
+      Caption = 'Close pa&ge'
+      ShortCut = 32882
+      OnClick = MClosePageClick
+    end
+  end
+  object SCorpusPopupMenu: TPopupMenu
+    OnPopup = SCorpusPopupMenuPopup
+    Left = 352
+    object MDeviceCorpus: TMenuItem
+      Caption = '&Corpus...'
+      OnClick = MDeviceCorpusClick
+    end
+    object MDeviceScheme: TMenuItem
+      Caption = '&Scheme...'
+      OnClick = MDeviceSchemeClick
+    end
+    object N11: TMenuItem
+      Caption = '-'
+    end
+    object MDeviceParameters: TMenuItem
+      Caption = 'Parameters'
+      object MDeviceDelay: TMenuItem
+        Caption = '&Delay...'
+        OnClick = MDeviceDelayClick
+      end
+      object MDeviceParameter: TMenuItem
+        Caption = 'Parameters...'
+        OnClick = MDeviceParameterClick
+      end
+      object MDeviceModelType: TMenuItem
+        Caption = '&Model type'
+        object MDeviceDLLModel: TMenuItem
+          Caption = 'DLL'
+          Checked = True
+          OnClick = MDeviceDLLModelClick
+        end
+        object MDeviceSchemeModel: TMenuItem
+          Caption = 'Scheme'
+          OnClick = MDeviceSchemeModelClick
+        end
+        object MDeviceBlackBox: TMenuItem
+          Caption = 'BlackBox'
+          OnClick = MDeviceBlackBoxClick
+        end
+      end
+      object MDeviceModelParameters: TMenuItem
+        Caption = 'Model parameters'
+        OnClick = MDeviceModelParametersClick
+      end
+      object MDeviceSourceText: TMenuItem
+        Caption = 'Source text...'
+        OnClick = MDeviceSourceTextClick
+      end
+      object MDeviceFPSLIClinks: TMenuItem
+        Caption = 'FPSLIC links...'
+        OnClick = MDeviceFPSLIClinksClick
+      end
+      object N22: TMenuItem
+        Caption = '-'
+      end
+      object MDeviceReference: TMenuItem
+        Caption = '&Reference'
+        OnClick = MDeviceReferenceClick
+      end
+      object MCorpusReloadPackage: TMenuItem
+        Caption = 'Reload package'
+        OnClick = MCorpusReloadPackageClick
+      end
+    end
+    object MDeviceParametersList: TMenuItem
+      Caption = 'Parameters list'
+      object TMenuItem
+      end
+    end
+    object MCorpusScripts: TMenuItem
+      Caption = 'Scripts'
+      object TMenuItem
+      end
+    end
+    object MCorpusExtEditor: TMenuItem
+      Caption = 'Ext. editor'
+      OnClick = MCorpusExtEditorClick
+    end
+    object MDeviceHelp: TMenuItem
+      Caption = '&Help'
+      OnClick = MDeviceHelpClick
+    end
+    object N3: TMenuItem
+      Caption = '-'
+    end
+    object MDeviceCut: TMenuItem
+      Caption = 'Cu&t'
+      OnClick = MDeviceCutClick
+    end
+    object MDeviceCopy: TMenuItem
+      Caption = '&Copy'
+      OnClick = MDeviceCopyClick
+    end
+    object N7: TMenuItem
+      Caption = '-'
+    end
+    object MDeviceDelete: TMenuItem
+      Caption = '&Delete'
+      OnClick = MDeviceDeleteClick
+    end
+    object N14: TMenuItem
+      Caption = '-'
+    end
+    object MSCorpusClosePage: TMenuItem
+      Caption = 'Close pa&ge'
+      ShortCut = 32882
+      OnClick = MClosePageClick
+    end
+  end
+  object IOPopupMenu: TPopupMenu
+    Left = 380
+    object MIOParameters: TMenuItem
+      Caption = '&Parameters...'
+      OnClick = MIOParametersClick
+    end
+    object MIOLineName: TMenuItem
+      Caption = '&Line name...'
+      OnClick = MIOLineNameClick
+    end
+    object MIORotate: TMenuItem
+      Caption = 'Rotate'
+      OnClick = MIORotateClick
+    end
+    object N8: TMenuItem
+      Caption = '-'
+    end
+    object MIOCut: TMenuItem
+      Caption = 'Cu&t'
+      OnClick = MDeviceCutClick
+    end
+    object MIOCopy: TMenuItem
+      Caption = '&Copy'
+      OnClick = MDeviceCopyClick
+    end
+    object N9: TMenuItem
+      Caption = '-'
+    end
+    object MIODelete: TMenuItem
+      Caption = '&Delete'
+      OnClick = MIODeleteClick
+    end
+    object N15: TMenuItem
+      Caption = '-'
+    end
+    object MIOClosePage: TMenuItem
+      Caption = 'Close pa&ge'
+      ShortCut = 32882
+      OnClick = MClosePageClick
+    end
+  end
+  object PrintDialog: TPrintDialog
+    Left = 116
+  end
+  object CorpusPopupMenu: TPopupMenu
+    Left = 256
+    object MCorpusCheckBlockLine: TMenuItem
+      Caption = 'Check block line'
+      OnClick = MCCheckBlockLineClick
+    end
+    object N12: TMenuItem
+      Caption = '-'
+    end
+    object MCorpusParameters: TMenuItem
+      Caption = '&Parameters...'
+      OnClick = MCorpusParameterClick
+    end
+    object N4: TMenuItem
+      Caption = '-'
+    end
+    object MCorpusCut: TMenuItem
+      Caption = 'Cu&t'
+      OnClick = MCorpusCutClick
+    end
+    object MCorpusCopy: TMenuItem
+      Caption = '&Copy'
+      OnClick = MCorpusCopyClick
+    end
+    object MenuItem1: TMenuItem
+      Caption = '-'
+    end
+    object MCorpusDelete: TMenuItem
+      Caption = '&Delete'
+      OnClick = MCorpusDeleteClick
+    end
+    object N17: TMenuItem
+      Caption = '-'
+    end
+    object MCorpusClosePage: TMenuItem
+      Caption = 'Close pa&ge'
+      ShortCut = 32882
+      OnClick = MClosePageClick
+    end
+  end
+  object ContactListMenu: TPopupMenu
+    Left = 228
+    object MContactParameters: TMenuItem
+      Caption = '&Parameters...'
+      OnClick = MCorpusParameterClick
+    end
+    object N2: TMenuItem
+      Caption = '-'
+    end
+    object MCut: TMenuItem
+      Caption = 'Cu&t'
+      OnClick = MCutClick
+    end
+    object MCopy: TMenuItem
+      Caption = '&Copy'
+      OnClick = MCopyClick
+    end
+    object MPaste: TMenuItem
+      Caption = '&Paste'
+      OnClick = MPasteClick
+    end
+    object N6: TMenuItem
+      Caption = '-'
+    end
+    object MDelete: TMenuItem
+      Caption = 'Delete'
+      OnClick = MDeleteClick
+    end
+    object MDeleteAll: TMenuItem
+      Caption = 'Delete all'
+      OnClick = MDeleteAllClick
+    end
+    object N18: TMenuItem
+      Caption = '-'
+    end
+    object MContactClosePage: TMenuItem
+      Caption = 'Close pa&ge'
+      ShortCut = 32882
+      OnClick = MClosePageClick
+    end
+  end
+  object DeviceEditorMenu: TPopupMenu
+    AutoPopup = False
+    Left = 148
+    object MNone: TMenuItem
+      Caption = 'None'
+      ShortCut = 49
+      OnClick = ButtonNoneClick
+    end
+    object MLine: TMenuItem
+      Caption = 'Line'
+      ShortCut = 50
+      OnClick = ButtonLineClick
+    end
+    object MLines: TMenuItem
+      Caption = 'Lines'
+      ShortCut = 51
+      OnClick = ButtonLinesClick
+    end
+    object MBus: TMenuItem
+      Caption = 'Bus'
+      ShortCut = 52
+      OnClick = ButtonBusClick
+    end
+    object MBusses: TMenuItem
+      Caption = 'Busses'
+      ShortCut = 53
+      OnClick = ButtonBusesClick
+    end
+    object MEraser: TMenuItem
+      Caption = 'Eraser'
+      ShortCut = 54
+      OnClick = ButtonEraserClick
+    end
+    object MBlock: TMenuItem
+      Caption = 'Block'
+      ShortCut = 55
+      OnClick = ButtonBlockClick
+    end
+    object MElasticline: TMenuItem
+      Caption = 'Elastic line'
+      ShortCut = 56
+      OnClick = ButtonElasticLineClick
+    end
+    object MSaveEditors: TMenuItem
+      Caption = 'Save editors'
+      ShortCut = 16467
+      OnClick = MSaveEditorsClick
+    end
+    object MClosePage: TMenuItem
+      Caption = 'Close page'
+      ShortCut = 32882
+      OnClick = MClosePageClick
+    end
+    object MUndo: TMenuItem
+      Caption = 'Undo'
+      ShortCut = 16474
+      OnClick = MUndoClick
+    end
+    object Undo2: TMenuItem
+      Caption = 'Undo'
+      ShortCut = 32776
+    end
+    object MRedo: TMenuItem
+      Caption = 'Redo'
+      ShortCut = 16473
+      OnClick = MRedoClick
+    end
+    object Redo2: TMenuItem
+      Caption = 'Redo'
+      ShortCut = 40968
+    end
+    object MZoom: TMenuItem
+      Caption = 'Zoom'
+      ShortCut = 116
+      OnClick = MZoomClick
+    end
+    object FHidePanelButton: TMenuItem
+      Caption = 'Hide buttons'
+      ShortCut = 16506
+      OnClick = FHidePanelButtonClick
+    end
+    object FNewContact: TMenuItem
+      Caption = 'New contact'
+      ShortCut = 16451
+      OnClick = FNewContactClick
+    end
+    object FNewText: TMenuItem
+      Caption = 'New text'
+      ShortCut = 16468
+      OnClick = FNewTextClick
+    end
+    object Setbusnames1: TMenuItem
+      Caption = 'Set bus names'
+      ShortCut = 16450
+      OnClick = Setbusnames1Click
+    end
+    object MUp: TMenuItem
+      Caption = 'Up'
+      ShortCut = 38
+      OnClick = MKeysClick
+    end
+    object MDown: TMenuItem
+      Caption = 'Down'
+      ShortCut = 40
+      OnClick = MKeysClick
+    end
+    object MLeft: TMenuItem
+      Caption = 'Left'
+      ShortCut = 37
+      OnClick = MKeysClick
+    end
+    object MRight: TMenuItem
+      Caption = 'Right'
+      ShortCut = 39
+      OnClick = MKeysClick
+    end
+    object MPgUp: TMenuItem
+      Caption = 'PgUp'
+      ShortCut = 33
+      OnClick = MKeysClick
+    end
+    object MPgDown: TMenuItem
+      Caption = 'PgDown'
+      ShortCut = 34
+      OnClick = MKeysClick
+    end
+    object MPgLeft: TMenuItem
+      Caption = 'PgLeft'
+      ShortCut = 16421
+      OnClick = MKeysClick
+    end
+    object MPgRight: TMenuItem
+      Caption = 'PgRight'
+      ShortCut = 16423
+      OnClick = MKeysClick
+    end
+  end
+  object CCorpusMenu: TPopupMenu
+    Left = 200
+    object MCCheckBlockLine: TMenuItem
+      Caption = 'Check block line'
+      OnClick = MCCheckBlockLineClick
+    end
+    object N20: TMenuItem
+      Caption = '-'
+    end
+    object MCCorpusSourceText: TMenuItem
+      Caption = '&Source text'
+      OnClick = MDeviceSourceTextClick
+    end
+    object N5: TMenuItem
+      Caption = '-'
+    end
+    object MCCorpusCopy: TMenuItem
+      Caption = '&Copy'
+      OnClick = MCCorpusCopyClick
+    end
+    object MCCorpusPaste: TMenuItem
+      Caption = '&Paste'
+      OnClick = MCCorpusPasteClick
+    end
+    object N19: TMenuItem
+      Caption = '-'
+    end
+    object MCCorpusClosePage: TMenuItem
+      Caption = 'Close pa&ge'
+      ShortCut = 32882
+      OnClick = MClosePageClick
+    end
+  end
+  object BlockPopupMenu: TPopupMenu
+    Left = 408
+    object MBlockCut: TMenuItem
+      Caption = 'Cu&t'
+      OnClick = MBlockCutClick
+    end
+    object MBlockCopy: TMenuItem
+      Caption = '&Copy'
+      OnClick = MBlockCopyClick
+    end
+    object MBlockN1: TMenuItem
+      Caption = '-'
+    end
+    object MBlockSetDelay: TMenuItem
+      Caption = 'Set delay...'
+      OnClick = MBlockSetDelayClick
+    end
+    object MBlockReference: TMenuItem
+      Caption = 'Reference'
+      object MBlockSet: TMenuItem
+        Caption = 'Set'
+        OnClick = MBlockSetClick
+      end
+      object MBlockReset: TMenuItem
+        Caption = 'Reset'
+        OnClick = MBlockSetClick
+      end
+    end
+    object N21: TMenuItem
+      Caption = '-'
+    end
+    object MBlockDelete: TMenuItem
+      Caption = '&Delete'
+      OnClick = MBlockDeleteClick
+    end
+    object N16: TMenuItem
+      Caption = '-'
+    end
+    object MBlockClosePage: TMenuItem
+      Caption = 'Close pa&ge'
+      ShortCut = 32882
+      OnClick = MClosePageClick
+    end
+  end
+  object PopupAddCorpus: TPopupMenu
+    Left = 484
+    object MAddCorpusCopy: TMenuItem
+      Caption = '&Copy'
+      OnClick = MAddCorpusCopyClick
+    end
+    object MAddCorpusReference: TMenuItem
+      Caption = '&Reference'
+      OnClick = MAddCorpusCopyClick
+    end
+    object MAddCorpusCancel: TMenuItem
+      Caption = 'Cance&l'
+      OnClick = MAddCorpusCancelClick
+    end
+  end
+end

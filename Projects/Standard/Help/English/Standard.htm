@@ -1,0 +1,318 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Language" content="en-gb">
+<title>Standard</title>
+</head>
+
+<body background="../Images/fon.jpg">
+
+<p align="center"><font color="#000000"><b><a name="Begin">Library of standard elements
+&quot;Standard</a>.prj&quot;</b></font></p>
+
+<ul>
+  <li>Logical<ul>
+      <li><a href="#NOT">NOT</a></li>
+      <li><a href="#AND">AND</a></li>
+      <li><a href="#OR">OR</a></li>
+      <li><a href="#XOR">XOR</a></li>
+    </ul>
+  </li>
+  <li>Constants <ul>
+      <li><a href="#LOW">0</a></li>
+      <li><a href="#HI">1</a></li>
+      <li><a href="#Const">Const - constant</a></li>
+      <li><a href="#GEN">GEN</a></li>
+      <li><a href="#BF">BF</a></li>
+      <li><a href="#BFbi">BFbi</a></li>
+      <li><a href="#RND">RND</a></li>
+    </ul>
+  </li>
+  <li>Memory<ul>
+      <li><a href="#T">T - flip-flop</a></li>
+      <li><a href="#RG">RG - register</a></li>
+      <li><a href="#CT">CT - counter</a></li>
+      <li><a href="#RAM">RAM - memory</a></li>
+      <li><a href="#RAMbi">RAMbi - memory with bidirectional given lines</a></li>
+      <li><a href="#ROM">ROM - </a><a href="#RAM">memory</a></li>
+    </ul>
+  </li>
+  <li>Standard combinational devices<ul>
+      <li><a href="#CD">CD - coder</a></li>
+      <li><a href="#DC">DC - decoder</a></li>
+      <li><a href="#MS">MS - multiplexor</a></li>
+      <li><a href="#DMS">DMS - de</a><a href="#MS">multiplexor</a></li>
+    </ul>
+  </li>
+  <li>Mathematical<ul>
+      <li><a href="#CMP">CMP - comparer</a></li>
+      <li><a href="#SUM">SUM - summer</a></li>
+      <li><a href="#MUL">MUL - multiplier</a></li>
+      <li><a href="#DIV">DIV - divisor</a></li>
+    </ul>
+  </li>
+</ul>
+
+<hr>
+
+<p><a name="NOT"><strong>NOT - reverser</strong></a></p>
+
+<p>Device sets on output &quot;O&quot; inverting value of inputs &quot;I&quot;.<br>
+Dimension input and output can be any, but must coincide.</p>
+
+<p><a name="AND"><strong>AND - logical &quot;AND&quot;</strong></a></p>
+
+<p>Device realizes an operation logical &quot;And&quot;.<br>
+Output in the device only one - &quot;O&quot;. Amount of inputs can vary. All inputs are
+referred to as alphabetically A,B,C,D and etc. Depending on amounts and parameters of
+contacts a device can work in several modes:
+
+<ol>
+  <li>If inputs have alike dimensionality bitwise &quot;And&quot; on input lines. All
+    inputs and output must have alike dimensionality.</li>
+  <li>If one of the input have dimension more 1, but other 1, is executed logical And all
+    first entry lines with the line second. Output must have dimension first input.</li>
+  <li>If input only one, but output has dimension 1, on output is given bitwise And on input
+    lines..</li>
+</ol>
+
+<p><a name="OR"><strong>OR - logical &quot;OR&quot;</strong></a></p>
+
+<p>Device realizes an operation logical &quot;OR&quot;.<br>
+Parameters of device are similar device &quot;<a href="#AND">AND</a>&quot;</p>
+
+<p><a name="XOR"><strong>XOR - logical excluding &quot;OR&quot;</strong></a></p>
+
+<p>Device realizes an operation of logical excluding &quot;OR&quot;.<br>
+Parameters of device are similar device &quot;<a href="#AND">AND</a>&quot;</p>
+
+<p><a name="LOW"><strong>0 - low-level generator of signal</strong></a></p>
+
+<p>Generates 0. Device has a single output &quot;O&quot;, which can have
+any dimensionality.</p>
+
+<p><a name="HI"><strong>1 - generator of high signal level</strong></a></p>
+
+<p>Generates 1. Device has a single output &quot;O&quot;, which can have
+any dimensionality.</p>
+
+<p><a name="Const"><strong>Const - constant</strong></a></p>
+
+<p>Device set on output pin binary value. Value set in devices parameter "Value".
+There is binary format by default. For other need input:<br>
+Numeral_System#Value#<br>
+Examples:<br>
+10#123# - value 123 in 10 numeral system<br>
+16#10# - value 10 in 16 numeral system</p>
+
+<p><a name="GEN"><strong>GEN - pulser</strong></a></p>
+
+<p>Device generates alternately 0 and 1 on output &quot;O&quot; and has following
+parameters:
+
+<ul>
+  <li>GenType - indicates state of working devices (Frequency or Delay)</li>
+  <li>Start value - indicates initial value of output signal (0, 1 or free)</li>
+  <li>Frequency - frequency, with which are generated pulses on output</li>
+  <li>Frequency unit - references in what units given frequency (Hz, KHz, MHz, GHz, THz)</li>
+  <li>Delay for high - time, during which on output forbears 1</li>
+  <li>Delay for low - time, during which on output forbears 0</li>
+</ul>
+
+<p>Depending on chosen in GenType state of working are used or parameters of frequency, or
+adjusting the delays for the output signal.</p>
+
+<p>Dimension of output - always 1.</p>
+
+<p>Device can have a control entry &quot;E&quot;. Dimension of &quot;E&quot; - always 1.
+Values on output, in this case, are changed under installed &quot;1&quot;, and are not
+changed under &quot;0&quot;.</p>
+
+<p><a name="BF"><strong>BF - Z-state buffer</strong></a></p>
+
+<p>Misses a value of entry &quot;X&quot; on output &quot;Y&quot; under &quot;OE&quot;
+equal 1, and installs Z-a condition on output Y at the value 0.</p>
+
+<p>Dimensionality X and Y free, but must coincide.</p>
+
+<p><a name="BFbi"><strong>BFbi - bidirectional Z-state buffer</strong></a></p>
+
+<p>Under installed &quot;OE&quot; in 0 - on contacts &quot;X&quot; and &quot;Y&quot;
+installs Z-state.</p>
+
+<p>Under installed &quot;OE&quot; in 1, all depends on values of entry &quot;XY&quot;:
+
+<ul>
+  <li>&quot;0&quot; - a contact &quot;Y&quot; is installed by Z-a condition, but value, served
+    on &quot;Y&quot;, will be sent on &quot;X&quot;.</li>
+  <li>&quot;1&quot; - a contact &quot;X&quot; is installed by Z-a condition, but value, served
+    on &quot;X&quot;, will be sent on &quot;Y&quot;.</li>
+</ul>
+
+<p>Dimensionality X and Y free, but must coincide.</p>
+
+<p><a name="RND"><strong>RND - generator random number</strong></a></p>
+
+<p>Device generates pseudorandom numbers under and gives them on output &quot;O&quot;,
+after installed &quot;1&quot; on input &quot;I&quot;. Type of entry must be or front
+front, or back..</p>
+
+<p><a name="T"><strong>T - flip-flop</strong></a></p>
+
+<p>Device is intended for keeping of one bit of data.<br>
+Purpose of controlling entering a device:
+
+<ul>
+  <li>CS - under &quot;0&quot; device installs on output Z-state and does not on input
+    influences.</li>
+  <li>R - under &quot;1&quot; memory of device is zerozed. Less priority, than CS.</li>
+  <li>C - under installed &quot;1&quot; writes &nbsp; a value from entry D in the memory of
+    device. Less priority than R.</li>
+  <li>OE - under &quot;0&quot; installs Z-state on output. Device continues to work at record.</li>
+</ul>
+
+<p>If on output not installed by Z-a condition, it gives a value from the memory.</p>
+
+<p>Dimension of all contacts is 1. Contacts R, OE and CS can be absent.</p>
+
+<p><a name="RG"><strong>RG - register</strong></a></p>
+
+<p>Device is intended for keeping several bits of data.<br>
+Dimension of input D and output Q must coincide. Purpose of controlling entry to similarly
+<a href="#T">trigger</a>.</p>
+
+<p><a name="CT"><strong>CT - counter</strong></a></p>
+
+<p>Device is intended for keeping several bits of data and execution an operation of
+accumulation, increase and reducing the values in memories to the unit.</p>
+
+<p>Purpose of controlling entering a device:
+
+<ul>
+  <li>R - under &quot;1&quot; memory of device is zeroized. The most priority.</li>
+  <li>C - under &quot;1&quot; is produced performing one of the commands:<ul>
+      <li>P - under installed &quot;1&quot; value in memories increases on 1.</li>
+      <li>M - under installed &quot;1&quot; value in memories decreases on 1. Less priority than
+        &quot;P&quot;.</li>
+      <li>L - under installed &quot;1&quot; value from entry D is written in the memory.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>Contact with CLK or DOTCLK type can be only one. In this case it becomes less
+priority.</p>
+
+<p>Output P removes a value of memory of device. Output O - a result of arithmetical
+operations.<br>
+When entering C performing the commands occurs asinchronous. Can be absent an output Q or
+O.<br>
+Signals R, P, M and L (together with D) also can be absent. However without fall presence or
+P, or M.</p>
+
+<p>Dimension input D and output Q must be equal. These two contacts dimensions
+are defines dimension of counter. Under their absence a value of dimension is defined by
+parameter &quot;Range&quot; (type Number).</p>
+
+<p> Dimensions all rest lines must be equal
+1.</p>
+
+<p><a name="RAM"><strong>RAM - random access memory</strong></a></p>
+
+<p>Device allows to write and read given from the internal memory. Under CS, installed in
+0, device is blocked, but output D0 is installed in Z-a condition. If CS installed in 1,
+device executes command with controlling entry R/W:<br>
+0 - writes to A value with DI and gives Z-condition on output DO<br>
+1 - serves on DO value of cell of memory with address</p>
+
+<p>Entry OE controls an output DO: under 1 misses a value, under 0 installs Z -a
+condition.<br>
+Dimension DI And DO any, but must coincide (this dimension word of memory).<br>
+Dimension A - Any. Volume of memory in bits - dimension .</p>
+
+<p>There is a possibility of changing a contact RW on two RD and WR, each of which have
+charge of the operation of reading and record accordingly. If values on these contacts
+coincide - that on output DO is installed by Z-state.</p>
+
+<p>Dimensions R/W, RD, WR, OE and CS is 1.<br>
+Inputs OE and CS can be absent.</p>
+
+<p>Lace trim of memory is installed in the parameter &quot;FileName&quot;.</p>
+
+<p><a name="RAMbi"><strong>RAMbi - memory with bidirectional given lines</strong></a></p>
+
+<p>Single change from usual <a href="#RAM">RAM</a> in that that in and out data enter on
+one and same lines DI. From what follows that when writing in the memory of device, on DI
+is installed by Z-a condition.</p>
+
+<p><a name="ROM"><strong>ROM - read only memory</strong></a></p>
+
+<p>Device allows only to read given from the internal memory. Under CS, installed in 0,
+device is blocked, but output D0 is installed in Z-a condition. If CS installed in 1,
+device executes a reading from the memory to A and gives a meaning on DO.</p>
+
+<p>Input OE controls an output DO: under 1 misses a value, under 0 installs Z -a
+condition.</p>
+
+<p>Dimension DO and A is any. Dimension OE and CS is 1. Entry OE and CS can be absent.</p>
+
+<p>Lace trim of memory is installed in the parameter &quot;FileName&quot;.</p>
+
+<p><a name="CMP"><strong>CMP - comparer</strong></a></p>
+
+<p>Device produces a comparison of two values.</p>
+
+<p>G=1 if A&gt;B<br>
+B=1 if A&lt;B<br>
+E=1 if A=B</p>
+
+<p>Dimension A and B must coincide. Dimension G, B and E always are 1. Any one of contacts
+can be absent, but necessary at least one of them.</p>
+
+<p><a name="SUM"><strong>SUM - summer</strong></a></p>
+
+<p>Device serves on output S amount A, B and C0. In the event of the overflow installs P in
+1 (otherwise P - 0).<br>
+Dimension A, B and S any, but must coincide. Dimension C0 And P is 1. Can be absent C0,S
+and P.</p>
+
+<p><a name="CD"><strong>CD - priority coder</strong></a></p>
+
+<p>Number of the most X, equal 1, is served on Y. G is 1 if only for one lines X is
+present 1. Number of lines X must be 2 in degrees of number of lines Y. Dimension G is 1
+always.</p>
+
+<p><a name="DC"><strong>DC - decoder</strong></a></p>
+
+<p>On the line Y with the number X gives 1 (all rest lines are 0). Dimension&nbsp; Y is 2
+in degrees X.</p>
+
+<p><a name="MS"><strong>MS - multiplexor</strong></a></p>
+
+<p>Serves On output Y line X with the number A.&nbsp; Dimension Y is 1, X is 2 in degrees
+A.</p>
+
+<p>At need of issue several bits in the device are added contacts X0,X1,... with dimension
+equal dimension entry Y. Amount of output is 2 in degrees A. Contact X, in this case, is
+deleted.</p>
+
+<p><a name="DMS"><strong>DMS - </strong></a><strong>de</strong><a name="MS"><strong>multiplexor</strong></a></p>
+
+<p>A value gives on the line Y c number A from lines X (all rest lines Y are 0). Dimension
+X is 1, Y is 2 in degrees A.</p>
+
+<p>At need of issue several bits in the device are added contacts Y0,Y1,... with dimension
+equal dimension entry X. Amount of output is 2 in degrees A. Contact Y, in this case, is
+deleted.</p>
+
+<p><a name="MUL"><strong>MUL - multiplier</strong></a></p>
+
+<p>Multiplies values of entry In1 and In2, and gives a result on Out output.
+Dimensionality of output twice as large than dimensionality of entry.</p>
+
+<p><a name="DIV"><strong>DIV - divider</strong></a></p>
+
+<p>Done values of entry Dm on Dt and gives private on output Ch, but remainder on Ost. In
+the event of the mistake (division by 0) on output Error is installed by 1. Dimensionality
+of contacts free. Output Ch, Ost and Error can be absent.</p>
+</body>
+</html>

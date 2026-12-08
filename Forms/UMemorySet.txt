@@ -1,0 +1,114 @@
+object FormMemorySetEdit: TFormMemorySetEdit
+  Left = 250
+  Top = 164
+  HelpContext = 1
+  BorderStyle = bsDialog
+  Caption = 'Memory parameters'
+  ClientHeight = 117
+  ClientWidth = 273
+  Color = clBtnFace
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  HelpFile = 'Windows\MemoryParameters.htm'
+  OldCreateOrder = True
+  Position = poScreenCenter
+  Scaled = False
+  OnCreate = FormCreate
+  PixelsPerInch = 96
+  TextHeight = 16
+  object LabelValue: TLabel
+    Left = 0
+    Top = 92
+    Width = 37
+    Height = 16
+    Caption = '&Value:'
+  end
+  object GroupSetType: TGroupBox
+    Left = 0
+    Top = 0
+    Width = 177
+    Height = 87
+    Caption = ' &Set type '
+    TabOrder = 0
+    object CheckRandom: TRadioButton
+      Left = 8
+      Top = 16
+      Width = 161
+      Height = 17
+      Caption = '&Random'
+      Checked = True
+      TabOrder = 0
+      TabStop = True
+    end
+    object CheckByte: TRadioButton
+      Left = 8
+      Top = 33
+      Width = 161
+      Height = 17
+      Caption = '&Byte'
+      TabOrder = 1
+    end
+    object CheckWord: TRadioButton
+      Left = 8
+      Top = 50
+      Width = 161
+      Height = 17
+      Caption = '&Word'
+      TabOrder = 2
+    end
+    object CheckDWord: TRadioButton
+      Left = 8
+      Top = 67
+      Width = 161
+      Height = 17
+      Caption = '&DWord'
+      TabOrder = 3
+    end
+  end
+  object ButtonOk: TButton
+    Left = 184
+    Top = 8
+    Width = 81
+    Height = 20
+    Caption = 'O&k'
+    Default = True
+    ModalResult = 1
+    TabOrder = 3
+  end
+  object ButtonCancel: TButton
+    Left = 184
+    Top = 32
+    Width = 81
+    Height = 20
+    Cancel = True
+    Caption = 'Cancel'
+    ModalResult = 2
+    TabOrder = 4
+  end
+  object EditSystem: TComboBox
+    Left = 216
+    Top = 88
+    Width = 49
+    Height = 24
+    ItemHeight = 16
+    MaxLength = 3
+    TabOrder = 2
+    Text = '2'
+    Items.Strings = (
+      '2'
+      '8'
+      '10'
+      '16')
+  end
+  object EditValue: TEdit
+    Left = 80
+    Top = 88
+    Width = 136
+    Height = 24
+    TabOrder = 1
+    Text = '0'
+  end
+end

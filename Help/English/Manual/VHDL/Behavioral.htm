@@ -1,0 +1,77 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<meta name="GENERATOR" content="Microsoft FrontPage 3.0">
+<title>Behavioural VHDL</title>
+</head>
+
+<body background="fon.jpg">
+<b><i>
+
+<p align="center"></i></b><font color="#0000FF"><u><strong>Behavioural VHDL</strong></u></font></p>
+
+<p>The most powerful way of паралельных process description - a process
+description. Process is kept consequent actions and allows to design behavioral.</p>
+
+<p>Example:<br>
+<small>process(insig)<br>
+&nbsp; variable var1: integer; -- variable declaration<br>
+begin<br>
+&nbsp; var1:= insig; -- variable assignment<br>
+&nbsp; var1:= function_name(var1 + 1); -- function call<br>
+end process;</small></p>
+
+<p>In designing a ferric a process possible to use: as a combinatorial logic or as a
+consequent logic.<i></p>
+</i>
+
+<p>For description of combinatorial logic:<br>
+<small>process(signal_name, signal_name, signal_name,......)<br>
+begin<br>
+.....<br>
+end process;</p>
+</small>
+
+<p>But for description of consequent logic:<br>
+<small>process (clock_signal)<br>
+begin<br>
+&nbsp; if clock_signal and clock_signal'event then<br>
+&nbsp;&nbsp;&nbsp; ....<br>
+&nbsp; end if;<br>
+end process;</small></p>
+
+<p>For the combinatorial logic in parameters of process are included input signals. For
+the consequent logic possible or not to indicate a list of initiation of process (but it
+is necessary wait expression in the tele of process), or list to initiations includes a
+synchronizing signal, but body is comprised inwardly if expressions. But have and list to
+initiations a process and wait expression prohibited. But if no nor list, nor wait , is
+not generated no logic.</p>
+
+<p>This example is presented in the manner of 2 processes: one consequent counter, but
+other combinatorial decoder<br>
+<small>entity hello is<br>
+&nbsp; port(clock,reset: in boolean; char : out character); <br>
+end hello;<br>
+<br>
+architecture behavioral of hello is<br>
+&nbsp; constant char_sequence: string := &quot;hello world&quot;;<br>
+&nbsp; signal step: integer range 1 to char_sequence'high := 1;<br>
+begin<br>
+&nbsp; counter : process (reset, clock)<br>
+&nbsp; begin<br>
+&nbsp;&nbsp;&nbsp; if reset then step &lt;= 1;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; elsif clock and clock'event then<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if step = char_sequence'high then step &lt;= 1;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else step &lt;= step + 1;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; end if;<br>
+&nbsp;&nbsp;&nbsp; end if;<br>
+&nbsp; end process;<br>
+&nbsp; decoder:process(step)<br>
+&nbsp; begin<br>
+&nbsp;&nbsp;&nbsp; char &lt;= char_sequence(step);<br>
+&nbsp; end process;<br>
+end behavioral;</p>
+</small>
+</body>
+</html>

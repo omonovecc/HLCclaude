@@ -1,0 +1,51 @@
+object TimeCommander: TTimeCommander
+  Left = 406
+  Top = 359
+  Width = 229
+  Height = 55
+  HelpContext = 1
+  ActiveControl = TN
+  Anchors = [akRight, akBottom]
+  BorderIcons = [biSystemMenu, biMinimize]
+  BorderStyle = bsSizeToolWin
+  Caption = 'TimeCommander'
+  Color = clBtnFace
+  Constraints.MaxHeight = 55
+  Constraints.MinHeight = 49
+  Constraints.MinWidth = 128
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  HelpFile = 'Windows\TimeNavigator.htm'
+  OldCreateOrder = True
+  PrintScale = poNone
+  Scaled = False
+  OnActivate = FormActivate
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnHelp = FormHelp
+  PixelsPerInch = 120
+  TextHeight = 16
+  object TN: TTimeNavigator
+    Left = 0
+    Top = 0
+    Width = 221
+    Height = 22
+    Align = alClient
+    TabOrder = 0
+    AutoSend = True
+    Step = 5
+    Flat = False
+    WidthEdit = 150
+    ShowTime = True
+    ShowButtons = True
+    ShowScroll = True
+    OnLeft = TNLeft
+    OnShortLeft = TNShortLeft
+    OnRight = TNRight
+    OnShortRight = TNShortRight
+    OnSend = TNSend
+  end
+end

@@ -1,0 +1,37 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<title>File of memory &quot;MEM&quot;</title>
+</head>
+
+<body background="fon.jpg">
+
+<p align="center"><strong><u><font color="#0000FF">File of memory &quot;MEM&quot;</font></u></strong></p>
+
+<p>This usual textual file, in which in the manner of the text specified what values and
+on what addresses in memories to locate.</p>
+
+<p>Format stipulates several commands for changing the current parameters<br>
+<small>$DD &lt;Size&gt; - dimensionality of word in bits (by default 8)<br>
+$A&nbsp;&nbsp; &lt;Address&gt; word number, with which will register following commands(0)<br>
+$AN &lt;Notation&gt; - numeration system, in which will be assigned address (16)<br>
+$DN &lt;Notation&gt; - numeration system, in which will be assigned given (16)</p>
+</small>
+
+<p>All words beginning not from the symbol &quot;$&quot; are considered by data. When
+writing a next value a pointer of current address increases on word dimension.</p>
+
+<p>Symbol &quot;;&quot; is considered by the separator of commentaries. All symbols in the
+line after &quot;;&quot; are not processed.</p>
+
+<p><small>;Example:<br>
+0 0 <br>
+$DD 16<br>
+$A F5<br>
+A0F0&nbsp; 10<br>
+101A 1663<br>
+$DN 2<br>
+011001&nbsp; 110010 1100101</small></p>
+</body>
+</html>

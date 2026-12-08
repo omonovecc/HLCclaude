@@ -1,0 +1,78 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<title>Z state</title>
+</head>
+
+<body background="fon.jpg">
+<b>
+
+<p align="center"></b><strong><font color="#0000FF"><u>Z state</u></font></strong></p>
+
+<p>Exists two ways of description Z-conditions. First, possible use 'Z to the type
+std_logic, determined in ieee.std_logic_1164. Secondly, possible use an assignment NULL to
+switch off a driver. The First method approaches for the type std_logic only, second - for
+any type. Usually use a first method.</p>
+
+<p><small>library ieee;<br>
+use ieee.std_logic_1164.all;<br>
+<br>
+entity tbuf2 is<br>
+&nbsp; port (enable : boolean; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; a : std_logic_vector(0 to 4);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; m : out std_logic_vector(0 to 4));<br>
+end tbuf2;<br>
+architecture example of tbuf2 is<br>
+begin<br>
+&nbsp; process (enable, a)<br>
+&nbsp; begin<br>
+&nbsp;&nbsp;&nbsp; if enable then m &lt;= a;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else m &lt;= 'Z';<br>
+&nbsp;&nbsp;&nbsp; end if;<br>
+&nbsp; end process;<br>
+end example; </small></p>
+
+<p>or equivalent parallel description:</p>
+
+<p><small>architecture example2 of tbuf2 is<br>
+begin<br>
+&nbsp; m &lt;= a when enable else 'Z';<br>
+end; </small></p>
+
+<p>Internal bus with the third condition can be described as in following example. However
+all tristate buffer, controlling given by the bus must be in one architecture. Also
+possible use tristate components (components), provided that description is kept tristate
+components. Pullups can be united with the internal tristate by the bus by introduction
+pullup component.</p>
+
+<p><small>architecture example3 of tbuf3 is<br>
+begin<br>
+&nbsp; m &lt;= a0 when enable0 else 'Z';<br>
+&nbsp; m &lt;= a1 when enable1 else 'Z';<br>
+&nbsp; m &lt;= a2 when enable2 else 'Z';<br>
+end; </small></p>
+
+<p>Purpose null signal in the bus switches off its driver. If such purpose bases in
+if-designs, it is synthesized in tristate buffer.</p>
+
+<p><small>package example_bus is<br>
+&nbsp; subtype bundle is bit_vector (0 to 4);<br>
+end example_bus;<br>
+use work.example_bus.all;<br>
+<br>
+entity tbuf is<br>
+&nbsp; port (enable: boolean; a: bundle; m: out bundle bus);<br>
+end tbuf;<br>
+architecture example of tbuf is<br>
+begin<br>
+&nbsp; process (enable, a)<br>
+&nbsp; begin<br>
+&nbsp;&nbsp;&nbsp; if enable then m &lt;= a;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else m &lt;= null;<br>
+&nbsp;&nbsp;&nbsp; end if;<br>
+&nbsp; end process;<br>
+end example;</small><br>
+</p>
+</body>
+</html>

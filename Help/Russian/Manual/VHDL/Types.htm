@@ -1,0 +1,57 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<title>Типы VHDL</title>
+</head>
+
+<body background="fon.jpg">
+
+<p align="center"><font color="#0000FF"><u><strong>Типы VHDL</strong></u></font></p>
+
+<p>В VHDL определены обычные типы данных языков
+программирования: 
+
+<ul>
+  <li>boolean</li>
+  <li>character</li>
+  <li>integer</li>
+  <li>real</li>
+  <li>string</li>
+</ul>
+
+<p>а также дополнительные типы: 
+
+<ul>
+  <li>bit</li>
+  <li>bit_vector</li>
+</ul>
+
+<p>Однако большинство проектировщиков использует
+IEEE 1164 - стандартные типы вместо bit и bit_vector: 
+
+<ul>
+  <li>std_logic</li>
+  <li>std_logic_vector</li>
+</ul>
+
+<p>которые определены в IEEE library в package std_logic_1164</p>
+
+<p>Для их использования в проект добавляется:</p>
+
+<p><small>library ieee; <br>
+use ieee.std_logic_1164.all;</small></p>
+
+<p>Определения всех стандартных типов даны в
+файле std.vhd, который содержит package standard. </p>
+
+<p>Проверка типов осуществляется во время
+анализа. Типы служат также для решения, какая
+перегруженная подпрограмма используется.
+Пользователи могут определять свои типы:
+скалярные, массивы, структуры.</p>
+
+<p>VHDL также поддерживает подтипы - subtypes. Этот
+механизм определяет подмножество типа.</p>
+</body>
+</html>

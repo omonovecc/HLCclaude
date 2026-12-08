@@ -1,0 +1,88 @@
+object FormModelValues: TFormModelValues
+  Left = 249
+  Top = 122
+  Width = 404
+  Height = 287
+  HelpContext = 1
+  BorderStyle = bsSizeToolWin
+  Caption = 'FormModelValues'
+  Color = clBtnFace
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Courier New'
+  Font.Pitch = fpFixed
+  Font.Style = []
+  HelpFile = 'Windows\ModelValues.htm'
+  OldCreateOrder = True
+  Scaled = False
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnMouseUp = ViewerMouseUp
+  PixelsPerInch = 96
+  TextHeight = 16
+  object PopupMenu: TPopupMenu
+    Left = 144
+    Top = 48
+    object MBuildFrame: TMenuItem
+      Caption = '&Frame design'
+      object MMake: TMenuItem
+        Caption = 'Make'
+        object MMakeLeft: TMenuItem
+          Caption = '&Left'
+          OnClick = MMakeListBoxClick
+        end
+        object MMakeRight: TMenuItem
+          Caption = '&Right'
+          OnClick = MMakeListBoxClick
+        end
+        object MMakeUp: TMenuItem
+          Caption = '&Up'
+          OnClick = MMakeListBoxClick
+        end
+        object MMakeDown: TMenuItem
+          Caption = '&Down'
+          OnClick = MMakeListBoxClick
+        end
+      end
+      object MAdd: TMenuItem
+        Caption = 'Add'
+      end
+      object MFrameDelete: TMenuItem
+        Caption = 'Delet&e'
+        OnClick = MFrameDeleteClick
+      end
+    end
+    object MNotation: TMenuItem
+      Caption = '&Notation...'
+      OnClick = MNotationClick
+    end
+    object MSetAsPC: TMenuItem
+      Caption = 'Set as PC'
+      OnClick = MSetAsPCClick
+    end
+    object MSetAsSP: TMenuItem
+      Caption = 'Set as SP'
+      OnClick = MSetAsSPClick
+    end
+    object MSelectAll: TMenuItem
+      Caption = 'Select all'
+      OnClick = MSelectAllClick
+    end
+    object N2: TMenuItem
+      Caption = '-'
+    end
+    object MFixedType: TMenuItem
+      Caption = 'Fixed type'
+      OnClick = MFixedTypeClick
+    end
+    object N1: TMenuItem
+      Caption = '-'
+    end
+    object MDelete: TMenuItem
+      Caption = 'Delete'
+      OnClick = MDeleteClick
+    end
+  end
+end

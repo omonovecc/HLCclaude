@@ -1,0 +1,11 @@
+Describe = DSC sources
+Masks = *.dsc
+Script = Scripts\DSC.ccs
+Translator = $CopyToOutputFile
+ExecuteDir = project
+Path =
+OutputExt = dsc
+BeforeDelFiles =
+AfterDelFiles =
+Intermediate =
+HelpIndex =

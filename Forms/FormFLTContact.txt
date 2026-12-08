@@ -1,0 +1,652 @@
+object FormContactFilter: TFormContactFilter
+  Left = 241
+  Top = 108
+  BorderStyle = bsDialog
+  Caption = 'Фильтр для контактов'
+  ClientHeight = 286
+  ClientWidth = 527
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  OldCreateOrder = True
+  Position = poScreenCenter
+  OnCreate = FormCreate
+  PixelsPerInch = 96
+  TextHeight = 13
+  object PageControl: TPageControl
+    Left = 0
+    Top = 19
+    Width = 527
+    Height = 267
+    ActivePage = tsContactType
+    Align = alClient
+    TabOrder = 0
+    object tsContactType: TTabSheet
+      Caption = 'Тип'
+      object gbType: TGroupBox
+        Left = 8
+        Top = 8
+        Width = 505
+        Height = 161
+        Caption = 'Параметры контакта'
+        TabOrder = 0
+        OnClick = gbChangedInRangeClick
+        object OutTypePanel: TPanel
+          Left = 7
+          Top = 15
+          Width = 98
+          Height = 91
+          BevelOuter = bvLowered
+          TabOrder = 0
+          object cbNormal: TCheckBox
+            Left = 7
+            Top = 7
+            Width = 85
+            Height = 13
+            Caption = 'Normal'
+            Checked = True
+            State = cbChecked
+            TabOrder = 0
+          end
+          object cbOC: TCheckBox
+            Left = 7
+            Top = 33
+            Width = 85
+            Height = 13
+            Caption = 'OC'
+            Checked = True
+            State = cbChecked
+            TabOrder = 1
+          end
+          object cbOE: TCheckBox
+            Left = 7
+            Top = 46
+            Width = 85
+            Height = 13
+            Caption = 'OE'
+            Checked = True
+            State = cbChecked
+            TabOrder = 2
+          end
+          object cbZ: TCheckBox
+            Left = 7
+            Top = 20
+            Width = 85
+            Height = 13
+            Caption = 'Z'
+            Checked = True
+            State = cbChecked
+            TabOrder = 3
+          end
+        end
+        object OutOptionsPanel: TPanel
+          Left = 111
+          Top = 14
+          Width = 98
+          Height = 92
+          BevelOuter = bvLowered
+          TabOrder = 1
+          object cbLine: TCheckBox
+            Left = 7
+            Top = 7
+            Width = 85
+            Height = 13
+            Caption = 'Line'
+            Checked = True
+            State = cbChecked
+            TabOrder = 0
+          end
+          object cbDot: TCheckBox
+            Left = 7
+            Top = 20
+            Width = 85
+            Height = 13
+            Caption = 'Dot'
+            Checked = True
+            State = cbChecked
+            TabOrder = 1
+          end
+          object cbDotClock: TCheckBox
+            Left = 7
+            Top = 46
+            Width = 85
+            Height = 13
+            Caption = 'DotClock'
+            Checked = True
+            State = cbChecked
+            TabOrder = 2
+          end
+          object cbClock: TCheckBox
+            Left = 7
+            Top = 33
+            Width = 85
+            Height = 13
+            Caption = 'Clock'
+            Checked = True
+            State = cbChecked
+            TabOrder = 3
+          end
+          object cbBus: TCheckBox
+            Left = 7
+            Top = 59
+            Width = 85
+            Height = 13
+            Caption = 'Bus'
+            Checked = True
+            State = cbChecked
+            TabOrder = 4
+          end
+          object cbDotBus: TCheckBox
+            Left = 7
+            Top = 72
+            Width = 85
+            Height = 13
+            Caption = 'DotBus'
+            Checked = True
+            State = cbChecked
+            TabOrder = 5
+          end
+        end
+        object ContactTypePanel: TPanel
+          Left = 215
+          Top = 14
+          Width = 98
+          Height = 91
+          BevelOuter = bvLowered
+          TabOrder = 2
+          object cbIn: TCheckBox
+            Left = 7
+            Top = 7
+            Width = 85
+            Height = 13
+            Caption = 'In'
+            Checked = True
+            State = cbChecked
+            TabOrder = 0
+          end
+          object cbOut: TCheckBox
+            Left = 7
+            Top = 20
+            Width = 85
+            Height = 13
+            Caption = 'Out'
+            Checked = True
+            State = cbChecked
+            TabOrder = 1
+          end
+          object cbBi: TCheckBox
+            Left = 7
+            Top = 33
+            Width = 85
+            Height = 13
+            Caption = 'Bi'
+            Checked = True
+            State = cbChecked
+            TabOrder = 2
+          end
+        end
+        object OutOwnerPanel: TPanel
+          Left = 319
+          Top = 14
+          Width = 177
+          Height = 91
+          BevelOuter = bvLowered
+          TabOrder = 3
+          object cbOnScheme: TCheckBox
+            Left = 7
+            Top = 7
+            Width = 162
+            Height = 13
+            Caption = 'At scheme'
+            Checked = True
+            State = cbChecked
+            TabOrder = 0
+          end
+          object cbOnCorpus: TCheckBox
+            Left = 7
+            Top = 20
+            Width = 162
+            Height = 13
+            Caption = 'At corpus'
+            Checked = True
+            State = cbChecked
+            TabOrder = 1
+          end
+          object cbOnPrincipical: TCheckBox
+            Left = 7
+            Top = 33
+            Width = 162
+            Height = 13
+            Caption = 'At principical'
+            Checked = True
+            State = cbChecked
+            TabOrder = 2
+          end
+        end
+        object ButtonOutTYpes: TButton
+          Left = 7
+          Top = 112
+          Width = 98
+          Height = 20
+          Caption = 'Set all'
+          TabOrder = 4
+          OnClick = ButtonOutTYpesClick
+        end
+        object ButtonOutOptions: TButton
+          Left = 111
+          Top = 112
+          Width = 98
+          Height = 20
+          Caption = 'Set all'
+          TabOrder = 5
+          OnClick = ButtonOutOptionsClick
+        end
+        object ContactTypeButton: TButton
+          Left = 215
+          Top = 112
+          Width = 98
+          Height = 20
+          Caption = 'Set all'
+          TabOrder = 6
+          OnClick = ContactTypeButtonClick
+        end
+        object ButtonOutOwner: TButton
+          Left = 320
+          Top = 112
+          Width = 176
+          Height = 20
+          Caption = 'Set all'
+          TabOrder = 7
+          OnClick = ButtonOutOwnerClick
+        end
+        object ContactButton: TButton
+          Left = 7
+          Top = 136
+          Width = 490
+          Height = 20
+          Caption = 'Set all'
+          TabOrder = 8
+          OnClick = ContactButtonClick
+        end
+      end
+    end
+    object tsValue: TTabSheet
+      Caption = 'Значение'
+      object gbChangedInRange: TGroupBox
+        Left = 8
+        Top = 8
+        Width = 505
+        Height = 73
+        Caption = 'Менялся в диапазоне'
+        TabOrder = 0
+        OnClick = gbChangedInRangeClick
+        object LabelChangingCounter: TLabel
+          Left = 8
+          Top = 19
+          Width = 136
+          Height = 13
+          Caption = 'Изменялся раз (диапазон)'
+        end
+        object LabelChangingTime: TLabel
+          Left = 9
+          Top = 44
+          Width = 90
+          Height = 13
+          Caption = 'Время (диапазон)'
+        end
+        object ChangingCounterFrom: TSpinEdit
+          Left = 176
+          Top = 16
+          Width = 153
+          Height = 22
+          MaxValue = 0
+          MinValue = 0
+          TabOrder = 0
+          Value = 0
+        end
+        object ChangingCounterTo: TSpinEdit
+          Left = 344
+          Top = 16
+          Width = 153
+          Height = 22
+          MaxValue = 0
+          MinValue = 0
+          TabOrder = 1
+          Value = 1000000000
+        end
+        object ChangingTimeFrom: TEditDelay
+          Left = 176
+          Top = 40
+          Width = 153
+          Height = 22
+          MaxLength = 20
+          MaxValue = 0
+          MinValue = 0
+          TabOrder = 2
+          Value = 0
+          ItemIndex = 0
+          Text = '0'
+          Filter = False
+          Editing = False
+        end
+        object ChangingTimeTo: TEditDelay
+          Left = 344
+          Top = 40
+          Width = 153
+          Height = 22
+          MaxLength = 20
+          MaxValue = 0
+          MinValue = 0
+          TabOrder = 3
+          Value = 1000000000
+          LongValue = 1000000000
+          Delay = 1000000000
+          ItemIndex = 0
+          Text = '1000000000'
+          Filter = False
+          Editing = False
+        end
+      end
+      object gbHaveValueInRange: TGroupBox
+        Left = 8
+        Top = 83
+        Width = 505
+        Height = 73
+        Caption = 'Принимал значение в диапазоне времени'
+        TabOrder = 1
+        OnClick = gbChangedInRangeClick
+        object LabelTime: TLabel
+          Left = 7
+          Top = 19
+          Width = 90
+          Height = 13
+          Caption = 'Время (диапазон)'
+        end
+        object LabelValue: TLabel
+          Left = 7
+          Top = 43
+          Width = 48
+          Height = 13
+          Caption = 'Значение'
+        end
+        object ValueInRangeEditTimeFrom: TEditDelay
+          Left = 176
+          Top = 15
+          Width = 153
+          Height = 22
+          MaxLength = 20
+          MaxValue = 0
+          MinValue = 0
+          TabOrder = 0
+          Value = 0
+          ItemIndex = 0
+          Text = '0'
+          Filter = False
+          Editing = False
+        end
+        object ValueInRangeEditTimeTo: TEditDelay
+          Left = 344
+          Top = 15
+          Width = 157
+          Height = 22
+          MaxLength = 20
+          MaxValue = 0
+          MinValue = 0
+          TabOrder = 1
+          Value = 0
+          ItemIndex = 0
+          Text = '0'
+          Filter = False
+          Editing = False
+        end
+        object ValueInRangeValue: TEdit
+          Left = 176
+          Top = 39
+          Width = 265
+          Height = 21
+          TabOrder = 2
+          Text = '*'
+        end
+        object ValueInRangeSys: TSpinEdit
+          Left = 452
+          Top = 38
+          Width = 49
+          Height = 22
+          MaxValue = 30
+          MinValue = 2
+          TabOrder = 3
+          Value = 2
+        end
+      end
+      object gbDimensionInRange: TGroupBox
+        Left = 8
+        Top = 159
+        Width = 505
+        Height = 50
+        Caption = 'Размерность в диапазоне'
+        TabOrder = 2
+        OnClick = gbChangedInRangeClick
+        object LabelDimensionInRange: TLabel
+          Left = 8
+          Top = 21
+          Width = 68
+          Height = 13
+          Caption = 'Размерность'
+        end
+        object DimensionInRangeFrom: TSpinEdit
+          Left = 176
+          Top = 16
+          Width = 153
+          Height = 22
+          MaxValue = 0
+          MinValue = 0
+          TabOrder = 0
+          Value = 1
+        end
+        object DimensionInRangeTo: TSpinEdit
+          Left = 344
+          Top = 16
+          Width = 153
+          Height = 22
+          MaxValue = 0
+          MinValue = 0
+          TabOrder = 1
+          Value = 1000000000
+        end
+      end
+    end
+    object tsMore: TTabSheet
+      Caption = 'Дополнительно'
+      object gbNames: TGroupBox
+        Left = 8
+        Top = 8
+        Width = 505
+        Height = 73
+        Caption = 'Имена'
+        TabOrder = 0
+        OnClick = gbChangedInRangeClick
+        object LabelNamesContact: TLabel
+          Left = 8
+          Top = 19
+          Width = 71
+          Height = 13
+          Caption = 'Имя контакта'
+        end
+        object LabelNamesCorpus: TLabel
+          Left = 8
+          Top = 44
+          Width = 66
+          Height = 13
+          Caption = 'Имя корпуса'
+        end
+        object NamesContact: TEdit
+          Left = 128
+          Top = 16
+          Width = 281
+          Height = 21
+          TabOrder = 0
+          Text = '*'
+        end
+        object NamesCorpus: TEdit
+          Left = 128
+          Top = 40
+          Width = 281
+          Height = 21
+          TabOrder = 1
+          Text = '*'
+        end
+        object NamesSensContact: TCheckBox
+          Left = 416
+          Top = 18
+          Width = 81
+          Height = 17
+          Caption = 'Регистр'
+          TabOrder = 2
+        end
+        object NamesSensCorpus: TCheckBox
+          Left = 416
+          Top = 42
+          Width = 81
+          Height = 17
+          Caption = 'Регистр'
+          TabOrder = 3
+        end
+      end
+      object gbChangingSpeed: TGroupBox
+        Left = 8
+        Top = 81
+        Width = 505
+        Height = 88
+        Caption = 'Скорость изменений'
+        TabOrder = 1
+        OnClick = gbChangedInRangeClick
+        object LabelChangingSpeedSpeed: TLabel
+          Left = 7
+          Top = 42
+          Width = 105
+          Height = 13
+          Caption = 'Скорость (диапазон)'
+        end
+        object LabelChangingSpeedTime: TLabel
+          Left = 7
+          Top = 18
+          Width = 90
+          Height = 13
+          Caption = 'Время (диапазон)'
+        end
+        object ChangintSpeedTimeFrom: TEditDelay
+          Left = 128
+          Top = 12
+          Width = 176
+          Height = 22
+          MaxLength = 20
+          MaxValue = 0
+          MinValue = 0
+          TabOrder = 0
+          Value = 0
+          ItemIndex = 0
+          Text = '0'
+          Filter = False
+          Editing = False
+        end
+        object ChangintSpeedTimeTo: TEditDelay
+          Left = 314
+          Top = 12
+          Width = 183
+          Height = 22
+          MaxLength = 20
+          MaxValue = 0
+          MinValue = 0
+          TabOrder = 1
+          Value = 0
+          ItemIndex = 0
+          Text = '0'
+          Filter = False
+          Editing = False
+        end
+        object ChangintSpeedSpeedFrom: TEditDelay
+          Left = 128
+          Top = 38
+          Width = 176
+          Height = 22
+          MaxLength = 20
+          MaxValue = 0
+          MinValue = 0
+          TabOrder = 2
+          Value = 0
+          ItemIndex = 0
+          Text = '0'
+          Filter = False
+          Editing = False
+        end
+        object ChangintSpeedSpeedTo: TEditDelay
+          Left = 314
+          Top = 38
+          Width = 183
+          Height = 22
+          MaxLength = 20
+          MaxValue = 0
+          MinValue = 0
+          TabOrder = 3
+          Value = 0
+          ItemIndex = 0
+          Text = '0'
+          Filter = False
+          Editing = False
+        end
+        object ChangintSpeedAll: TCheckBox
+          Left = 128
+          Top = 64
+          Width = 97
+          Height = 17
+          Caption = 'Все'
+          TabOrder = 4
+        end
+      end
+    end
+  end
+  object ButtonOk: TButton
+    Left = 168
+    Top = 260
+    Width = 75
+    Height = 18
+    Caption = 'O&k'
+    Default = True
+    ModalResult = 1
+    TabOrder = 1
+  end
+  object ButtonCancel: TButton
+    Left = 288
+    Top = 260
+    Width = 75
+    Height = 18
+    Cancel = True
+    Caption = '&Cancel'
+    ModalResult = 2
+    TabOrder = 2
+  end
+  object PanelFilterName: TPanel
+    Left = 0
+    Top = 0
+    Width = 527
+    Height = 19
+    Align = alTop
+    Ctl3D = True
+    ParentCtl3D = False
+    TabOrder = 3
+    object EditFilterName: TEdit
+      Left = 3
+      Top = 3
+      Width = 520
+      Height = 14
+      BorderStyle = bsNone
+      Ctl3D = True
+      ParentCtl3D = False
+      TabOrder = 0
+      Text = 'New filter'
+    end
+  end
+end

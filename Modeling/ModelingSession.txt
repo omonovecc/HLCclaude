@@ -1,0 +1,46 @@
+object ParamsOfModelingForm: TParamsOfModelingForm
+  Left = 270
+  Top = 210
+  Width = 338
+  Height = 158
+  Caption = 'Параметры моделирования'
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  PixelsPerInch = 120
+  TextHeight = 16
+  object Panel1: TPanel
+    Left = 0
+    Top = 0
+    Width = 330
+    Height = 126
+    Align = alClient
+    TabOrder = 0
+    object RadioGroup1: TRadioGroup
+      Left = 16
+      Top = 8
+      Width = 297
+      Height = 97
+      Caption = 'Параметры моделирования'
+      TabOrder = 0
+    end
+    object CheckBox1: TCheckBox
+      Left = 40
+      Top = 32
+      Width = 265
+      Height = 17
+      Caption = 'Оптимизировать расход памяти'
+      TabOrder = 1
+    end
+    object CheckBox2: TCheckBox
+      Left = 40
+      Top = 64
+      Width = 265
+      Height = 17
+      Caption = 'Использовать все модели'
+      TabOrder = 2
+    end
+  end
+end

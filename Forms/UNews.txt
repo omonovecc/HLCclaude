@@ -1,0 +1,62 @@
+object FormNews: TFormNews
+  Left = 200
+  Top = 109
+  BorderStyle = bsDialog
+  Caption = 'Что нового...'
+  ClientHeight = 241
+  ClientWidth = 431
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  FormStyle = fsStayOnTop
+  Position = poScreenCenter
+  Scaled = False
+  PixelsPerInch = 120
+  TextHeight = 16
+  object Memo: TMemo
+    Left = 0
+    Top = 0
+    Width = 431
+    Height = 209
+    TabStop = False
+    Align = alTop
+    Alignment = taCenter
+    BorderStyle = bsNone
+    Color = clMenu
+    Font.Charset = RUSSIAN_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -13
+    Font.Name = 'Tahoma'
+    Font.Style = [fsBold]
+    Lines.Strings = (
+      'Изменился способ задания прошивки памяти'
+      'Для элементов, имеющих память, прошивка задаётся с '
+      'помощью параметров устройств. '
+      'Для этого откройте редактор корпуса и нажмите на кнопку '
+      '"Параметры". Затем нажмите кнопку "Новый". В строке "имя" '
+      'укажите "Filename", измените тип на "FileName" и нажмите '
+      'кнопку "Ok".  Затем укажите имя файла прошивки.'
+      ''
+      'Во время моделирование по умолчанию отсутствует окно '
+      'исполнения.'
+      ''
+      'Появилось новое устройство - генератор случайных чисел '
+      'Standard.prj\Constants\RND')
+    ParentFont = False
+    ReadOnly = True
+    TabOrder = 0
+  end
+  object ButtonOk: TButton
+    Left = 176
+    Top = 216
+    Width = 89
+    Height = 25
+    Cancel = True
+    Caption = 'O&k'
+    Default = True
+    ModalResult = 1
+    TabOrder = 1
+  end
+end

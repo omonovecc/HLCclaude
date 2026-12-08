@@ -1,0 +1,129 @@
+
+$DD 3 $DN 2  100   $DD 5 $DN 10  0
+$DD 3 $DN 2  100   $DD 5 $DN 10  1
+$DD 3 $DN 2  100   $DD 5 $DN 10  2
+$DD 3 $DN 2  100   $DD 5 $DN 10  3
+$DD 3 $DN 2  100   $DD 5 $DN 10  4
+$DD 3 $DN 2  100   $DD 5 $DN 10  5
+$DD 3 $DN 2  100   $DD 5 $DN 10  6
+$DD 3 $DN 2  100   $DD 5 $DN 10  7
+$DD 3 $DN 2  100   $DD 5 $DN 10  8
+$DD 3 $DN 2  100   $DD 5 $DN 10  9
+$DD 3 $DN 2  100   $DD 5 $DN 10  10
+$DD 3 $DN 2  100   $DD 5 $DN 10  11
+$DD 3 $DN 2  100   $DD 5 $DN 10  12
+$DD 3 $DN 2  100   $DD 5 $DN 10  13
+$DD 3 $DN 2  100   $DD 5 $DN 10  14
+$DD 3 $DN 2  100   $DD 5 $DN 10  15
+$DD 3 $DN 2  100   $DD 5 $DN 10  16
+$DD 3 $DN 2  010   $DD 5 $DN 10  17
+$DD 3 $DN 2  010   $DD 5 $DN 10  18
+$DD 3 $DN 2  010   $DD 5 $DN 10  19
+$DD 3 $DN 2  010   $DD 5 $DN 10  20
+$DD 3 $DN 2  010   $DD 5 $DN 10  21
+$DD 3 $DN 2  001   $DD 5 $DN 10  22
+$DD 3 $DN 2  001   $DD 5 $DN 10  23
+$DD 3 $DN 2  001   $DD 5 $DN 10  24
+$DD 3 $DN 2  001   $DD 5 $DN 10  25
+$DD 3 $DN 2  001   $DD 5 $DN 10  26
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 3 $DN 2  100   $DD 5 $DN 10  11
+$DD 3 $DN 2  100   $DD 5 $DN 10  12
+$DD 3 $DN 2  100   $DD 5 $DN 10  13
+$DD 3 $DN 2  100   $DD 5 $DN 10  14
+$DD 3 $DN 2  100   $DD 5 $DN 10  15
+$DD 3 $DN 2  100   $DD 5 $DN 10  16
+$DD 3 $DN 2  010   $DD 5 $DN 10  17
+$DD 3 $DN 2  010   $DD 5 $DN 10  18
+$DD 3 $DN 2  010   $DD 5 $DN 10  19
+$DD 3 $DN 2  010   $DD 5 $DN 10  20
+$DD 3 $DN 2  010   $DD 5 $DN 10  21
+$DD 3 $DN 2  100   $DD 5 $DN 10  12
+$DD 3 $DN 2  100   $DD 5 $DN 10  13
+$DD 3 $DN 2  100   $DD 5 $DN 10  14
+$DD 3 $DN 2  100   $DD 5 $DN 10  15
+$DD 3 $DN 2  100   $DD 5 $DN 10  16
+$DD 3 $DN 2  010   $DD 5 $DN 10  17
+$DD 3 $DN 2  010   $DD 5 $DN 10  18
+$DD 3 $DN 2  010   $DD 5 $DN 10  19
+$DD 3 $DN 2  010   $DD 5 $DN 10  20
+$DD 3 $DN 2  010   $DD 5 $DN 10  21
+$DD 3 $DN 2  001   $DD 5 $DN 10  22
+$DD 3 $DN 2  001   $DD 5 $DN 10  23
+$DD 3 $DN 2  001   $DD 5 $DN 10  24
+$DD 3 $DN 2  001   $DD 5 $DN 10  25
+$DD 3 $DN 2  001   $DD 5 $DN 10  26
+$DD 3 $DN 2  001   $DD 5 $DN 10  27
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0
+$DD 8 $DN 10  0

@@ -1,0 +1,81 @@
+object FormDesktopManager: TFormDesktopManager
+  Left = 129
+  Top = 185
+  Width = 264
+  Height = 215
+  HelpContext = 1
+  BorderStyle = bsSizeToolWin
+  Caption = 'Desktops'
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  HelpFile = 'Windows\DesktopManager.htm'
+  OldCreateOrder = False
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Tree: TTreeView
+    Left = 0
+    Top = 0
+    Width = 168
+    Height = 188
+    Align = alClient
+    HideSelection = False
+    HotTrack = True
+    Indent = 19
+    RowSelect = True
+    ShowButtons = False
+    ShowLines = False
+    ShowRoot = False
+    TabOrder = 0
+    OnChange = TreeChange
+    OnChanging = TreeChanging
+    OnEdited = TreeEdited
+    OnEditing = TreeEditing
+  end
+  object ButtonsPanel: THidablePanel
+    Left = 168
+    Top = 0
+    Width = 88
+    Height = 188
+    Minimized = False
+    Align = alRight
+    BevelOuter = bvNone
+    TabOrder = 1
+    object btnNew: TBitBtn
+      Left = 11
+      Top = 5
+      Width = 75
+      Height = 24
+      Caption = 'New'
+      TabOrder = 0
+      TabStop = False
+      OnClick = btnNewClick
+    end
+    object btnCopy: TBitBtn
+      Left = 11
+      Top = 37
+      Width = 75
+      Height = 25
+      Caption = 'Copy'
+      TabOrder = 1
+      TabStop = False
+      OnClick = btnNewClick
+    end
+    object btnDelete: TBitBtn
+      Left = 11
+      Top = 68
+      Width = 75
+      Height = 25
+      Caption = 'Delete'
+      TabOrder = 2
+      TabStop = False
+      OnClick = btnDeleteClick
+    end
+  end
+end

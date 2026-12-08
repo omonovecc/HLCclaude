@@ -1,0 +1,12 @@
+Describe = Assembler source text for I8051
+Masks = *.asm, *.inc, *.i51
+Script = Scripts\I8051.ccs
+Translator = $ExeRelative(..\as\as.exe) -LasmI8051.dll $AbsSourceFileName
+ExecuteDir = translator
+Path = 
+OutputExt = obj
+BeforeDelFiles = 
+AfterDelFiles = 
+Intermediate =
+HelpIndex = ..\as\Help\English\AsmDescribe.Idx
+Icon = Icons\Asm.ico, Icons\Inc.ico, Icons\Asm.ico

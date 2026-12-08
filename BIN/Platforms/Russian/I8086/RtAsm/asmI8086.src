@@ -1,0 +1,12 @@
+Describe = Текст на ассемблере для I8086
+Masks = *.asm, *.inc, *.i86
+Script = Scripts\I8086.ccs
+Translator = $ExeRelative(..\as\as.exe) -LasmI8086.dll $AbsSourceFileName
+ExecuteDir = translator
+Path = 
+OutputExt = obj
+BeforeDelFiles = 
+AfterDelFiles = 
+Intermediate =
+HelpIndex = ..\as\Help\Russian\AsmDescribe.Idx
+Icon = Icons\Asm.ico, Icons\Inc.ico, Icons\Asm.ico

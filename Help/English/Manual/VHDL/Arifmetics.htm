@@ -1,0 +1,45 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<title>Arithmetical operators</title>
+</head>
+
+<body background="fon.jpg">
+<b><i>
+
+<p align="center"></i><font color="#0000FF"><u>Arithmetical operators</u></font></p>
+</b>
+
+<ul>
+  <li>+ adding</li>
+  <li>- subtraction</li>
+  <li>* multiplying</li>
+  <li>/ division</li>
+  <li>mod integer result of divisions</li>
+  <li>rem remainder</li>
+  <li>abs absolute value</li>
+  <li>** degree</li>
+</ul>
+
+<p>If adding ( +, - ) translate in rather greater scheme, the multiplying (*, /, mod, rem)
+– in very greater. Possible some optimization, when value on the right is a constant or
+degree of dyad.</p>
+
+<p>Operator (abs) does not give logics. Operator (**) is supported only if its arguments
+– constants.</p>
+
+<p><small>package example_arithmetic is<br>
+&nbsp; type small_int is range 0 to 7;<br>
+end example_arithmetic;<br>
+use work.example_arithmetic.all;<br>
+<br>
+entity arithmetic is<br>
+&nbsp; port (a, b: in small_int; m: out small_int);<br>
+end arithmetic;<br>
+architecture example of arithmetic is<br>
+begin<br>
+&nbsp; m &lt;= a + b;<br>
+end example;</small></p>
+</body>
+</html>

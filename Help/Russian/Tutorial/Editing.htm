@@ -1,0 +1,604 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<title>Tutorial</title>
+</head>
+
+<body background="../fon.jpg">
+
+<p align="center"><b>BlackJack</b></p>
+
+<p>Этот пример описывает механизм создания
+устройств в системе.</p>
+
+<p align="center"><b>Спецификация</b></p>
+
+<p>Устройство реализует карточную игру
+BlackJack. Суть игры заключается в поочерёдном наборе
+карт игроком и компьютером. Любой игрок может
+отказаться от дальнейшего набора. Выигрывает
+тот, кто набирёт не более 21 очка, но больше чем
+противник. Каждая карта имеет свою цену:</p>
+
+<p>2,3,4,5,6,7,8,9,10 - цена карты соответствует
+количеству очков<br>
+Валет - 2 очка<br>
+Дама - 3 очка<br>
+Король - 4 очка<br>
+Туз - 11 или 1 (по усмотрению игрока) </p>
+
+<p>Устройство включает в себя анализатор
+ситуации и накопитель очков.</p>
+
+<p>На вход устройства подаются:</p>
+
+<p>Карта - количество очков за предлагаемую
+карту<br>
+Взять - команда взять карту<br>
+Сброс - инициализировать устройство<br>
+Открыть - показать набранное количество очков</p>
+
+<p>На выходе устройства:</p>
+
+<p>&lt;17 - очков меньше 17 (нужно брать ещё одну
+карту)<br>
+17-21 - очков не более 21 и не меньше 17 (больше не
+нужно брать)<br>
+&gt;21 - очков больше 21 (больше не нужно брать,
+проигрыш)<br>
+Очки - количество набранных очков</p>
+
+<p align="center"><b>Настройка окружения</b></p>
+
+<p>Под окружением подразумеваются
+настройки системы, опции компиляции,
+моделирования и анализа, а также подключенные
+проекты. Настройки окружения автоматически при
+выходе из системы сохраняются в рабочий файл
+окружения с расширением ENV (по умолчанию). </p>
+
+<table border="0" width="100%">
+  <tr>
+    <td width="8%"><p align="center"><img src="../Picture/Information.GIF"
+    alt="Information.GIF (1013 bytes)" align="center" width="32" height="27"></td>
+    <td width="92%"><p>Все создаваемые устройства
+    хранятся в определённых проектах. Каждый проект
+    имеет древовидную структуру. Устройства в
+    проектах могут группироваться по папкам проекта.
+    При создании устройства вы можете использовать
+    устройства из текущего проекта, либо из другого
+    внешнего. </td>
+  </tr>
+</table>
+
+<p>Перед созданием устройства отключим все
+проекты. Для этого кликнем на панеле главного
+окна по кнопке <img src="../Picture/DelProject.gif"
+alt="DelProject.gif (980 bytes)" align="center" width="25" height="25"> и, выбрав
+все проекты в открывшемся окне, нажмём Ok. Далее
+подключим проект стандартных устройств, которые
+будем использовать при создании устройства
+BlackJack. Этот проект входит в поставку системы и все
+устройства спроектированные на базе устройств
+из этого проекта заведомо синтезируемые. Для
+этого кликнем на панеле главного окна по кнопке <img
+src="../Picture/AddProject.gif" alt="AddProject.gif (988 bytes)" align="center" width="25"
+height="25"> и укажем файл Projects\Standard\Standard.prj.</p>
+
+<p align="center"><b>Создать устройство</b></p>
+
+<p>Создадим новый проект. Выберем команду
+меню &quot;Файл|Добавить проект&quot; и укажем имя
+несуществующего файла в каталоге &quot;BlackJack.prj&quot;.
+На подтверждение о создании ответим &quot;Да&quot;. В
+окне &quot;<a href="../Windows/ProjectInspector.htm">Инспектора
+проектов</a>&quot; можно увидеть два поключенных
+проекта:</p>
+
+<p><img src="../Picture/ProjectInspector.gif"
+alt="ProjectInspector.bmp (33590 bytes)" width="253" height="127"> </p>
+
+<p>Изменим имя проекта. Вызовите локальное
+меню над проектом BlackJack.prj и выберите пункт
+&quot;Параметры...&quot;. В строке ввода &quot;Имя&quot;
+укажем имя &quot;Проект Black Jack&quot; и нажмём кнопку
+&quot;Ок&quot;. Снова вызовем локальное меню и укажем
+пункт &quot;Новое устройство...&quot;. В окне ввода
+укажем имя устройства &quot;BlackJack&quot;. Вызовем
+локальное меню над новым устройством и укажем
+пункт &quot;Редактор...&quot;.</p>
+
+<p align="center"><b>Корпус устройства</b></p>
+
+<table border="0" width="100%">
+  <tr>
+    <td width="8%"><p align="center"><img src="../Picture/Information.GIF" align="center"></td>
+    <td width="92%"><p>Все устройства должны иметь
+    описание корпуса: рисунок и параметры. Рисунок
+    необходим для добавления устройства в схемы.</td>
+  </tr>
+</table>
+
+<p>В редакторе устройства выберите закладку
+&quot;Корпус&quot; - <a href="../Windows/CorpusEditor.htm">редактор
+корпуса</a>. Добавим необходимые контакты на
+корпус устройства. Для этого кликнем по кнопке <img
+src="../Picture/AddContact.gif" width="25" height="25" alt="AddContact.gif (921 bytes)"
+align="center"> и укажем параметры контакта. </p>
+
+<p><img src="../Picture/ContactParameters.gif" alt="ContactParameters.bmp (181758 bytes)"
+width="267" height="226"></p>
+
+<p>Затем повторим эти же действия для остальных
+контактов.</p>
+
+<table border="1" width="73%">
+  <tr>
+    <td width="8%"><p align="center">№</td>
+    <td width="14%" align="center">Название</td>
+    <td width="12%" align="center">Имя</td>
+    <td width="14%" align="center">Размерность</td>
+    <td width="17%" align="center">Тип модели</td>
+    <td width="16%" align="center">Тип входа</td>
+    <td width="19%" align="center">Физ. тип</td>
+  </tr>
+  <tr>
+    <td width="8%" align="center">1</td>
+    <td width="14%">Взять</td>
+    <td width="12%">Get</td>
+    <td width="14%" align="center">1</td>
+    <td width="17%" align="center">LINE</td>
+    <td width="16%" align="center">IN</td>
+    <td width="19%">&nbsp;</td>
+  </tr>
+  <tr>
+    <td width="8%" align="center">2</td>
+    <td width="14%">Карта</td>
+    <td width="12%">Card</td>
+    <td width="14%" align="center">4</td>
+    <td width="17%" align="center">BUS</td>
+    <td width="16%" align="center">IN</td>
+    <td width="19%">&nbsp;</td>
+  </tr>
+  <tr>
+    <td width="8%" align="center">3</td>
+    <td width="14%">Открыть</td>
+    <td width="12%">Open</td>
+    <td width="14%" align="center">1</td>
+    <td width="17%" align="center">LINE</td>
+    <td width="16%" align="center">IN</td>
+    <td width="19%">&nbsp;</td>
+  </tr>
+  <tr>
+    <td width="8%" align="center">4</td>
+    <td width="14%">Сброс</td>
+    <td width="12%">Reset</td>
+    <td width="14%" align="center">1</td>
+    <td width="17%" align="center">LINE</td>
+    <td width="16%" align="center">IN</td>
+    <td width="19%">&nbsp;</td>
+  </tr>
+  <tr>
+    <td width="8%" align="center">5</td>
+    <td width="14%">&lt;17</td>
+    <td width="12%">B17</td>
+    <td width="14%" align="center">1</td>
+    <td width="17%" align="center">LINE</td>
+    <td width="16%" align="center">OUT</td>
+    <td width="19%">&nbsp;</td>
+  </tr>
+  <tr>
+    <td width="8%" align="center">6</td>
+    <td width="14%">17-21</td>
+    <td width="12%">B17_21</td>
+    <td width="14%" align="center">1</td>
+    <td width="17%" align="center">LINE</td>
+    <td width="16%" align="center">OUT</td>
+    <td width="19%">&nbsp;</td>
+  </tr>
+  <tr>
+    <td width="8%" align="center">7</td>
+    <td width="14%">&gt;21</td>
+    <td width="12%">L21</td>
+    <td width="14%" align="center">1</td>
+    <td width="17%" align="center">LINE</td>
+    <td width="16%" align="center">OUT</td>
+    <td width="19%">&nbsp;</td>
+  </tr>
+  <tr>
+    <td width="8%" align="center">8</td>
+    <td width="14%">Очки</td>
+    <td width="12%">Score</td>
+    <td width="14%" align="center">5</td>
+    <td width="17%" align="center">BUS</td>
+    <td width="16%" align="center">OUT</td>
+    <td width="19%">&nbsp;</td>
+  </tr>
+</table>
+
+<p>Затем добавим текстовую строку на корпус
+устройства. Для этого кликнем по кнопке <img
+src="../Picture/AddText.gif" width="25" height="25" alt="AddText.gif (957 bytes)"
+align="center"> и укажем параметры текста:</p>
+
+<p><img src="../Picture/TextParameters.gif" alt="TextParameters.bmp" width="364"
+height="201"></p>
+
+<p>Все элементы можно перемещать с помощью мышки
+по корпусу устройства. Можно также изменить
+размер корпуса, нажав правую кнопку мышки за
+правый нижний угол и переместив указатель мыши.</p>
+
+<table border="0" width="100%">
+  <tr>
+    <td width="8%"><p align="center"><img src="../Picture/Information.GIF" align="center"></td>
+    <td width="92%"><p>При сохрании описания, элементы
+    находящиеся за границей корпуса устройства
+    будут автоматически удалены.</td>
+  </tr>
+</table>
+
+<p>После выполнения всех описанных действий
+должны получить следующую картину:</p>
+
+<p><img src="../Picture/CorpusEditor.gif" alt="CorpusEditor.bmp" width="520" height="448"></p>
+
+<p align="center"><b>Схема устройства</b></p>
+
+<p>Скопируйте контакты корпуса устройства на
+схему. Для этого нажмите на кнопку <img
+src="../Picture/ContToIO.gif" alt="ContToIO.gif (920 bytes)" align="center" width="25"
+height="25">. После этого редактор устройства
+автоматически перейдёт в режим редактирования
+схемы.</p>
+
+<p><img src="../Picture/SchemeEditor.gif" alt="SchemeEditor.bmp" width="488" height="258"></p>
+
+<p align="center"><b>Регистр карты</b></p>
+
+<p>Добавим регистр для хранения количества очков
+за текущую карту. Для этого выберите в инспекторе
+проектов устройство RG в папке Memory. Перенесите его
+с помощью мышки на схему и укажите режим
+&quot;Копировать&quot;.</p>
+
+<table border="0" width="100%">
+  <tr>
+    <td width="8%"><p align="center"><img src="../Picture/Information.GIF"
+    alt="Information.GIF (1013 bytes)" align="center" width="32" height="27"></td>
+    <td width="92%"><p>Режим переноса указывает на
+    способ хранения описания устройства. При
+    копировании описание корпуса хранится вместе
+    со схемой и может меняться в зависимости от нужд
+    разработчика (удалять контакты, например). При
+    добавлении ссылки в схеме будет храниться ссылка
+    на устройство и описание корпуса (его рисунок)
+    будет обновляться автоматически.</td>
+  </tr>
+</table>
+
+<p>Вызовите локальное меню над корпусом регистра
+и выберите пункт &quot;Корпус...&quot;.</p>
+
+<p><img src="../Picture/CardRG.gif" alt="CardRG.bmp (30318 bytes)" align="center"
+width="129" height="78"></p>
+
+<p>Примечания: <br>
+1. В стандартных устройствах можно менять
+название контакта, но не имя<br>
+2. Тип кантакта &quot;Взять&quot; установлен в &quot;CLK&quot;</p>
+
+<p>Сохраните описание корпуса и перейдите в
+редактор схемы. Соеденим входы схемы с входами
+устройства.</p>
+
+<p>Выберите режим рисования шины, нажав на кнопку <img
+src="../Picture/Bus.gif" width="25" height="25" alt="Bus.gif (918 bytes)" align="center">.
+Нажмите левую кнопку мыши над контактом входа
+схемы &quot;Карта&quot;, подведите указатель мыши к
+входу регистра &quot;Карта&quot; и отпустите кнопку
+мыши.</p>
+
+<p>Выберите режим рисования линий, нажав на кнопку
+<img src="../Picture/Liner.gif" width="25" height="25" alt="Liner.gif (917 bytes)"
+align="center">. Затем клинките левуй кнопкой мыши над
+контактом входа схемы &quot;Взять&quot;. Подведите
+указатель мыши к входу регистра &quot;Взять&quot; и
+клинкните ещё раз. После этого выключите
+рисование линии, щёлкнув правой кнопкой мыши.</p>
+
+<p>Выключите режим рисования линий, нажав на
+кнопку <img src="../Picture/None.gif" width="25" height="25"
+alt="None.gif (933 bytes)" align="center">. Вызовите локальное меню
+над контактом входа схемы &quot;Сброс&quot; и выберите
+пункт &quot;Имя линии...&quot;. В окне ввода укажите имя
+&quot;Rst&quot; и нажмите кнопку &quot;Ок&quot;. Дважды
+клинките левой кнопкой мыши над входом регистра
+&quot;Сброс&quot; и также укажите имя &quot;Rst&quot;.</p>
+
+<p><img src="../Picture/CardRGlink1.gif" alt="CardRGlink1.bmp (60318 bytes)" width="247"
+height="81"></p>
+
+<p>После регистра карты мы установим устройство,
+которое будет определять имеется ли у нас туз. </p>
+
+<p align="center"><b>Детектор туза</b></p>
+
+<p>Вызовите локальное меню над схемой (свободное
+от элементов место) и укажите пункт &quot;Новое
+устройство...&quot;.</p>
+
+<p>Откройте редактор корпуса для схемы. Создайте
+рисунок корпуса и настройте параметры как
+показано ниже:</p>
+
+<p><img src="../Picture/DetTuz.gif" alt="DetTuz.bmp (464994 bytes)" width="492"
+height="315"></p>
+
+<p>Сохраните описание корпуса и откройте редактор
+схемы (закладка &quot;Схема&quot;). Снова вызовите
+локальное меню над корпусом устройства
+&quot;Детектор туза&quot; и выберите пункт
+&quot;Схема&quot;.</p>
+
+<p>В редакторе устройств откроется ещё одна
+закладка с именем устройства &quot;Детектор
+туза&quot;.</p>
+
+<p>Скопируйте контакты с корпуса на схему. Для
+этого перейдите в редактор корпуса и нажмите на
+кнопку <img src="../picture/ContToIO.gif" width="25" height="25"
+alt="ContToIO.gif (920 bytes)" align="center">.</p>
+
+<p>Добавьте три устройства AND из проекта
+стандартных устройства в папке &quot;Logic\AND&quot;.
+Соедените их:</p>
+
+<p><img src="../Picture/DetTuzScheme.gif" alt="DetTuzScheme.bmp (103150 bytes)"
+width="350" height="98"></p>
+
+<p>Укажем какая линия входа &quot;Карта&quot; подаётся
+на входы устройств &quot;AND&quot;. Для этого кликнем
+два раза по линии, ведущей от входа &quot;Карта&quot; и
+укажем имя линии:</p>
+
+<p><img src="../Picture/DetTuzSchemeBus.gif" alt="DetTuzSchemeBus.bmp (94302 bytes)"
+width="307" height="102"></p>
+
+<p>Затем укажем имена остальных линий:</p>
+
+<p><img src="../picture/DetTuzSchemeBuses.gif" alt="DetTuzSchemeBuses.bmp (103934 bytes)"
+width="353" height="98"></p>
+
+<p>Сохраним описание схемы и закроем редактор &nbsp;
+устройства, вызвав локальное меню и выбрав пункт
+&quot;Закрыть страницу&quot;.</p>
+
+<p align="center"><b>Фиксатор туза</b></p>
+
+<p>Создадим устройство для фиксации наличия туза.
+Процесс создания аналогичен устройству
+&quot;Детектор туза&quot;.</p>
+
+<p><img src="../Picture/FixTuz.gif" alt="FixTuz.bmp (343054 bytes)" width="466"
+height="245"> </p>
+
+<p>Создадим схему устройства на базе триггера:</p>
+
+<p><img src="../Picture/FixTuzScheme.gif" alt="FixTuzScheme.bmp (75318 bytes)" width="261"
+height="96"></p>
+
+<p align="center"><b>Накопитель</b></p>
+
+<p>Аналогичным образом создадим
+устройство, которое будет хранить набранные
+игроком очки.</p>
+
+<table border="1" width="73%">
+  <tr>
+    <td width="8%"><p align="center">№</td>
+    <td width="14%" align="center">Название</td>
+    <td width="12%" align="center">Имя</td>
+    <td width="14%" align="center">Размерность</td>
+    <td width="17%" align="center">Тип модели</td>
+    <td width="16%" align="center">Тип входа</td>
+    <td width="19%" align="center">Физ. тип</td>
+  </tr>
+  <tr>
+    <td width="8%" align="center">1</td>
+    <td width="14%">Карта</td>
+    <td width="12%">Card</td>
+    <td width="14%" align="center">4</td>
+    <td width="17%" align="center">BUS</td>
+    <td width="16%" align="center">IN</td>
+    <td width="19%">&nbsp;</td>
+  </tr>
+  <tr>
+    <td width="8%" align="center">2</td>
+    <td width="14%">Взять</td>
+    <td width="12%">Get</td>
+    <td width="14%" align="center">1</td>
+    <td width="17%" align="center">LINE</td>
+    <td width="16%" align="center">IN</td>
+    <td width="19%">&nbsp;</td>
+  </tr>
+  <tr>
+    <td width="8%" align="center">3</td>
+    <td width="14%">Сброс</td>
+    <td width="12%">Reset</td>
+    <td width="14%" align="center">1</td>
+    <td width="17%" align="center">LINE</td>
+    <td width="16%" align="center">IN</td>
+    <td width="19%">&nbsp;</td>
+  </tr>
+  <tr>
+    <td width="8%" align="center">4</td>
+    <td width="14%">Сумма</td>
+    <td width="12%">Sum</td>
+    <td width="14%" align="center">6</td>
+    <td width="17%" align="center">BUS</td>
+    <td width="16%" align="center">OUT</td>
+    <td width="19%">&nbsp;</td>
+  </tr>
+</table>
+
+<p>А также схему из суматора, регистра и константы
+нуля:</p>
+
+<p><img src="../Picture/SumScore.gif" alt="SumScore.bmp (202758 bytes)" width="411"
+height="164"></p>
+
+<p>Примечание: Некоторые контакты стандартных
+устройств можно удалить. В нашем случае мы
+удалили контакты C0 и P в устройстве сумматор.</p>
+
+<p align="center"><b>Покрывало</b></p>
+
+<p>Устройство &quot;Покрывало&quot; скрывает
+набранное количество очков и лишь при 1 на входе
+&quot;Показать&quot; выводит его на выход устройства.
+Стандартное устройство AND справляется с этой
+задачей, поэтому не будем создавать новое
+устройство, а добавим его из проекта стандартных.
+Настроим корпус по наши нужды:</p>
+
+<table border="1" width="73%">
+  <tr>
+    <td width="8%"><p align="center">№</td>
+    <td width="14%" align="center">Название</td>
+    <td width="12%" align="center">Имя</td>
+    <td width="14%" align="center">Размерность</td>
+    <td width="17%" align="center">Тип модели</td>
+    <td width="16%" align="center">Тип входа</td>
+    <td width="19%" align="center">Физ. тип</td>
+  </tr>
+  <tr>
+    <td width="8%" align="center">1</td>
+    <td width="14%">Очки</td>
+    <td width="12%">Card</td>
+    <td width="14%" align="center">4</td>
+    <td width="17%" align="center">BUS</td>
+    <td width="16%" align="center">IN</td>
+    <td width="19%">&nbsp;</td>
+  </tr>
+  <tr>
+    <td width="8%" align="center">2</td>
+    <td width="14%">Показать</td>
+    <td width="12%">Get</td>
+    <td width="14%" align="center">1</td>
+    <td width="17%" align="center">LINE</td>
+    <td width="16%" align="center">IN</td>
+    <td width="19%">&nbsp;</td>
+  </tr>
+  <tr>
+    <td width="8%" align="center">3</td>
+    <td width="14%">Очки</td>
+    <td width="12%">Reset</td>
+    <td width="14%" align="center">1</td>
+    <td width="17%" align="center">LINE</td>
+    <td width="16%" align="center">IN</td>
+    <td width="19%">&nbsp;</td>
+  </tr>
+</table>
+
+<p align="center"><b>Мыслитель</b></p>
+
+<p>Функцию выбора решения будет выполнять
+устройство Мыслитель. Это устройство по признаку
+наличия туза и общего количества очков будет
+принимать решение, т.е. брать ли ещё карту или
+остановиться, а также выдавать количество очков
+набранных игроком.</p>
+
+<p>Создадим новое устройство:</p>
+
+<table border="1" width="73%">
+  <tr>
+    <td width="8%"><p align="center">№</td>
+    <td width="14%" align="center">Название</td>
+    <td width="12%" align="center">Имя</td>
+    <td width="14%" align="center">Размерность</td>
+    <td width="17%" align="center">Тип модели</td>
+    <td width="16%" align="center">Тип входа</td>
+    <td width="19%" align="center">Физ. тип</td>
+  </tr>
+  <tr>
+    <td width="8%" align="center">1</td>
+    <td width="14%">Туз</td>
+    <td width="12%">Tuz</td>
+    <td width="14%" align="center">1</td>
+    <td width="17%" align="center">LINE</td>
+    <td width="16%" align="center">IN</td>
+    <td width="19%">&nbsp;</td>
+  </tr>
+  <tr>
+    <td width="8%" align="center">2</td>
+    <td width="14%">Сумма</td>
+    <td width="12%">Sum</td>
+    <td width="14%" align="center">6</td>
+    <td width="17%" align="center">BUS</td>
+    <td width="16%" align="center">IN</td>
+    <td width="19%">&nbsp;</td>
+  </tr>
+  <tr>
+    <td width="8%" align="center">3</td>
+    <td width="14%">&lt;17</td>
+    <td width="12%">M17</td>
+    <td width="14%" align="center">1</td>
+    <td width="17%" align="center">LINE</td>
+    <td width="16%" align="center">IN</td>
+    <td width="19%">&nbsp;</td>
+  </tr>
+  <tr>
+    <td width="8%" align="center">3</td>
+    <td width="14%">17..21</td>
+    <td width="12%">17_21</td>
+    <td width="14%" align="center">1</td>
+    <td width="17%" align="center">LINE</td>
+    <td width="16%" align="center">IN</td>
+    <td width="19%">&nbsp;</td>
+  </tr>
+  <tr>
+    <td width="8%" align="center">3</td>
+    <td width="14%">&gt;21</td>
+    <td width="12%">B21</td>
+    <td width="14%" align="center">1</td>
+    <td width="17%" align="center">LINE</td>
+    <td width="16%" align="center">IN</td>
+    <td width="19%">&nbsp;</td>
+  </tr>
+  <tr>
+    <td width="8%" align="center">3</td>
+    <td width="14%">Очки</td>
+    <td width="12%">Score</td>
+    <td width="14%" align="center">5</td>
+    <td width="17%" align="center">BUS</td>
+    <td width="16%" align="center">IN</td>
+    <td width="19%">&nbsp;</td>
+  </tr>
+</table>
+
+<p>Реализуем алгоритм работы мыслителя при помощи
+ПЗУ.</p>
+
+<p><img src="../Picture/Mysl.gif" alt="Mysl.bmp (170746 bytes)" width="409" height="139"></p>
+
+<p>Укажем <a href="../Modeling/Format%20memory.htm">прошивку памяти</a>.
+Для этого вызовите локальное меню над корпусом ROM
+и выберите пункт &quot;Список параметров|FileName&quot;.
+Укажите имя файла - mysl.rom. В текстовом редакторе
+введите следующий текст: <a href="Mysl.prm">Mysl.prm</a></p>
+
+<p align="center"><b>Завершение схемы</b></p>
+
+<p>Соедените устройства на схеме BlackJack как
+показано на рисунке:</p>
+
+<p><img src="../picture/BlackJackScheme.gif" width="621" height="241"
+alt="BlackJackScheme.bmp (449278 bytes)"></p>
+
+<p>Закройте окно редактора устройств.</p>
+
+</body>
+</html>

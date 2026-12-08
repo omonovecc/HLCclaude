@@ -1,0 +1,43 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<title>Структурный VHDL</title>
+</head>
+
+<body background="fon.jpg">
+
+<p align="center"><strong><font ; color="#0000FF"><u>Структурный VHDL</u></font></strong></p>
+
+<p>Проектирование на структурном VHDL состоит в
+соединении компонент, которые выполняются
+параллельно.</p>
+
+<p>Например: <small>u0: inv port map (a_2, b_5);</small></p>
+
+<p>Это netlist-уровень, где лишь описываются
+межсоединения компонент. Такой способ удобен при
+повторном использовании компонент или для
+интеграции с другими проектами. </p>
+
+<p><small>entity hello is<br>
+&nbsp; port (clock, reset : in boolean; char : out character ) ; <br>
+end hello;</small></p>
+
+<p><small>architecture structural of hello is<br>
+&nbsp; constant char_sequence : string := &quot;hello world&quot;;<br>
+&nbsp; subtype short is integer range 1 to char_sequence'high;<br>
+&nbsp; signal step : short;<br>
+&nbsp; component counter<br>
+&nbsp;&nbsp;&nbsp; port(clock,reset : in boolean;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; num : out short); <br>
+&nbsp; end component;<br>
+&nbsp; component decoder<br>
+&nbsp;&nbsp;&nbsp; port(num : in short; res : out character); <br>
+&nbsp; end component;<br>
+begin<br>
+&nbsp; U0 : counter port map (clock,reset,step);<br>
+&nbsp; U1 : decoder port map (step,char);<br>
+end structural;</small></p>
+</body>
+</html>

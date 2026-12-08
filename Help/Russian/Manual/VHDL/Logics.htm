@@ -1,0 +1,47 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<meta name="GENERATOR" content="Microsoft FrontPage 3.0">
+<title>Логические операторы</title>
+</head>
+
+<body background="fon.jpg">
+
+<p align="center"><strong><font color="#0000FF"><u>Логические операторы</u></font></strong></p>
+
+<p>В VHDL существуют следующие логические
+операторы:
+
+<ul>
+  <li>and </li>
+  <li>or </li>
+  <li>nand </li>
+  <li>nor </li>
+  <li>xor </li>
+  <li>xnor </li>
+  <li>not</li>
+</ul>
+
+<p>которые определены для типов: bit, boolean, arrays of bit
+или boolean (например, bit_vector):</p>
+
+<p><small>entity logical_ops_1 is<br>
+&nbsp; port (a, b, c, d: in bit; m: out bit);<br>
+end logical_ops_1;<br>
+architecture example of logical_ops_1 is<br>
+&nbsp; signal e: bit;<br>
+begin<br>
+&nbsp; m &lt;= (a and b) or e; --concurrent signal assignments<br>
+&nbsp; e &lt;= c xor d;<br>
+end example;<br>
+<br>
+entity logical_ops_2 is<br>
+&nbsp; port(a,b:in bit_vector(0to3);m:out bit_vector(0 to 3));<br>
+end logical_ops_2;<br>
+architecture example of logical_ops_2 is<br>
+begin<br>
+&nbsp; m &lt;= a and b;<br>
+end example;</small></p>
+</body>
+</html>

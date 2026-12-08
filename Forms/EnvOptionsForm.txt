@@ -1,0 +1,619 @@
+object EnvOptions: TEnvOptions
+  Left = 214
+  Top = 136
+  HelpContext = 1
+  BorderStyle = bsDialog
+  Caption = 'EnvOptions'
+  ClientHeight = 383
+  ClientWidth = 462
+  Color = clBtnFace
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  HelpFile = 'Windows\Options.htm'
+  OldCreateOrder = True
+  Position = poScreenCenter
+  Scaled = False
+  ShowHint = True
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnHelp = FormHelp
+  OnShow = FormShow
+  PixelsPerInch = 120
+  TextHeight = 13
+  object PanelMain: TPanel
+    Left = 0
+    Top = 0
+    Width = 462
+    Height = 383
+    Align = alClient
+    BevelOuter = bvNone
+    Caption = 'PanelMain'
+    TabOrder = 0
+    object PageControl: TPageControl
+      Left = 0
+      Top = 0
+      Width = 462
+      Height = 357
+      ActivePage = TabMain
+      Align = alTop
+      TabOrder = 0
+      object TabModeling: TTabSheet
+        Caption = 'Modeling'
+        object GroupModelingOptions: TGroupBox
+          Left = 8
+          Top = 0
+          Width = 192
+          Height = 221
+          Caption = 'Modeling options'
+          TabOrder = 0
+          object LabelChange: TLabel
+            Left = 8
+            Top = 190
+            Width = 79
+            Height = 13
+            Caption = 'Changing values'
+          end
+          object UseTest: TCheckBox
+            Left = 8
+            Top = 16
+            Width = 175
+            Height = 13
+            Caption = 'Use test file'
+            Checked = True
+            State = cbChecked
+            TabOrder = 0
+          end
+          object UseSubTest: TCheckBox
+            Left = 8
+            Top = 32
+            Width = 175
+            Height = 13
+            Caption = 'Use sub-test files'
+            TabOrder = 1
+          end
+          object SaveTrace: TCheckBox
+            Left = 8
+            Top = 48
+            Width = 175
+            Height = 13
+            Caption = 'Save trace'
+            Checked = True
+            State = cbChecked
+            TabOrder = 2
+          end
+          object SaveTime: TCheckBox
+            Left = 8
+            Top = 64
+            Width = 175
+            Height = 13
+            Caption = 'Save time'
+            TabOrder = 3
+          end
+          object CheckShowOptions: TCheckBox
+            Left = 8
+            Top = 80
+            Width = 175
+            Height = 13
+            Caption = 'Show start-up options'
+            TabOrder = 4
+          end
+          object CheckRealTime: TCheckBox
+            Left = 8
+            Top = 96
+            Width = 175
+            Height = 14
+            Caption = 'Real time'
+            TabOrder = 5
+          end
+          object CheckUpdate: TCheckBox
+            Left = 8
+            Top = 112
+            Width = 175
+            Height = 13
+            Caption = 'Update always'
+            TabOrder = 6
+          end
+          object BoxChange: TComboBox
+            Left = 150
+            Top = 186
+            Width = 37
+            Height = 22
+            Style = csOwnerDrawFixed
+            ItemHeight = 16
+            TabOrder = 7
+            Items.Strings = (
+              '0'
+              '1')
+          end
+          object CheckModelingOptimization: TCheckBox
+            Left = 8
+            Top = 129
+            Width = 175
+            Height = 13
+            Caption = 'Modeling optimization'
+            TabOrder = 8
+          end
+          object CheckShowComment: TCheckBox
+            Left = 8
+            Top = 153
+            Width = 175
+            Height = 13
+            Caption = 'Show comment'
+            TabOrder = 9
+          end
+          object CheckConfirmInternal: TCheckBox
+            Left = 8
+            Top = 169
+            Width = 175
+            Height = 13
+            Caption = 'Confirmation on internal scheme'
+            TabOrder = 10
+          end
+        end
+        object GroupTime: TGroupBox
+          Left = 8
+          Top = 228
+          Width = 239
+          Height = 40
+          TabOrder = 3
+          object LabelTimeLimit_: TLabel
+            Left = 8
+            Top = 16
+            Width = 47
+            Height = 13
+            Caption = 'Time limit:'
+          end
+          object TimeLimit: TEditDelay
+            Left = 90
+            Top = 12
+            Width = 145
+            Height = 22
+            MaxLength = 30
+            MaxValue = 0
+            MinValue = 0
+            TabOrder = 1
+            Value = 0
+            LongValue = 9.22337203685478E16
+            Delay = 9.22337203685478E16
+            ItemIndex = 0
+            Text = '92233720368547758'
+            Filter = False
+            Editing = False
+          end
+          object CheckNonstopModeling: TCheckBox
+            Left = 7
+            Top = 0
+            Width = 244
+            Height = 12
+            Caption = 'None-stop modeling'
+            TabOrder = 0
+            OnClick = CheckNonstopModelingClick
+          end
+        end
+        object GroupSaveRange: TGroupBox
+          Left = 8
+          Top = 260
+          Width = 239
+          Height = 67
+          TabOrder = 4
+          object LabelFrom: TLabel
+            Left = 8
+            Top = 16
+            Width = 28
+            Height = 13
+            Caption = 'From:'
+          end
+          object LabelTo: TLabel
+            Left = 8
+            Top = 40
+            Width = 16
+            Height = 13
+            Caption = 'To:'
+          end
+          object EditTo: TEditDelay
+            Left = 90
+            Top = 40
+            Width = 145
+            Height = 22
+            MaxLength = 12
+            MaxValue = 0
+            MinValue = 0
+            TabOrder = 2
+            Value = 1
+            LongValue = 1
+            Delay = 1
+            ItemIndex = 0
+            Text = '1'
+            Filter = False
+            Editing = False
+          end
+          object EditFrom: TEditDelay
+            Left = 90
+            Top = 15
+            Width = 145
+            Height = 22
+            MaxLength = 12
+            MaxValue = 0
+            MinValue = 0
+            TabOrder = 1
+            Value = 1
+            LongValue = 1
+            Delay = 1
+            ItemIndex = 0
+            Text = '1'
+            Filter = False
+            Editing = False
+          end
+          object CheckSaveTraceRange: TCheckBox
+            Left = 7
+            Top = 1
+            Width = 244
+            Height = 13
+            Caption = 'Save trace in range'
+            TabOrder = 0
+            OnClick = CheckSaveTraceRangeClick
+          end
+        end
+        object GroupWindowsType: TGroupBox
+          Left = 204
+          Top = 0
+          Width = 249
+          Height = 50
+          Caption = 'Windows type'
+          TabOrder = 1
+          object CheckVariableType: TRadioButton
+            Left = 8
+            Top = 16
+            Width = 225
+            Height = 13
+            Caption = 'Windows variable type'
+            Checked = True
+            TabOrder = 0
+            TabStop = True
+          end
+          object CheckFixedType: TRadioButton
+            Left = 8
+            Top = 32
+            Width = 225
+            Height = 13
+            Caption = 'Windows fixed type'
+            TabOrder = 1
+            TabStop = True
+          end
+        end
+        object GroupChecking: TGroupBox
+          Left = 204
+          Top = 52
+          Width = 249
+          Height = 131
+          Caption = 'Checking'
+          TabOrder = 2
+          object LabelModelLevelChecking: TLabel
+            Left = 8
+            Top = 64
+            Width = 225
+            Height = 16
+            AutoSize = False
+            Caption = 'Model checking level'
+          end
+          object CheckReceiver: TCheckBox
+            Left = 8
+            Top = 16
+            Width = 225
+            Height = 13
+            Caption = 'Check presence a receiver'
+            TabOrder = 0
+          end
+          object CheckSource: TCheckBox
+            Left = 8
+            Top = 32
+            Width = 225
+            Height = 13
+            Caption = 'Check presence of source'
+            TabOrder = 1
+          end
+          object BoxModelCheckingLevel: TComboBox
+            Left = 8
+            Top = 80
+            Width = 85
+            Height = 22
+            Style = csOwnerDrawFixed
+            ItemHeight = 16
+            TabOrder = 3
+            Items.Strings = (
+              'None'
+              'Normal'
+              'Maximum')
+          end
+          object CheckCanFired: TCheckBox
+            Left = 8
+            Top = 48
+            Width = 221
+            Height = 13
+            Caption = 'Check can fired'
+            TabOrder = 2
+          end
+          object CheckSaveLogFile: TCheckBox
+            Left = 8
+            Top = 108
+            Width = 221
+            Height = 13
+            Caption = 'Save modeling log file'
+            TabOrder = 4
+          end
+        end
+        object GroupPremodeling: TGroupBox
+          Left = 252
+          Top = 208
+          Width = 201
+          Height = 118
+          TabOrder = 5
+          object LabelSafememoryPool: TLabel
+            Left = 8
+            Top = 61
+            Width = 165
+            Height = 13
+            AutoSize = False
+            Caption = 'Safe memory pool (MB)'
+          end
+          object LabelModelingPriority: TLabel
+            Left = 8
+            Top = 79
+            Width = 185
+            Height = 13
+            AutoSize = False
+            Caption = 'Modeling priority'
+          end
+          object CheckGlobalMemorySet: TCheckBox
+            Left = 6
+            Top = 14
+            Width = 171
+            Height = 13
+            Caption = 'Memory initialization'
+            TabOrder = 0
+          end
+          object ButtonMemory: TBitBtn
+            Left = 181
+            Top = 13
+            Width = 16
+            Height = 16
+            Caption = '...'
+            TabOrder = 1
+            OnClick = ButtonMemoryClick
+          end
+          object CheckBufferedOutput: TCheckBox
+            Left = 6
+            Top = 29
+            Width = 191
+            Height = 13
+            Caption = 'Buffered output'
+            TabOrder = 2
+          end
+          object CheckSchemeOutputValue: TCheckBox
+            Left = 6
+            Top = 44
+            Width = 191
+            Height = 13
+            Caption = 'Scheme output value'
+            TabOrder = 3
+          end
+          object EditSafememoryPool: TEdit
+            Left = 173
+            Top = 60
+            Width = 21
+            Height = 18
+            AutoSize = False
+            TabOrder = 4
+            Text = '10'
+          end
+          object EditModelingPriority: TComboBox
+            Left = 8
+            Top = 92
+            Width = 143
+            Height = 22
+            Style = csOwnerDrawFixed
+            ItemHeight = 16
+            TabOrder = 5
+            Items.Strings = (
+              'Realtime'
+              'High'
+              'Normal'
+              'Idle ')
+          end
+        end
+      end
+      object TabMain: TTabSheet
+        Caption = 'Main'
+        object GroupMessage: TGroupBox
+          Left = 225
+          Top = 0
+          Width = 217
+          Height = 49
+          Caption = 'Message window'
+          TabOrder = 2
+          object CheckMessOnTop: TCheckBox
+            Left = 7
+            Top = 16
+            Width = 202
+            Height = 13
+            Caption = 'On to&p'
+            TabOrder = 0
+          end
+          object CheckDoubleEqualOne: TCheckBox
+            Left = 7
+            Top = 31
+            Width = 202
+            Height = 13
+            Caption = 'Double &equal one'
+            TabOrder = 1
+          end
+        end
+        object GroupDeviceEditor: TGroupBox
+          Left = 5
+          Top = 0
+          Width = 209
+          Height = 145
+          Caption = 'Device editor'
+          TabOrder = 0
+          object CheckDEDefault: TCheckBox
+            Left = 7
+            Top = 19
+            Width = 194
+            Height = 13
+            Caption = 'Default &insert mode'
+            TabOrder = 0
+          end
+          object CheckDECopy: TRadioButton
+            Left = 19
+            Top = 34
+            Width = 182
+            Height = 13
+            Caption = 'Copy corpus'
+            Checked = True
+            TabOrder = 1
+            TabStop = True
+          end
+          object CheckDERef: TRadioButton
+            Left = 19
+            Top = 48
+            Width = 182
+            Height = 13
+            Caption = 'Copy reference'
+            TabOrder = 2
+          end
+          object CheckDEAutoSave: TCheckBox
+            Left = 7
+            Top = 64
+            Width = 194
+            Height = 13
+            Caption = 'Autosave'
+            TabOrder = 3
+          end
+          object CheckDEAutoSetContactName: TCheckBox
+            Left = 7
+            Top = 80
+            Width = 194
+            Height = 13
+            Caption = 'Auto set contact name'
+            TabOrder = 4
+          end
+          object CheckDEFixedCorpusText: TCheckBox
+            Left = 7
+            Top = 98
+            Width = 170
+            Height = 13
+            Caption = 'Fixed corpus text'
+            TabOrder = 5
+          end
+          object BoxTextColor: TEditColor
+            Left = 28
+            Top = 116
+            Width = 145
+            Height = 20
+            TabOrder = 6
+          end
+        end
+        object GroupDebug: TGroupBox
+          Left = 5
+          Top = 150
+          Width = 210
+          Height = 45
+          Caption = 'Debug window'
+          TabOrder = 1
+          object LabelDDragCursor: TLabel
+            Left = 7
+            Top = 19
+            Width = 98
+            Height = 16
+            AutoSize = False
+            Caption = 'Drag cursor'
+          end
+          object BoxDDragCursor: TComboBox
+            Left = 111
+            Top = 17
+            Width = 96
+            Height = 21
+            Style = csDropDownList
+            ItemHeight = 13
+            TabOrder = 0
+            Items.Strings = (
+              'None'
+              'Hands'
+              'Cross')
+          end
+        end
+        object GroupCompile: TGroupBox
+          Left = 225
+          Top = 55
+          Width = 217
+          Height = 37
+          Caption = 'Compile'
+          TabOrder = 3
+          object CheckPinNameAsBusName: TCheckBox
+            Left = 7
+            Top = 18
+            Width = 202
+            Height = 13
+            Caption = 'Contact name as bus name'
+            TabOrder = 0
+          end
+        end
+        object GroupBoxMain: TGroupBox
+          Left = 224
+          Top = 96
+          Width = 217
+          Height = 69
+          TabOrder = 4
+          object CheckShowWellcome: TCheckBox
+            Left = 8
+            Top = 12
+            Width = 201
+            Height = 17
+            Caption = 'Show "Wellcome" window'
+            TabOrder = 0
+          end
+          object CheckShowEnvironment: TCheckBox
+            Left = 8
+            Top = 28
+            Width = 201
+            Height = 17
+            Caption = 'Show envoronment'#39's window'
+            TabOrder = 1
+          end
+          object CheckShowDevice: TCheckBox
+            Left = 8
+            Top = 44
+            Width = 201
+            Height = 17
+            Caption = 'Show device'#39's window'
+            TabOrder = 2
+          end
+        end
+      end
+    end
+    object ButtonOk: TButton
+      Left = 292
+      Top = 362
+      Width = 73
+      Height = 20
+      Caption = 'O&k'
+      Default = True
+      ModalResult = 1
+      TabOrder = 1
+      OnClick = ButtonOkClick
+    end
+    object ButtonCancel: TButton
+      Left = 380
+      Top = 362
+      Width = 72
+      Height = 20
+      Cancel = True
+      Caption = 'Cancel'
+      ModalResult = 2
+      TabOrder = 2
+    end
+  end
+end

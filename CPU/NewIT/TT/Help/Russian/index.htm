@@ -1,0 +1,198 @@
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=windows-1251">
+<meta name=ProgId content=Word.Document>
+<meta name=Generator content="Microsoft Word 10">
+<meta name=Originator content="Microsoft Word 10">
+<link rel=File-List
+href="2.files/filelist.xml">
+<link rel=Edit-Time-Data
+href="2.files/editdata.mso">
+<!--[if !mso]>
+<style>
+v\:* {behavior:url(#default#VML);}
+o\:* {behavior:url(#default#VML);}
+w\:* {behavior:url(#default#VML);}
+.shape {behavior:url(#default#VML);}
+</style>
+<![endif]-->
+<title>Возможности и применение редактора таблицы истинности</title>
+<!--[if gte mso 9]><xml>
+ <o:DocumentProperties>
+  <o:Author>Pavel</o:Author>
+  <o:Template>Normal</o:Template>
+  <o:LastAuthor>Pavel Suhoruchenko</o:LastAuthor>
+  <o:Revision>8</o:Revision>
+  <o:TotalTime>26</o:TotalTime>
+  <o:Created>2002-09-11T19:43:00Z</o:Created>
+  <o:LastSaved>2002-10-10T16:53:00Z</o:LastSaved>
+  <o:Pages>1</o:Pages>
+  <o:Words>280</o:Words>
+  <o:Characters>1597</o:Characters>
+  <o:Company>GSU</o:Company>
+  <o:Lines>13</o:Lines>
+  <o:Paragraphs>3</o:Paragraphs>
+  <o:CharactersWithSpaces>1874</o:CharactersWithSpaces>
+  <o:Version>10.2625</o:Version>
+ </o:DocumentProperties>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:BrowserLevel>MicrosoftInternetExplorer4</w:BrowserLevel>
+ </w:WordDocument>
+</xml><![endif]-->
+<style>
+<!--
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{mso-style-parent:"";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+a:link, span.MsoHyperlink
+	{color:blue;
+	text-decoration:underline;
+	text-underline:single;}
+a:visited, span.MsoHyperlinkFollowed
+	{color:purple;
+	text-decoration:underline;
+	text-underline:single;}
+p
+	{mso-margin-top-alt:auto;
+	margin-right:0cm;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+@page Section1
+	{size:595.3pt 841.9pt;
+	margin:2.0cm 42.5pt 2.0cm 3.0cm;
+	mso-header-margin:35.4pt;
+	mso-footer-margin:35.4pt;
+	mso-paper-source:0;}
+div.Section1
+	{page:Section1;}
+-->
+</style>
+<!--[if gte mso 10]>
+<style>
+ /* Style Definitions */
+ table.MsoNormalTable
+	{mso-style-name:"Обычная таблица";
+	mso-tstyle-rowband-size:0;
+	mso-tstyle-colband-size:0;
+	mso-style-noshow:yes;
+	mso-style-parent:"";
+	mso-padding-alt:0cm 5.4pt 0cm 5.4pt;
+	mso-para-margin:0cm;
+	mso-para-margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Times New Roman";}
+</style>
+<![endif]--><!--[if gte mso 9]><xml>
+ <o:shapedefaults v:ext="edit" spidmax="5122"/>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <o:shapelayout v:ext="edit">
+  <o:idmap v:ext="edit" data="1"/>
+ </o:shapelayout></xml><![endif]-->
+</head>
+
+<body lang=RU link=blue vlink=purple style='tab-interval:35.4pt'>
+
+<div class=Section1>
+
+<p align=center style='text-align:center'><span style='font-size:13.5pt'>Редактор
+таблицы истинности.<o:p></o:p></span></p>
+
+<p>Редактор таблицы истинности позволяет создавать таблицы истинности для
+комбинационных устройств, сохранять их для дальнейшего использования
+(моделирования и создания VHDL в среде разработки HLCCAD или IEESD-2000).</p>
+
+<p><b style='mso-bidi-font-weight:normal'>Внешний вид редактора. <o:p></o:p></b></p>
+
+<p>Обычная таблица. Входные контакты слева (голубые), выходные – справа
+(зеленые). Сверху – имена контактов, под ними таблица истинности. Символ *
+означает, что пользователю не важно, что стоит на выходе (входе).</p>
+
+<p>При помощи перетягивания поля с именем контакта мышкой можно изменять
+порядок следования контактов. На корпусе порядок следования контактов будет
+такой же, как и в таблице.</p>
+
+<p align=center style='text-align:center'><!--[if gte vml 1]><v:shapetype id="_x0000_t75"
+ coordsize="21600,21600" o:spt="75" o:preferrelative="t" path="m@4@5l@4@11@9@11@9@5xe"
+ filled="f" stroked="f">
+ <v:stroke joinstyle="miter"/>
+ <v:formulas>
+  <v:f eqn="if lineDrawn pixelLineWidth 0"/>
+  <v:f eqn="sum @0 1 0"/>
+  <v:f eqn="sum 0 0 @1"/>
+  <v:f eqn="prod @2 1 2"/>
+  <v:f eqn="prod @3 21600 pixelWidth"/>
+  <v:f eqn="prod @3 21600 pixelHeight"/>
+  <v:f eqn="sum @0 0 1"/>
+  <v:f eqn="prod @6 1 2"/>
+  <v:f eqn="prod @7 21600 pixelWidth"/>
+  <v:f eqn="sum @8 21600 0"/>
+  <v:f eqn="prod @7 21600 pixelHeight"/>
+  <v:f eqn="sum @10 21600 0"/>
+ </v:formulas>
+ <v:path o:extrusionok="f" gradientshapeok="t" o:connecttype="rect"/>
+ <o:lock v:ext="edit" aspectratio="t"/>
+</v:shapetype><v:shape id="_x0000_i1025" type="#_x0000_t75" style='width:414.75pt;
+ height:258pt'>
+ <v:imagedata src="2.files/image001.gif"
+  o:title="SimpleRus"/>
+</v:shape><![endif]--><![if !vml]><img width=553 height=344
+src="2.files/image001.gif"
+v:shapes="_x0000_i1025"><![endif]></p>
+
+<p><b style='mso-bidi-font-weight:normal'>Панель инструментов.<o:p></o:p></b></p>
+
+<p>Кнопка Шрифт – устанавливает шрифт таблицы редактора.</p>
+
+<p>Далее на панели расположен инструмент изменения ширины столбцов таблицы (их
+ширины по умолчанию). Ширину каждого столбца также можно регулировать
+непосредственно в редакторе.</p>
+
+<p>Далее строка с именем файла, в котором сохраняется таблица истинности для
+редактируемого устройства.</p>
+
+<p>Далее кнопки сохранить файл и открыть файл. Файл сохраняется в несложном <a
+href="Формат%20файла.htm">текстовом формате</a>.</p>
+
+<p>Последняя на панели кнопка предназначена для вызова <a
+href="Проверки%20корректности.htm">проверки корректности заполнения таблицы истинности.</a></p>
+
+<p><b style='mso-bidi-font-weight:normal'>Всплывающее меню.<o:p></o:p></b></p>
+
+<p>Первых четыре пункта в разъяснении не нуждаются.</p>
+
+<p>Следующих три пункта снабжают редактор контактами так, как это делает и
+HLCCAD (IEESD-2000).</p>
+
+<p>Интереснее будет последний пункт всплывающего меню.</p>
+
+<p align=center style='text-align:center'><img border=0 width=175 height=202
+id="_x0000_i1026"
+src="2.files/image3.gif"></p>
+
+<p>Он вызывает окно заполнения таблицы. Таблица будет заполнена на указанное
+количество строк и столбцов, начиная с текущего положения, либо нулями либо
+единицами, либо двоичными числами, полученными при счете с нуля.</p>
+</div>
+
+<a href="Учебник по проектированию комбинационных схем при помощи редактора таблицы истинности.htm">
+Учебник по проектированию комбинационных схем при помощи редактора таблицы истинности</a>
+
+</body>
+
+</html>

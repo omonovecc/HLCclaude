@@ -1,0 +1,12 @@
+Describe = Конвертер отладочной информации AVR Studio
+Masks = *.obj
+Script = 
+Translator = $Filter("$ExeRelative(..\translators-support\astudio-avr\msg.exe) --astudio-avr", "$ExeRelative(..\translators-support\astudio-avr\asobj2esi.exe) $AbsObjectFiles( ) $RelTargetFileName")
+ExecuteDir = project
+Path = 
+OutputExt = esi
+BeforeDelFiles = 
+AfterDelFiles = 
+Intermediate =
+HelpIndex = 
+Icon = 

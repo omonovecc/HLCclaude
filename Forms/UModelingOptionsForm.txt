@@ -1,0 +1,239 @@
+object ModelingOptions: TModelingOptions
+  Left = 260
+  Top = 131
+  HelpContext = 1
+  BorderStyle = bsDialog
+  Caption = 'Modeling options'
+  ClientHeight = 267
+  ClientWidth = 343
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -10
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  HelpFile = 'Windows\Options.htm'
+  OldCreateOrder = True
+  Position = poScreenCenter
+  OnActivate = FormActivate
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnHelp = FormHelp
+  OnKeyDown = TimeLimitKeyDown
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Panel: TPanel
+    Left = 0
+    Top = 0
+    Width = 343
+    Height = 267
+    Align = alClient
+    BevelOuter = bvNone
+    TabOrder = 0
+    object ButtonOk: TButton
+      Left = 176
+      Top = 244
+      Width = 77
+      Height = 20
+      Anchors = [akLeft, akBottom]
+      Caption = 'O&k'
+      Default = True
+      ModalResult = 1
+      TabOrder = 0
+      OnClick = ButtonOkClick
+      OnKeyDown = TimeLimitKeyDown
+    end
+    object UseTest: TCheckBox
+      Left = 13
+      Top = 8
+      Width = 164
+      Height = 14
+      Caption = 'Use test file'
+      Checked = True
+      State = cbChecked
+      TabOrder = 1
+      OnKeyDown = TimeLimitKeyDown
+    end
+    object UseSubTest: TCheckBox
+      Left = 13
+      Top = 23
+      Width = 236
+      Height = 14
+      Caption = 'Use sub-test files'
+      TabOrder = 2
+      OnKeyDown = TimeLimitKeyDown
+    end
+    object StoreTrace: TCheckBox
+      Left = 13
+      Top = 37
+      Width = 241
+      Height = 14
+      Caption = 'Save trace'
+      Checked = True
+      State = cbChecked
+      TabOrder = 3
+      OnKeyDown = TimeLimitKeyDown
+    end
+    object GroupSaveRange: TGroupBox
+      Left = 7
+      Top = 173
+      Width = 335
+      Height = 65
+      Anchors = [akLeft, akRight, akBottom]
+      TabOrder = 4
+      object LabelFrom: TLabel
+        Left = 7
+        Top = 19
+        Width = 26
+        Height = 13
+        Caption = 'From:'
+      end
+      object LabelTo: TLabel
+        Left = 7
+        Top = 42
+        Width = 16
+        Height = 13
+        Caption = 'To:'
+      end
+      object EditTo: TEditDelay
+        Left = 104
+        Top = 40
+        Width = 225
+        Height = 22
+        Anchors = [akLeft, akTop, akRight]
+        MaxLength = 12
+        MaxValue = 0
+        MinValue = 0
+        TabOrder = 2
+        Value = 1
+        OnKeyDown = TimeLimitKeyDown
+        LongValue = 1
+        Delay = 1
+        ItemIndex = 0
+        Text = '1'
+        Filter = False
+        Editing = False
+      end
+      object EditFrom: TEditDelay
+        Left = 104
+        Top = 15
+        Width = 225
+        Height = 22
+        Anchors = [akLeft, akTop, akRight]
+        MaxLength = 12
+        MaxValue = 0
+        MinValue = 0
+        TabOrder = 1
+        Value = 1
+        OnKeyDown = TimeLimitKeyDown
+        LongValue = 1
+        Delay = 1
+        ItemIndex = 0
+        Text = '1'
+        Filter = False
+        Editing = False
+      end
+      object CheckSaveTraceRange: TCheckBox
+        Left = 7
+        Top = 0
+        Width = 122
+        Height = 14
+        Caption = 'Save trace in range'
+        TabOrder = 0
+        OnClick = CheckSaveTraceRangeClick
+      end
+    end
+    object GroupTime: TGroupBox
+      Left = 7
+      Top = 117
+      Width = 335
+      Height = 50
+      Anchors = [akLeft, akRight, akBottom]
+      TabOrder = 5
+      object LabelTimeLimit_: TLabel
+        Left = 7
+        Top = 20
+        Width = 43
+        Height = 13
+        Caption = 'Time limit'
+      end
+      object CheckNonstopmodeling: TCheckBox
+        Left = 7
+        Top = 0
+        Width = 122
+        Height = 14
+        Caption = 'Non-stop modeling'
+        TabOrder = 0
+        OnClick = CheckNonstopmodelingClick
+      end
+      object TimeLimit: TEditDelay
+        Left = 104
+        Top = 19
+        Width = 225
+        Height = 22
+        Anchors = [akLeft, akTop, akRight]
+        MaxLength = 12
+        MaxValue = 0
+        MinValue = 0
+        TabOrder = 1
+        Value = 0
+        OnKeyDown = TimeLimitKeyDown
+        ItemIndex = 0
+        Text = '0'
+        Filter = False
+        Editing = False
+      end
+    end
+    object CheckRealTime: TCheckBox
+      Left = 13
+      Top = 52
+      Width = 189
+      Height = 14
+      Caption = 'Real time'
+      TabOrder = 6
+    end
+    object CheckUpdate: TCheckBox
+      Left = 13
+      Top = 67
+      Width = 189
+      Height = 13
+      Caption = 'Update always'
+      TabOrder = 7
+    end
+    object ButtonCancel: TButton
+      Left = 268
+      Top = 244
+      Width = 73
+      Height = 20
+      Anchors = [akLeft, akBottom]
+      Cancel = True
+      Caption = 'Cancel'
+      ModalResult = 2
+      TabOrder = 8
+      OnClick = ButtonOkClick
+      OnKeyDown = TimeLimitKeyDown
+    end
+    object CheckLoadWInterDesktop: TCheckBox
+      Left = 13
+      Top = 82
+      Width = 276
+      Height = 14
+      Caption = 'Load WInter desktop'
+      Checked = True
+      State = cbChecked
+      TabOrder = 9
+      OnKeyDown = TimeLimitKeyDown
+    end
+    object CheckLoadDesktop: TCheckBox
+      Left = 13
+      Top = 98
+      Width = 276
+      Height = 14
+      Caption = 'Load desktop'
+      Checked = True
+      State = cbChecked
+      TabOrder = 10
+      OnKeyDown = TimeLimitKeyDown
+    end
+  end
+end

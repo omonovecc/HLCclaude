@@ -1,0 +1,12 @@
+Describe = IAR for AVR linker
+Masks = *.r90
+Script = 
+Translator = $Filter($ExeRelative(..\translators-support\iar-avr\msg.exe) --iar-avr, $ExeRelative(..\translators-support\iar-avr\iar-link.bat) $ExeRelative(..\translators-support\iar-avr) $SaveToFile(iar-link.cfg, $AbsObjectFiles($CR)) $AbsTargetName $SaveToFile(modules.tmp, $RelSourceFiles($CR)))
+ExecuteDir = project
+Path = 
+OutputExt = esi
+BeforeDelFiles = 
+AfterDelFiles = 
+Intermediate =
+HelpIndex = 
+Icon = 

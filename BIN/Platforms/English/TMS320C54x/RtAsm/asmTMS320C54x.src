@@ -1,0 +1,11 @@
+Describe = Assembler source text for TMS320C54x
+Masks = *.asm, *.tms
+Script = Scripts\TMS370.ccs
+Translator = $ExeRelative(..\as\as.exe) -LasmTMS320C54x.dll $AbsSourceFileName
+ExecuteDir = translator
+Path =
+OutputExt = obj
+BeforeDelFiles =
+AfterDelFiles =
+Intermediate =
+HelpIndex = ..\as\Help\Russian\AsmDescribe.Idx

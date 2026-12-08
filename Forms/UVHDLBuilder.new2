@@ -1,0 +1,1909 @@
+unit UVHDLBuilder;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, ExtCtrls, UTestes, MemoryExt,
+  PreModeling, DLLManager, UVHDLTest, EnvOptionsForm, UMessageWindow,
+  UDialog, UProject, UVHDLProject, UCorpus, UScheme, USystem, UExtDesigner,
+  UConsts, Buttons, IntTypes, Mask, EditDelay, uHIComps;
+
+type
+  TVHDLBuilderState = (vhfsNormal,vhfsModal);
+  TVHDLBuilderForm = class(TForm)
+    PanelButton: TPanel;
+    PanelMain: TPanel;
+    ButtonOk: TButton;
+    ButtonCancel: TButton;
+    PanelInput: TPanel;
+    LabelOutputDir: TLabel;
+    GroupBoxInput: TGroupBox;
+    CheckTest: TCheckBox;
+    CheckDelay: TCheckBox;
+    CheckExtractZ: TCheckBox;
+    ButtonByProject: TRadioButton;
+    ButtonByDevice: TRadioButton;
+    ComboBoxSystem: TComboBox;
+    PanelOutput: TPanel;
+    LabelCurrent: TLabel;
+    LabelCurrent_: TLabel;
+    LabelTotal_: TLabel;
+    LabelTotal: TLabel;
+    LabelVHDLName: TLabel;
+    CheckShowVHDLText: TCheckBox;
+    Panel1: TPanel;
+    CheckTestVHDL: TRadioButton;
+    CheckTestVEC: TRadioButton;
+    Panel2: TPanel;
+    EditForVHDL: TRadioButton;
+    EditForScheme: TRadioButton;
+    ButtonApply: TButton;
+    EditOutputDir: TEditDir;
+    CheckUseSignal: TCheckBox;
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure ComboBoxSystemChange(Sender: TObject);
+    procedure CheckTestClick(Sender: TObject);
+    procedure FormDeactivate(Sender: TObject);
+    procedure ButtonOkClick(Sender: TObject);
+    procedure EditOutputDirDblClick(Sender: TObject);
+  private
+    { Private declarations }
+    FCancel       : boolean;           // Нужно ли остановить построение
+    FLock         : boolean;
+    FState        : TVHDLBuilderState; // Состояние окна
+
+    FCount        : integer;       // Кол-во построенных VHDL устройств
+    Projects      : TProjectsVHDL; // VHDL проекты
+    DLLSupport    : TVHDLSupport;  // Поддержка DLL моделей
+    FBuildTest    : boolean;       // Нужно ли строить тестовый файл
+    FExtractBIZ   : boolean;       // Нужно ли разбивать сложные контакты
+    FLocalSignal  : boolean;       // Использовать сигналы для пересылки
+    FPrName,FPName,FDName,FName : string;
+
+    NameList      : TStringList;
+
+    Procedure   NextDevice(DeviceName : string);
+    Procedure   Done(Files : TStringList);
+
+    Procedure   LinkCorpus(C : TCorpus; List : TStringList; ExtractBIZ : boolean);
+
+    Function    GetContactDescribe(C : TContact; aTab : integer; aNameSource,aExtractBIZ,aTypeInvert,aNeedSignal,aNeedDir,aNeedType : boolean; aList : TStringList) : string;
+    Procedure   InsertCorpusContactDescribe(Tab : integer; Corpus : TCorpus; aIsTop : boolean; List : TStringList);
+    Procedure   CreateCorpusDescribe(Corpus : TCorpus; Name : string; aIsTop : boolean; List : TStringList);
+    Function    CreateDescribe(Project : TProject; C : TCorpus; S : TScheme; aIsTop : boolean) : TStringList;
+    Function    CreateExternalDescribe(C : TCorpus; aIsTop : boolean) : TStringList;
+    Procedure   BuildDevice(Project : TProject; C : TCorpus; Const DeviceName,Name : string; aBuildTest,aIsTop : boolean);
+    Procedure   Build(Const ProjectName,ParentName,DeviceName,Name : string);
+    Procedure   BuildTest(C : TCorpus; S : TScheme; TestFile : string);
+//    Procedure   CreateSchemeDescribe(Scheme : TScheme; Name : string; List : TStringList);
+    Procedure   CreateSchemeDescribe2(Scheme : TScheme; Name : string; List : TStringList);
+    Procedure   CreateSchemeDescribe_(Scheme : TScheme; Name : string; List : TStringList; aIsTopScheme : boolean);
+    Procedure   CreateSchemeDescribe__(Scheme : TScheme; Name : string; List : TStringList; aIsTopScheme : boolean);
+    Function    StartBuilder : TStringList;
+  public
+    { Public declarations }
+    Constructor Create_(ProjectName,ParentName,DeviceName,Name : string);
+    Procedure   LoadPhrase;
+  end;
+
+var
+  VHDLBuilderForm: TVHDLBuilderForm;
+  
+Const
+  vhdlProjectName : boolean = False;
+  vhdlMemHeap     : TMemory = nil;
+
+implementation
+
+{$R *.DFM}
+Uses
+  SystemPlus, Phrase, ULanguage, UMain, teTextEditor;
+
+Function vhdlValue(C : char; Dim : integer) : string;
+Begin
+  Result:=RepChar(C,Dim);
+  if Dim>1 then Result:='"'+Result+'"'
+    else Result:=''''+Result+'''';
+End;
+
+//////////////////////////////////////////////////////////
+//////////////////// TVHDLBuilderForm ////////////////////
+//////////////////////////////////////////////////////////
+
+Procedure   TVHDLBuilderForm.BuildTest(C : TCorpus; S : TScheme; TestFile : string);
+Var
+  List : TStringList;
+  FName : string;
+  SS     : string;
+  T     : TTime;
+
+  Procedure BuildFirst;
+  Var I  : integer;
+  Begin
+    List.Add('library ieee;');
+    List.Add('use ieee.std_logic_1164.all;');
+    List.Add('');
+    List.Add('entity TestDevice is');
+    List.Add('end TestDevice;');
+    List.Add('');
+    List.Add('architecture behavior of TestDevice is');
+    List.Add('  component '+StrToID(C.MName));
+    InsertCorpusContactDescribe(2,C,True,List);
+    List.Add('  end component;');
+
+    For I:=0 to C.CountContact-1 do
+      List.Add(GetContactDescribe(C.Contact[I],2,True,False,False,True,False,True,nil)+';');
+    List.Add('begin');
+    LinkCorpus(C,List,False);
+    List.Add('INPUTS:');
+    List.Add('  process');
+    List.Add('  begin');
+  End;
+
+  Procedure BuildLast;
+  Begin
+    List.Add('    wait;');
+    List.Add('  end process;');
+    List.Add('end behavior;');
+  End;
+
+  Procedure BuildFirstVec;
+  Begin
+    List.Add('%');
+    List.Add(' This Vector File create by HLCCAD');
+    List.Add('%');
+    List.Add('START 0;');
+    List.Add('STOP '+IntToStr(Round(T+1))+';');
+    List.Add('UNIT ns;');
+    List.Add('RADIX BIN;');
+    List.Add('');
+  End;
+
+  Procedure BuildLastVec;
+  Begin
+  End;
+
+Begin
+  if TestFile='' then Exit;
+  List:=TStringList.Create;
+  try
+    if options.FullOutputTesting then FName:=ChangeFileExt(Options.DefaultTestFile,'')+'_m.tst'
+      else FName:=C.FullName(TestFile);
+
+    if flVHDLTestFileType=tftVHDL then
+      Begin
+        BuildFirst;
+        List.Add(GetVHDLTestFile(FName,S,T));
+        BuildLast;
+      End
+    else
+      Begin
+        SS:=GetVECTestFile(FName,S,T);
+        BuildFirstVec;
+        List.Add(SS);
+        BuildLastVec;
+      End;
+    if flVHDLTestFileType=tftVEC then
+      FName:=SetExt(ExtractFileName(StrToID(C.Name)),'.VEC')
+    else
+      FName:=ExtractFileName(FName);
+    Projects.AddTestDescribe(FName,'TestDevice',List,(flVHDLTestFileType=tftVHDL));
+  finally
+    List.Free;
+  End;
+End;
+
+procedure TVHDLBuilderForm.ButtonOkClick(Sender: TObject);
+begin
+  FCancel:=True;
+end;
+
+procedure TVHDLBuilderForm.EditOutputDirDblClick(Sender: TObject);
+Var FileName : string;
+begin
+  if Not ChooseFile(Ph(phAllFileExtension),Ph(phAllFileExtension),'',FileName,True) then Exit;
+  EditOutputDir.Text:=ExtractFilePath(FileName);
+end;
+
+Constructor TVHDLBuilderForm.Create_(ProjectName,ParentName,DeviceName,Name : string);
+Var
+  S : string;
+  W : word;
+Begin
+  FCancel:=True;
+  Create(nil);
+  LoadPhrase;
+  FState:=vhfsNormal;
+
+  ButtonApply.Enabled:=True; ButtonApply.Visible:=True;
+  ButtonCancel.Enabled:=True; ButtonCancel.Visible:=True;
+  EditOutputDir.Text:=flVHDLOutputDir;
+  EditOutputDir.Enabled:=True;
+  CheckTest    .Checked:=(VHDLOptions and flVHDLTest)<>0;
+  CheckTestVHDL.Checked:=flVHDLTestFileType=tftVHDL;
+  CheckTestVEC .Checked:=flVHDLTestFileType=tftVEC;
+  EditForScheme.Checked:=flVHDLVECType=tvtScheme;
+  EditForVHDL  .Checked:=flVHDLVECType=tvtVHDL;
+  CheckDelay   .Checked:=(VHDLOptions and flVHDLDelay)<>0;
+  CheckExtractZ.Checked:=(VHDLOptions and flVHDLExtractZ)<>0;
+  CheckUseSignal.Checked:=(VHDLOptions and flVHDLUseLocal)<>0;
+  ButtonByProject.Checked:=(VHDLOptions and flVHDLByDevice)=0;
+  ButtonByDevice .Checked:=(VHDLOptions and flVHDLByDevice)<>0;
+  CheckShowVHDLText.Checked:=flVHDLShowVHDLText and not Options.CLMode;
+  ComboBoxSystem.ItemIndex:=VHDLType;
+  ButtonOk.ModalResult:=mrOk; ButtonOk.Caption:=Ph(phOk);
+
+  if Not Options.CLMode then
+    begin
+      W:=ShowModal;
+      if W=mrCancel then Abort;
+    end else W:=mrOk;
+
+  S:=EditOutputDir.Text;
+  if Length(S)>0 then
+    if S[Length(S)]<>'\' then S:=S+'\';
+  if Not MakeDirs(S) then Exception.Create('Error create path '+S);
+  flVHDLOutputDir:=ExtractFilePath(S);
+  EditOutputDir.Text:=flVHDLOutputDir; EditOutputDir.Update;
+
+  if Not Options.CLMode then
+    Begin
+      if CheckTest.Checked then VHDLOptions:=VHDLOptions or flVHDLTest
+        else VHDLOptions:=VHDLOptions and Not flVHDLTest;
+      if EditForScheme.Checked then flVHDLVECType:=tvtScheme else flVHDLVECType:=tvtVHDL;
+      if CheckDelay.Checked then VHDLOptions:=VHDLOptions or flVHDLDelay
+        else VHDLOptions:=VHDLOptions and Not flVHDLDelay;
+      if CheckExtractZ.Checked then VHDLOptions:=VHDLOptions or flVHDLExtractZ
+        else VHDLOptions:=VHDLOptions and Not flVHDLExtractZ;
+      if CheckUseSignal.Checked then VHDLOptions:=VHDLOptions or flVHDLUseLocal
+        else VHDLOptions:=VHDLOptions and Not flVHDLUseLocal;
+      if ButtonByProject.Checked then VHDLOptions:=VHDLOptions and Not flVHDLByDevice
+        else VHDLOptions:=VHDLOptions or flVHDLByDevice;
+      flVHDLShowVHDLText:=CheckShowVHDLText.Checked;
+      VHDLType:=ComboBoxSystem.ItemIndex;
+    End;
+
+  ButtonApply.Enabled:=False; ButtonApply.Visible:=False;
+  ButtonCancel.Enabled:=False; ButtonCancel.Visible:=False;
+  LabelVHDLName.Enabled:=False;
+  ButtonByProject.Enabled:=False; ButtonByDevice.Enabled:=False;
+  ComboBoxSystem.Enabled:=False;  LabelOutputDir.Enabled:=False;
+  EditOutputDir.Enabled:=False;
+  CheckTest.Enabled:=False; CheckDelay.Enabled:=False;
+  if CheckTestVHDL.Checked then flVHDLTestFileType:=tftVHDL; CheckTestVHDL.Enabled:=False;
+  if CheckTestVEC.Checked then flVHDLTestFileType:=tftVEC; CheckTestVEC.Enabled:=False;
+  CheckExtractZ.Enabled:=False;
+  CheckUseSignal.Enabled:=False;
+  CheckShowVHDLText.Enabled:=False;
+  EditForVHDL.Enabled:=False;
+  EditForScheme.Enabled:=False;
+
+  if W=mrAll then exit;
+  ButtonOk.ModalResult:=mrCancel; ButtonOk.Caption:=Ph(phCancel);
+  FCancel:=False; FCount:=0;
+  FPrName   :=ProjectName;
+  FPName    :=ParentName;
+  FDName    :=DeviceName;
+  FName     :=Name;
+  FBuildTest:=(VHDLOptions and flVHDLTest)<>0;
+  FExtractBIZ:=(VHDLOptions and flVHDLExtractZ)<>0;
+  FLocalSignal:=(VHDLOptions and flVHDLUseLocal)<>0;
+  FState:=vhfsModal;
+  if Not Options.CLMode then Show;
+  try
+    MessageWindow.Clear;
+    try
+      MessageWindow.LockShow:=True;
+      Done(StartBuilder);
+    finally
+      MessageWindow.LockShow:=False;
+    end;
+  except
+    FState:=vhfsNormal; raise;
+  End;
+End;
+
+Procedure TVHDLBuilderForm.Done(Files : TStringList);
+Var I : integer;
+Begin
+  try
+    FState:=vhfsNormal; Hide;
+    LabelCurrent_.Visible:=False; LabelCurrent.Visible:=False;
+    ButtonOk.Caption:=Ph(phOk);
+    if flVHDLShowVHDLText then
+      Begin
+        try
+          For I:=0 to Files.Count-1 do TextManager.OpenFromFile(Files[I]);
+        except End;
+      End
+    else
+      begin
+        if MessageWindow.MessageList.Items.Count>0 then MessageWindow.Show;
+        if Not Options.CLMode then ShowModal;
+      end;
+  finally
+    Files.Free;
+  End;
+End;
+
+Procedure   TVHDLBuilderForm.LoadPhrase;
+Begin
+  if Not IsLanguageLoaded then Exit;
+                    Caption:=Ph(phVHDLBuilder           );
+  LabelOutputDir   .Caption:=Ph(phvbOutputDir           );
+  CheckTest        .Caption:=Ph(phvbTest                );
+  CheckDelay       .Caption:=Ph(phvbDelay               );
+  CheckShowVHDLText.Caption:=Ph(phvbShowVHDLText        );
+  CheckExtractZ    .Caption:=Ph(phvbExtractZ            );
+  CheckUseSignal   .Caption:=Ph(phvbCheckUseSignal      );
+  LabelVHDLName    .Caption:=Ph(phvbVHDLfilename        );
+  ButtonByProject  .Caption:=Ph(phvbProjectName         );
+  ButtonByDevice   .Caption:=Ph(phvbDeviceName          );
+  LabelTotal_      .Caption:=Ph(phvbTotal               );
+  LabelCurrent_    .Caption:=Ph(phvbCurrent             );
+  EditForScheme    .Caption:=Ph(phvbForScheme           );
+  EditForVHDL      .Caption:=Ph(phvbForVHDL             );
+  ButtonCancel     .Caption:=Ph(phCancel                );
+  ButtonApply      .Caption:=Ph(phApply                 );
+End;
+
+Procedure TVHDLBuilderForm.NextDevice(DeviceName : string);
+Begin
+  LabelCurrent.Caption:=DeviceName;  LabelCurrent.Update;
+  Inc(FCount);
+  LabelTotal.Caption:=IntToStr(FCount); LabelTotal.Update;
+  if FCancel then Abort;
+End;
+
+procedure TVHDLBuilderForm.FormClose(Sender: TObject;
+  var Action: TCloseAction);
+begin
+  if FState=vhfsModal then Action:=caNone;
+end;
+
+procedure TVHDLBuilderForm.ComboBoxSystemChange(Sender: TObject);
+begin
+  FLock:=True;
+  try
+    Case ComboBoxSystem.ItemIndex of
+      1 : // PeakVHDL
+        Begin
+          CheckTest .Checked:=True;
+          CheckTestVHDL.Checked:=True;
+          CheckDelay.Checked:=True;
+          CheckExtractZ.Checked:=False;
+          ButtonByProject.Checked:=True;
+        End;
+      2 : // MaxPlus
+        Begin
+          CheckTest .Checked:=True;
+          CheckTestVEC.Checked:=True;
+          CheckDelay.Checked:=False;
+          CheckExtractZ.Checked:=True;
+          ButtonByDevice.Checked:=True;
+        End;
+    End;
+  finally
+    FLock:=False;
+  End;
+end;
+
+procedure TVHDLBuilderForm.CheckTestClick(Sender: TObject);
+begin
+  if Not FLock then
+    ComboBoxSystem.ItemIndex:=0;
+end;
+
+procedure TVHDLBuilderForm.FormDeactivate(Sender: TObject);
+begin
+  if FState=vhfsModal then Show;
+end;
+
+/////////////////////////////////////////////////////
+//////////////////// VHDLBuilder ////////////////////
+/////////////////////////////////////////////////////
+Function    TVHDLBuilderForm.StartBuilder : TStringList;
+Begin
+  Result:=TStringList.Create;
+  try
+    DLLSupport:=TVHDLSupport.Create;
+    MessageWindow.Clear;
+    NeedShowException:=False;
+    Projects:=TProjectsVHDL.Create; NameList:=TStringList.Create;
+    try
+      Build(FPrName,FPName,FDName,FName);
+      Result:=Projects.Save(FPrName,flVHDLOutputDir);
+    finally
+      NameList.Free;
+      NeedShowException:=True;
+      Projects.Free;
+      DLLSupport.Free;
+//      TMemory.FreeList(vhdlMemHeap);
+    End;
+  except
+    Result.Free; raise;
+  End;
+End;
+
+Function    TVHDLBuilderForm.GetContactDescribe(C : TContact; aTab : integer; aNameSource,aExtractBIZ,aTypeInvert,aNeedSignal,aNeedDir,aNeedType : boolean; aList : TStringList) : string;
+Var
+  I : integer;
+  Prefix,aName : string;
+  B            : byte;
+  P            : pointer;
+  Function aGetTail(aType,aDim : integer) : string;
+  Begin
+    if Not aNeedType then
+      Begin Result:=''; Exit; End;
+    Result:=' std_logic';
+    if aDim>1 then
+      Result:=Result+'_vector('+IntToStr(aDim-1)+' downto 0)';
+    if aNeedDir then
+      Case aType of
+        mtIn  : Result:=' in' +Result;
+        mtOut : Result:=' out'+Result;
+        else    Result:=' inout'+Result;
+      End;
+//    {if aNeedSignal then }Result:=Result+' := '+vhdlValue('Z',aDim);
+    Result:=' :'+Result;
+  End;
+  Function aGetType(B : byte) : byte;
+  Begin
+    Result:=B;
+    if aTypeInvert then
+      if B=mtIn then Result:=mtOut
+        else
+      if B=mtOut then Result:=mtIn;
+  End;
+Begin
+  if Assigned(aList) then
+    Begin
+      P:=NameList;
+      NameList:=aList;
+    End else P:=nil;
+  try
+    NameList.Clear;
+    if aNeedSignal then Prefix:='  signal '
+      else Prefix:=RepChar(' ',aTab);
+    if aNameSource then aName:=C.Name
+      else aName:=C.LName;
+    B:=aGetType(C.MType); I:=C.Dimension;
+    if aExtractBIZ then
+      Case B of
+        mtIn :
+          Begin
+            // Input data
+            if C.IsCanZ then
+              Begin
+                NameList.Add(StrToID(aName+'_i')+aGetTail(mtIn,I));
+                NameList.Add(StrToID(aName+'_ie')+aGetTail(mtIn,I));
+              End
+            else
+              NameList.Add(Prefix+StrToID(aName)+aGetTail(mtIn,I));
+          End;
+        mtOut  :
+          Begin
+            // Out data
+            if C.IsCanZ then
+              Begin
+                NameList.Add(Prefix+StrToID(aName+'_o')+aGetTail(mtOut,I));
+                NameList.Add(Prefix+StrToID(aName+'_oe')+aGetTail(mtOut,I));
+              End
+            else
+              NameList.Add(Prefix+StrToID(aName)+aGetTail(mtOut,I));
+          End;
+        mtBI  :
+          Begin
+            // Input data
+            NameList.Add(Prefix+StrToID(aName+'_i')+aGetTail(aGetType(mtIn),I));
+            NameList.Add(Prefix+StrToID(aName+'_o')+aGetTail(aGetType(mtOut),I));
+            if C.IsCanZ then
+              Begin
+                NameList.Add(Prefix+StrToID(aName+'_ie')+aGetTail(aGetType(mtIn),I));
+                NameList.Add(Prefix+StrToID(aName+'_oe')+aGetTail(aGetType(mtOut),I));
+              End;
+          End;
+      End
+    else
+      NameList.Add(Prefix+StrToID(aName)+aGetTail(B,I));
+    if aNeedType then
+      For I:=0 to NameList.Count-2 do
+        NameList[I]:=NameList[I]+';';
+    Result:=NameList.Text;
+    // Delete last #13#10
+    if aNeedType then
+      if Length(Result)>2 then Delete(Result,Length(Result)-1,2);
+  finally
+    if Assigned(aList) then NameList:=P;
+  End;
+End;
+
+Procedure TVHDLBuilderForm.InsertCorpusContactDescribe(Tab : integer; Corpus : TCorpus; aIsTop : boolean; List : TStringList);
+Var
+  I,J,K  : integer;
+  C      : TContact;
+  S      : string;
+//  L      : TNList;
+Begin
+  With List do
+    Begin
+      J:=Corpus.CountContact;
+{      L:=Corpus.Ptr;
+      if Assigned(L) then J:=J+L.Count;}
+      For I:=0 to Corpus.CountContact-1 do
+        Begin
+          C:=Corpus.Contact[I];
+          S:=GetContactDescribe(C,Tab+7,True,Not aIsTop and FExtractBIZ,False,False,True,True,nil);
+          if I<J-1 then S:=S+';' else S:=S+');';
+          if I=0 then
+            Begin
+              For K:=1 to Length(S) do if S[K]<>' ' then Break;
+              S:=RepChar(' ',Tab)+'  port('+Copy(S,K,High(Integer));
+            End;
+          Add(S);
+        End;
+{      if Assigned(L) then
+        Begin
+          if L.Count>0 then
+            Add(STab+'       -- Additional signal');
+          For I:=0 to L.Count-1 do
+            Begin
+              C:=L[I];
+              S:=S+GetContactDescribe(C,Tab+7,False,True,True,True);
+              if I<L.Count-1 then S:=S+';'
+                else S:=S+');';
+              Add(S);
+              S:=STab+'       ';
+            End;
+        End;}
+    End;
+End;
+
+Procedure   TVHDLBuilderForm.CreateCorpusDescribe(Corpus : TCorpus; Name : string; aIsTop : boolean; List : TStringList);
+Begin
+  With List do
+    Begin
+      Add('library ieee;');
+      Add('use ieee.std_logic_1164.all;');
+      Add('');
+      Add('entity '+StrToID(Name)+' is');
+      InsertCorpusContactDescribe(0,Corpus,aIsTop,List);
+      Add('end '+StrToID(Name)+';');
+      Add('');
+    End;
+End;
+
+Function  TVHDLBuilderForm.CreateDescribe(Project : TProject; C : TCorpus; S : TScheme; aIsTop : boolean) : TStringList;
+Var
+  I,J    : integer;
+  IC     : TCorpus;
+  CC     : TContact;
+  SL     : TStringList;
+  L      : TList;
+//  F      : boolean;
+  Procedure aCheckCorpus;
+  Var I,J : integer;
+  Begin
+    C.Ptr:=TNList.Create;
+    For I:=0 to S.CountCorpus-1 do
+      Begin
+        IC:=TCorpus(S.Corpus[I]);
+        if IC.VHDLAbsent then
+          Begin
+            For J:=0 to IC.CountContact-1 do
+              Begin
+                CC:=IC.Contact[J];
+                if IC.ModelType[dmDLL] then
+                  CC.Name:=IC.LName+CC.Name
+                else
+                  CC.Name:=IC.LName+'_'+CC.LName;
+                TNList(C.Ptr).Add(CC.CopyTo);
+              End;
+          End
+        else
+          Begin
+            if Assigned(IC.Ptr) then
+              Begin
+                For J:=0 to TNList(IC.Ptr).Count-1 do
+                  TNList(C.Ptr).Add(TNList(IC.Ptr)[J]);
+                TNList(IC.Ptr).Clear;
+              End;
+          End;
+      End;
+  End;
+Begin
+  // Построение описания для схемы
+  Result:=TStringList.Create;
+  With Result do
+    try
+      if Projects.HaveDescribe(Project,C.Name) then
+        Begin {aCheckCorpus;} Exit; End;
+      FName:=C.MName; NextDevice(FName);
+      // Для всех корпусов внутри схемы построим описание
+      For I:=0 to S.CountCorpus-1 do
+        Begin
+          IC:=S.Corpus[I];
+          BuildDevice(IC.Project,IC,IC.FileName,IC.Name,False,False);
+        End;
+      // Собственно для устройства
+      SL:=TStringList.Create;
+      try
+        // Построим описание схемы
+        if FLocalSignal then
+          CreateSchemeDescribe_(S,S.Name,SL,aIsTop)
+        else
+          CreateSchemeDescribe__(S,S.Name,SL,aIsTop); 
+        // Найдём все контакты с негенерируемых устройств
+        C.Ptr:=TNList.Create;
+        For I:=0 to S.CountCorpus-1 do
+          Begin
+            IC:=TCorpus(S.Corpus[I]);
+            // Если устройство не генерируется
+            if IC.VHDLAbsent then
+              Begin
+                For J:=0 to IC.CountContact-1 do
+                  Begin
+                    CC:=IC.Contact[J];
+                    CC.Name:=CC.LName;
+                    TNList(C.Ptr).Add(CC.CopyTo);
+                  End;
+              End
+            else
+              Begin
+                if Assigned(IC.Ptr) then
+                  Begin
+                    L:=IC.Ptr;
+                    For J:=0 to L.Count-1 do
+                      Begin
+                        CC:=L[J];
+                        CC.Name:=IC.LName+'_'+CC.Name;
+                        CC.LName:=StrToID(CC.Name);
+                        TNList(C.Ptr).Add(CC);
+                      End;
+                    TNList(IC.Ptr).Clear;
+                  End;
+              End;
+          End;
+        // Построим описание схемы 2
+        CreateSchemeDescribe2(S,S.Name,SL);
+        CreateCorpusDescribe(C,C.Name,aIsTop,Result);
+        Result.AddStrings(SL);
+      finally
+        SL.Free;
+      End;
+    except
+      Free; raise;
+    End;
+End;
+
+Function  TVHDLBuilderForm.CreateExternalDescribe(C : TCorpus; aIsTop : boolean) : TStringList;
+Var
+  T : TStringList;
+Begin
+  Result:=TStringList.Create;
+  With Result do
+    try
+      C.MName:=DLLSupport.GetVHDLName(C);
+      if C.MName='' then
+        raise Exception.Create(Ph(phvbHaventDescribe)+' ('+C.Name+')');
+      if C.VHDLAbsent then Exit;
+      if Projects.HaveDescribe(C.Project,C.MName) then Exit;
+      FName:=C.MName; NextDevice(FName);
+
+      T:=DLLSupport.GetVHDLLibraryDescribe(C);
+      try AddStrings(T); finally T.Free; End;
+
+      CreateCorpusDescribe(C,C.MName,aIsTop,Result);
+
+      T:=DLLSupport.GetVHDLDescribe(C,C.MName);
+      try AddStrings(T); finally T.Free; End;
+    except
+      Free; raise;
+    End;
+End;
+
+Procedure TVHDLBuilderForm.BuildDevice(Project : TProject; C : TCorpus; Const DeviceName,Name : string; aBuildTest,aIsTop : boolean);
+Var
+  I : integer;
+  S : TScheme;
+  Text : TStringList;
+Begin
+  Application.ProcessMessages; Text:=nil;
+  try
+    C.MName:=C.Name;
+    // Если это схема
+    if C.ModelType[dmScheme] then
+      Begin
+        C.MName:=C.Name;
+        if C.VHDLAbsent then Exit;
+        S:=TScheme.CreateFromProject(C.Project,Name,SetExt(DeviceName,SchemeExt));
+        try
+          S.Name:=C.Name;
+          Text:=CreateDescribe(Project,C,S,aIsTop);
+          if aBuildTest then
+            begin
+              C.LName:=C.Name;
+              For I:=0 to C.CountContact-1 do
+                With C.Contact[I] do
+                  LName:=Name;
+              BuildTest(C,S,S.TestFile);
+            end;
+        finally S.Free;
+        End;
+      End else
+    // Если это корпус
+    if C.ModelType[dmDLL] or C.ModelType[dmBlackBox] then Text:=CreateExternalDescribe(C,aIsTop)
+      else Exit;
+    if C.VHDLAbsent then Exit;
+    // Добавим описание в проект
+    if Assigned(Text) then
+      if Text.Count>0 then
+        Projects.AddDescribe(Project,C.MName,C.FileName,0,Text);
+  finally
+    Text.Free;
+  end;
+End;
+
+Procedure TVHDLBuilderForm.Build(Const ProjectName,ParentName,DeviceName,Name : string);
+Var
+  P : TProject;
+  C : TCorpus;
+  S : TScheme;
+  OldOptions : integer;
+  OldAbsent : boolean;
+Begin
+  // Получим проект
+  P:=GetProject(ProjectName);
+  if Not Assigned(P) then
+    raise Exception.Create('Error read project file '+ProjectName);
+  // Получим образец (корпус со схемы или корпус)
+  S:=nil;
+  if (Length(ParentName)>0) and P.ExistData(SetExt(ParentName,SchemeExt)) then
+    Begin
+      S:=TScheme.CreateFromProject(P,'',SetExt(ParentName,SchemeExt));
+      C:=S.GetCorpusByName(Name);
+    End
+  else C:=TCorpus.CreateFromProject(P,SetExt(DeviceName,CorpusExt),nil);
+  // Построим описание
+  try
+    if Not Assigned(C) then raise EReadError.Create(ProjectName);
+    C.Name:=Name;
+    OldOptions:=VHDLOptions;
+    if C.ModelType[dmDLL] then VHDLOptions:=VHDLOptions and Not flVHDLExtractZ;
+    OldAbsent:=C.VHDLAbsent;
+    try
+      if OldAbsent then C.VHDLAbsent:=False;
+      BuildDevice(P,C,DeviceName,Name,FBuildTest,True);
+    finally
+      VHDLOptions:=OldOptions;
+      C.VHDLAbsent:=OldAbsent;
+    End;
+  finally
+    if Assigned(S) then S.Free else C.Free;
+  End;
+End;
+
+Procedure TVHDLBuilderForm.LinkCorpus(C : TCorpus; List : TStringList; ExtractBIZ : boolean);
+Var
+  FC,J,K : integer;
+  CC     : TContact;
+  S,SS   : string;
+  FChar  : char;
+  NL     : TStringList;
+//  L      : TNList;
+Begin
+  // Get contact count
+  FC:=C.CountContact-1;
+  if Assigned(C.Ptr) then Inc(FC,TList(C.Ptr).Count);
+  // Start
+  FChar:=',';
+  List.Add('  c'+StrToID(C.LName)+' : '+StrToID(C.MName)+' port map (');
+  if Length(C.LName)=0 then SS:='' else SS:=StrToID(C.LName)+'_';
+  // For each contacts
+  NL:=TStringList.Create;
+  try
+    For J:=0 to C.CountContact-1 do
+      Begin
+        // Get describe
+        CC:=C.Contact[J];
+        GetContactDescribe(CC,0,True ,FExtractBIZ and ExtractBIZ,False,False,False,False,nil);
+        GetContactDescribe(CC,0,False,FExtractBIZ and ExtractBIZ,False,False,False,False,NL);
+        For K:=0 to NameList.Count-1 do
+          Begin
+            S:='    '+NameList[K]+'=>'+StrToID({SS+}NL[K]);
+            if (FC>0) or (K<NameList.Count-1) then S:=S+FChar;
+            List.Add(S);
+          End;
+        Dec(FC);
+      End;
+  finally
+    NL.Free;
+  End;
+{        L:=C.Ptr;
+  if Assigned(L) then
+    For J:=0 to L.Count-1 do
+      Begin
+        S:=GetContactNameList(L[J],'',False,False,True);
+        Dec(FC);
+        Repeat
+          K:=Pos(',',S);
+          if K<1 then K:=Length(S)+1;
+          SS:=Copy(S,1,K-1); Delete(S,1,K);
+          if (FC=0) and (Length(S)=0) then FChar:=' ';
+          List.Add('    '+StrToID(SS)+'=>'+StrToID(C.LName+'_'+SS)+FChar);
+        Until Length(S)=0;
+      End;}
+  List.Add('  );');
+End;
+
+Procedure TVHDLBuilderForm.CreateSchemeDescribe_(Scheme : TScheme; Name : string; List : TStringList; aIsTopScheme : boolean);
+Var
+  CopyList : TStringList;
+  Links,LinkRead,LinkWrite : TList;
+
+  // Set unique name for corpuses
+  Procedure aSetCorpusNames;
+  Var
+    I,J,K : integer;
+    C,CC  : TCorpus;
+  Begin
+    // Numerate equal names
+    For I:=0 to Scheme.CountCorpus-1 do
+      Begin
+        C:=Scheme.Corpus[I];
+        if Length(C.LName)<>0 then Continue;
+        C.LName:=StrToID(C.MName);
+        K:=0;
+        For J:=I+1 to Scheme.CountCorpus-1 do
+          Begin
+            CC:=Scheme.Corpus[J];
+            if CC.LName='' then
+              if CC.MName=C.MName then
+                Begin
+                  Inc(K); CC.LName:=StrToID(CC.MName+IntToStr(K));
+                End;
+          End;
+        {if K>0 then }C.LName:=StrToID(C.MName+'0');
+      End;
+  End;
+
+  Procedure aBuildComponent;
+  Var
+    I,J  : integer;
+    C,CC : TCorpus;
+  Begin
+    Scheme.EnabledAll(False);
+    For I:=0 to Scheme.CountCorpus-1 do
+      Begin
+        C:=Scheme.Corpus[I];
+        if C.Enabled then Continue;
+        if C.VHDLAbsent then Continue;
+        // Строим описание
+        List.Add('  component '+StrToID(C.MName));
+        InsertCorpusContactDescribe(2,C,False,List);
+        List.Add('  end component;');
+        // Не надо создавать описание для 2 одинаковых
+        For J:=I+1 to Scheme.CountCorpus-1 do
+          Begin
+            CC:=Scheme.Corpus[J];
+            if Not CC.Enabled then
+              CC.Enabled:=(CC.MName=C.MName);
+          End;
+      End;
+  End;
+
+  // Set unikal name for contacts
+  Procedure aSetContactNames;
+  Var
+    I,J : integer;
+    C   : TContact;
+    CO  : TCorpus;
+    Procedure aSetName(C : TContact);
+    Var CPI : TContactPremodeling;
+    Begin
+      // Set logical name
+      CPI:=C.PreModelingInfo;
+      CPI.FInputNeed  :=C.IsCanSendValue;
+      CPI.FOutputNeed :=C.IsCanReciveValue;
+      CPI.FEnableNeed :=False;
+      if FExtractBIZ then
+        Begin
+          CPI.FEnableNeed:=C.IsCanZ;
+          if CPI.FEnableNeed then
+            Begin
+              if Assigned(C.Owner) then
+                Begin
+                  CPI.FInputName  :=StrToID(C.LName+'_i' );
+                  CPI.FIEnableName:=StrToID(C.LName+'_ie');
+                  CPI.FOutputName :=StrToID(C.LName+'_o' );
+                  CPI.FOEnableName:=StrToID(C.LName+'_oe');
+                End
+              else
+                Begin
+                  CPI.FInputName  :=StrToID(C.LName+'_o' );
+                  CPI.FIEnableName:=StrToID(C.LName+'_oe');
+                  CPI.FOutputName :=StrToID(C.LName+'_i' );
+                  CPI.FOEnableName:=StrToID(C.LName+'_ie');
+                End;
+            End
+          else
+            Begin
+              CPI.FInputName  :=StrToID(C.LName);
+              CPI.FOutputName :=CPI.FInputName;
+            End;
+        End
+      else
+        Begin
+          CPI.FInputName  :=StrToID(C.LName);
+          CPI.FOutputName :=CPI.FInputName;
+        End;
+    End;
+  Begin
+    For I:=0 to Scheme.CountContact-1 do
+      Begin
+        C:=Scheme.Contact[I];
+        C.LName:=StrToID(C.Name);
+        aSetName(C);
+      End;
+
+    Scheme.EnabledAll(False);
+    For I:=0 to Scheme.CountCorpus-1 do
+      Begin
+        CO:=Scheme.Corpus[I];
+        For J:=0 to CO.CountContact-1 do
+          Begin
+            C:=CO.Contact[J];
+            C.LName:=StrToID(CO.LName+'_'+C.Name);
+            aSetName(C);
+          End;
+      End;
+  End;
+
+  Procedure aAnalyseContactLinks(MainC : TContact);
+  Var
+    I,J,K   : integer;
+    S,SE,SS : string;
+    CPI     : TContactPreModeling;
+    LPI     : TLinePremodeling;
+    FComplite : boolean;
+    aCanZ     : boolean;
+  Begin
+    // Если он не принимает сигналов - не нужен
+    if Not MainC.IsCanReciveValue then Exit;
+    // Получим список связанных контактов
+    Links:=MainC.PreModelingInfo.GetConnections;
+    LinkWrite.Count:=0; // Список источников
+    LinkRead.Count:=0;  // Список приёмников
+    FComplite:=True;    // Признак полной пересылки
+
+    // Рассортируем по спискам
+    For I:=0 to Links.Count-1 do
+      Begin
+        // Получим связь
+        CPI:=Links.List[I];
+        // Если может писать
+        if TContact(CPI.Contact).IsCanSendValue then
+          Begin
+            // Если не полностью совпадает
+            if Not CPI.ExactConnection(MainC.PreModelingInfo) then
+              FComplite:=False;
+            // Добавим в список источников
+            LinkWrite.Add(CPI);
+          End;
+        // Если может читать
+        if TContact(CPI.Contact).IsCanReciveValue then
+          if CPI.ExactConnection(MainC.PreModelingInfo) then LinkRead.Add(CPI)
+            else Continue;
+      End;
+    // Если нет источников
+    if LinkWrite.Count=0 then Exit;
+
+    aCanZ:=MainC.IsCanZ;
+    // if need emulate Z
+    if CheckExtractZ.Checked then
+      begin
+        // Если источники полностью совпадают
+        if FComplite then
+          Begin
+            // Объединим их через OR
+            S:=''; SE:='';
+            For I:=0 to LinkWrite.Count-1 do
+              Begin
+                CPI:=LinkWrite.List[I];
+                // Сначала данные
+                if Length(S)>0 then S:=S+' or ';
+                S:=S+CPI.FOutputName;
+                // Затем управляющие Z
+                if aCanZ then
+                  if CPI.FEnableNeed then
+                    Begin
+                      if Length(SE)>0 then SE:=SE+' and ';
+                      SE:=SE+CPI.FOEnableName;
+                    End;
+              End;
+            if Length(S)>0 then
+              CopyList.Add('  '+MainC.PremodelingInfo.FInputName+'<='+S+';');
+            if Length(SE)>0 then
+              CopyList.Add('  '+MainC.PremodelingInfo.FIEnableName+'<='+SE+';');
+          End
+        else
+          // Если источники комбинируются
+          Begin
+            // По всем линиям
+            For I:=0 to MainC.Dimension-1 do
+              Begin
+                LPI:=MainC.PreModelingInfo.Lines[I];
+                S:=''; SE:='';
+                // По всем связанным контактам
+                For J:=0 to LinkWrite.Count-1 do
+                  Begin
+                    CPI:=LinkWrite.List[J];
+                    // По всем линиям связанного контакта
+                    For K:=0 to TContact(CPI.Contact).Dimension-1 do
+                      // Если линии свзязаны
+                      if LPI.Linked[CPI.Lines[K]] then
+                        Begin
+                          // Если нужен индекс
+                          if TContact(CPI.Contact).Dimension>1 then
+                            SS:='('+IntToStr(K)+')' else SS:='';
+                          // Сначала данные
+                          if Length(S)>0 then S:=S+' or ';
+                          S:=S+CPI.FOutputName+SS;
+                          // Затем управляющие Z
+                          if aCanZ and CPI.FEnableNeed then
+                            Begin
+                              if Length(SE)>0 then SE:=SE+' and ';
+                              SE:=SE+CPI.FOEnableName+SS;
+                            End;
+                        End;
+                  End;
+                CPI:=MainC.PremodelingInfo;
+                // Если нужен индекс
+                if TContact(CPI.Contact).Dimension>1 then
+                  SS:='('+IntToStr(I)+')' else SS:='';
+                if Length(S)>0 then
+                  CopyList.Add('  '+CPI.FInputName+SS+'<='+S+';');
+                if Length(SE)>0 then
+                  CopyList.Add('  '+CPI.FIEnableName+SS+'<='+SE+';');
+              End;
+          End;
+        // If top scheme then add BF
+        if aIsTopScheme and FExtractBIZ and Not Assigned(MainC.Owner) and MainC.IsCanZ then
+          Begin
+            CPI:=MainC.PremodelingInfo;
+            if MainC.IsCanReciveValue then
+              if MainC.Dimension>1 then
+                For I:=0 to MainC.Dimension-1 do
+                  Begin
+                    S:='('+IntToStr(I)+')';
+                    CopyList.Add('  '+MainC.LName+S+'<='+CPI.FInputName+S+
+                      ' when '+CPI.FIEnableName+S+'=''0'' else ''Z'';');
+                  End
+              else
+                CopyList.Add('  '+MainC.LName+'<='+CPI.FInputName+
+                      ' when '+ CPI.FIEnableName+'=''0'' else ''Z'';');
+            if MainC.IsCanSendValue then
+              Begin
+                CopyList.Add('  '+CPI.FOutputName+'<='+MainC.LName+';');
+                CopyList.Add('  '+CPI.FOEnableName+'<='+vhdlValue('0',MainC.Dimension)+';');
+              End;
+          End;
+      end
+    else
+      // if not emulate Z
+      begin
+        // Если источники полностью совпадают
+        if FComplite then
+          Begin
+{            For I:=0 to LinkWrite.Count-1 do
+              begin
+                TContactPreModeling(LinkWrite.List[I]).FOutputName:=MainC.PremodelingInfo.FInputName;
+              end;}
+            S:='  '+MainC.PremodelingInfo.FInputName+'<=';
+            For I:=0 to LinkWrite.Count-1 do
+              CopyList.Add(S+TContactPreModeling(LinkWrite.List[I]).FOutputName+';');
+          End
+        else
+          // Если источники комбинируются
+          Begin
+            // По всем линиям
+            For I:=0 to MainC.Dimension-1 do
+              Begin
+                LPI:=MainC.PreModelingInfo.Lines[I];
+
+                CPI:=MainC.PremodelingInfo;
+                // Если нужен индекс
+                if TContact(CPI.Contact).Dimension>1 then
+                  SS:='('+IntToStr(I)+')' else SS:='';
+                S:='  '+CPI.FInputName+SS+'<=';
+
+                // По всем связанным контактам
+                For J:=0 to LinkWrite.Count-1 do
+                  Begin
+                    CPI:=LinkWrite.List[J];
+                    // По всем линиям связанного контакта
+                    For K:=0 to TContact(CPI.Contact).Dimension-1 do
+                      // Если линии свзязаны
+                      if LPI.Linked[CPI.Lines[K]] then
+                        Begin
+                          if TContact(CPI.Contact).Dimension>1 then
+                            SS:='('+IntToStr(K)+')' else SS:='';
+                          CopyList.Add(S+CPI.FOutputName+SS+';');
+                        End;
+                  End;
+              End;
+          End;
+      end;
+    Links.Count:=0; LinkRead.Count:=0; LinkWrite.Count:=0;
+  End;
+
+  // Check links
+  Procedure aCheckLinks;
+  Var I,J : integer;
+  Begin
+    Links:=nil; LinkRead:=nil; LinkWrite:=nil;
+    CopyList.Add('  -- Links...');
+    try
+      Links:=TList.Create; LinkRead:=TList.Create; LinkWrite:=TList.Create;
+      For I:=0 to Scheme.CountCorpus-1 do
+        With Scheme.Corpus[I] do
+          For J:=0 to CountContact-1 do
+            aAnalyseContactLinks(Contact[J]);
+      For I:=0 to Scheme.CountContact-1 do aAnalyseContactLinks(Scheme.Contact[I]);
+    finally
+      Links.Free; LinkRead.Free; LinkWrite.Free;
+    End;
+  End;
+
+  // Build new signals
+  Procedure aBuildSignal;
+  Var
+    I,J  : integer;
+    C    : TCorpus;
+    CC   : TContact;
+  Begin
+    List.Add('  -- Internal signals...');
+    For I:=0 to Scheme.CountCorpus-1 do
+      Begin
+        C:=Scheme.Corpus[I];
+        if C.VHDLAbsent then Continue;
+        For J:=0 to C.CountContact-1 do
+          List.Add(GetContactDescribe(C.Contact[J],0,False,FExtractBIZ,False,True,False,True,nil)+';');
+      End;
+    if FExtractBIZ and aIsTopScheme then
+      Begin
+        For I:=0 to Scheme.CountContact-1 do
+          Begin
+            CC:=Scheme.Contact[I];
+            if CC.IsCanZ or CC.IsCanIO then
+              List.Add(GetContactDescribe(CC,0,False,FExtractBIZ,True,True,False,True,nil)+';');
+          End
+      End;
+  End;
+
+  Procedure aBuildMap;
+  Var
+    I : integer;
+    C : TCorpus;
+  Begin
+    List.Add('  -- Link devices...');
+    For I:=0 to Scheme.CountCorpus-1 do
+      Begin
+        // Get corpus
+        C:=Scheme.Corpus[I];
+        // If it absent
+        if C.VHDLAbsent then Continue;
+        // Link corpus
+        LinkCorpus(C,List,True);
+      End;
+  End;
+
+Begin
+  Scheme.PrepareModeling;
+  CopyList:=TStringList.Create;
+  try
+    // Пронумеруем одинаковые имена (AND2LLL0 AND2LLL1 AND2LLL2)
+    aSetCorpusNames;
+    // Установим имена контактов
+    aSetContactNames;
+
+    List.Add('architecture behavior of '+StrToID(Name)+' is');
+    // Описание компонент
+    aBuildComponent;
+
+    // Настроим имена и связи
+    aCheckLinks;
+    // Описание переменных
+    aBuildSignal;
+    List.Add('begin');
+
+    // Описание устройств
+    aBuildMap;
+    // Построим связи
+    List.AddStrings(CopyList);
+  finally
+    CopyList.Free;
+  End;
+End;
+
+Procedure TVHDLBuilderForm.CreateSchemeDescribe__(Scheme : TScheme; Name : string; List : TStringList; aIsTopScheme : boolean);
+Var
+  SignalsStrs, MoveStrs, CopyList : TStringList;
+  Links,LinkRead,LinkWrite : TList;
+  BeginIndex : integer;
+
+  // Set unique name for corpuses
+  Procedure aSetCorpusNames;
+  Var
+    I,J,K : integer;
+    C,CC  : TCorpus;
+  Begin
+    // Numerate equal names
+    For I:=0 to Scheme.CountCorpus-1 do
+      Begin
+        C:=Scheme.Corpus[I];
+        if Length(C.LName)<>0 then Continue;
+        C.LName:=StrToID(C.MName);
+        K:=0;
+        For J:=I+1 to Scheme.CountCorpus-1 do
+          Begin
+            CC:=Scheme.Corpus[J];
+            if CC.LName='' then
+              if CC.MName=C.MName then
+                Begin
+                  Inc(K); CC.LName:=StrToID(CC.MName+IntToStr(K));
+                End;
+          End;
+        {if K>0 then }C.LName:=StrToID(C.MName+'0');
+      End;
+  End;
+
+  Procedure aBuildComponent;
+  Var
+    I,J  : integer;
+    C,CC : TCorpus;
+  Begin
+    Scheme.EnabledAll(False);
+    For I:=0 to Scheme.CountCorpus-1 do
+      Begin
+        C:=Scheme.Corpus[I];
+        if C.Enabled then Continue;
+        if C.VHDLAbsent then Continue;
+        // Строим описание
+        List.Add('  component '+StrToID(C.MName));
+        InsertCorpusContactDescribe(2,C,False,List);
+        List.Add('  end component;');
+        // Не надо создавать описание для 2 одинаковых
+        For J:=I+1 to Scheme.CountCorpus-1 do
+          Begin
+            CC:=Scheme.Corpus[J];
+            if Not CC.Enabled then
+              CC.Enabled:=(CC.MName=C.MName);
+          End;
+      End;
+  End;
+
+  // Set unikal name for contacts
+  Procedure aSetContactNames;
+  Var
+    I,J : integer;
+    C   : TContact;
+    CO  : TCorpus;
+    Procedure aSetName(C : TContact);
+    Var CPI : TContactPremodeling;
+    Begin
+      // Set logical name
+      CPI:=C.PreModelingInfo;
+      CPI.FInputNeed  :=C.IsCanSendValue;
+      CPI.FOutputNeed :=C.IsCanReciveValue;
+      CPI.FEnableNeed :=False;
+      if FExtractBIZ then
+        Begin
+          CPI.FEnableNeed:=C.IsCanZ;
+          if CPI.FEnableNeed then
+            Begin
+              if Assigned(C.Owner) then
+                Begin
+                  CPI.FInputName  :=StrToID(C.LName+'_i' );
+                  CPI.FIEnableName:=StrToID(C.LName+'_ie');
+                  CPI.FOutputName :=StrToID(C.LName+'_o' );
+                  CPI.FOEnableName:=StrToID(C.LName+'_oe');
+                End
+              else
+                Begin
+                  CPI.FInputName  :=StrToID(C.LName+'_o' );
+                  CPI.FIEnableName:=StrToID(C.LName+'_oe');
+                  CPI.FOutputName :=StrToID(C.LName+'_i' );
+                  CPI.FOEnableName:=StrToID(C.LName+'_ie');
+                End;
+            End
+          else
+            Begin
+              CPI.FInputName  :=StrToID(C.LName);
+              CPI.FOutputName :=CPI.FInputName;
+            End;
+        End
+      else
+        Begin
+          CPI.FInputName  :=StrToID(C.LName);
+          CPI.FOutputName :=CPI.FInputName;
+        End;
+    End;
+  Begin
+    For I:=0 to Scheme.CountContact-1 do
+      Begin
+        C:=Scheme.Contact[I];
+        C.LName:=StrToID(C.Name);
+        aSetName(C);
+      End;
+
+    Scheme.EnabledAll(False);
+    For I:=0 to Scheme.CountCorpus-1 do
+      Begin
+        CO:=Scheme.Corpus[I];
+        For J:=0 to CO.CountContact-1 do
+          Begin
+            C:=CO.Contact[J];
+            C.LName:=StrToID(CO.LName+'_'+C.Name);
+            aSetName(C);
+          End;
+      End;
+  End;
+
+  Procedure aAnalyseContactLinks(MainC : TContact);
+  Var
+    I,J,K   : integer;
+    S,SE,SS : string;
+    CPI     : TContactPreModeling;
+    LPI     : TLinePremodeling;
+    FComplite : boolean;
+    aCanZ     : boolean;
+  Begin
+    // Если он не принимает сигналов - не нужен
+    if Not MainC.IsCanReciveValue then Exit;
+    // Получим список связанных контактов
+    Links:=MainC.PreModelingInfo.GetConnections;
+    LinkWrite.Count:=0; // Список источников
+    LinkRead.Count:=0;  // Список приёмников
+    FComplite:=True;    // Признак полной пересылки
+
+    // Рассортируем по спискам
+    For I:=0 to Links.Count-1 do
+      Begin
+        // Получим связь
+        CPI:=Links.List[I];
+        // Если может писать
+        if TContact(CPI.Contact).IsCanSendValue then
+          Begin
+            // Если не полностью совпадает
+            if Not CPI.ExactConnection(MainC.PreModelingInfo) then
+              FComplite:=False;
+            // Добавим в список источников
+            LinkWrite.Add(CPI);
+          End;
+        // Если может читать
+        if TContact(CPI.Contact).IsCanReciveValue then
+          if CPI.ExactConnection(MainC.PreModelingInfo) then LinkRead.Add(CPI)
+            else Continue;
+      End;
+    // Если нет источников
+    if LinkWrite.Count=0 then Exit;
+
+    aCanZ:=MainC.IsCanZ;
+    // if need emulate Z
+    if CheckExtractZ.Checked then
+      begin
+        // Если источники полностью совпадают
+        if FComplite then
+          Begin
+            // Объединим их через OR
+            S:=''; SE:='';
+            For I:=0 to LinkWrite.Count-1 do
+              Begin
+                CPI:=LinkWrite.List[I];
+                // Сначала данные
+                if Length(S)>0 then S:=S+' or ';
+                S:=S+CPI.FOutputName;
+                // Затем управляющие Z
+                if aCanZ then
+                  if CPI.FEnableNeed then
+                    Begin
+                      if Length(SE)>0 then SE:=SE+' and ';
+                      SE:=SE+CPI.FOEnableName;
+                    End;
+              End;
+            if Length(S)>0 then
+              CopyList.Add('  '+MainC.PremodelingInfo.FInputName+'<='+S+';');
+            if Length(SE)>0 then
+              CopyList.Add('  '+MainC.PremodelingInfo.FIEnableName+'<='+SE+';');
+          End
+        else
+          // Если источники комбинируются
+          Begin
+            // По всем линиям
+            For I:=0 to MainC.Dimension-1 do
+              Begin
+                LPI:=MainC.PreModelingInfo.Lines[I];
+                S:=''; SE:='';
+                // По всем связанным контактам
+                For J:=0 to LinkWrite.Count-1 do
+                  Begin
+                    CPI:=LinkWrite.List[J];
+                    // По всем линиям связанного контакта
+                    For K:=0 to TContact(CPI.Contact).Dimension-1 do
+                      // Если линии свзязаны
+                      if LPI.Linked[CPI.Lines[K]] then
+                        Begin
+                          // Если нужен индекс
+                          if TContact(CPI.Contact).Dimension>1 then
+                            SS:='('+IntToStr(K)+')' else SS:='';
+                          // Сначала данные
+                          if Length(S)>0 then S:=S+' or ';
+                          S:=S+CPI.FOutputName+SS;
+                          // Затем управляющие Z
+                          if aCanZ and CPI.FEnableNeed then
+                            Begin
+                              if Length(SE)>0 then SE:=SE+' and ';
+                              SE:=SE+CPI.FOEnableName+SS;
+                            End;
+                        End;
+                  End;
+                CPI:=MainC.PremodelingInfo;
+                // Если нужен индекс
+                if TContact(CPI.Contact).Dimension>1 then
+                  SS:='('+IntToStr(I)+')' else SS:='';
+                if Length(S)>0 then
+                  CopyList.Add('  '+CPI.FInputName+SS+'<='+S+';');
+                if Length(SE)>0 then
+                  CopyList.Add('  '+CPI.FIEnableName+SS+'<='+SE+';');
+              End;
+          End;
+        // If top scheme then add BF
+        if aIsTopScheme and FExtractBIZ and Not Assigned(MainC.Owner) and MainC.IsCanZ then
+          Begin
+            CPI:=MainC.PremodelingInfo;
+            if MainC.IsCanReciveValue then
+              if MainC.Dimension>1 then
+                For I:=0 to MainC.Dimension-1 do
+                  Begin
+                    S:='('+IntToStr(I)+')';
+                    CopyList.Add('  '+MainC.LName+S+'<='+CPI.FInputName+S+
+                      ' when '+CPI.FIEnableName+S+'=''0'' else ''Z'';');
+                  End
+              else
+                CopyList.Add('  '+MainC.LName+'<='+CPI.FInputName+
+                      ' when '+ CPI.FIEnableName+'=''0'' else ''Z'';');
+            if MainC.IsCanSendValue then
+              Begin
+                CopyList.Add('  '+CPI.FOutputName+'<='+MainC.LName+';');
+                CopyList.Add('  '+CPI.FOEnableName+'<='+vhdlValue('0',MainC.Dimension)+';');
+              End;
+          End;
+      end
+    else
+      // if not emulate Z
+      begin
+        // Если источники полностью совпадают
+        if FComplite then
+          Begin
+{            For I:=0 to LinkWrite.Count-1 do
+              begin
+                TContactPreModeling(LinkWrite.List[I]).FOutputName:=MainC.PremodelingInfo.FInputName;
+              end;}
+            S:='  '+MainC.PremodelingInfo.FInputName+'<=';
+            For I:=0 to LinkWrite.Count-1 do
+              CopyList.Add(S+TContactPreModeling(LinkWrite.List[I]).FOutputName+';');
+          End
+        else
+          // Если источники комбинируются
+          Begin
+            // По всем линиям
+            For I:=0 to MainC.Dimension-1 do
+              Begin
+                LPI:=MainC.PreModelingInfo.Lines[I];
+
+                CPI:=MainC.PremodelingInfo;
+                // Если нужен индекс
+                if TContact(CPI.Contact).Dimension>1 then
+                  SS:='('+IntToStr(I)+')' else SS:='';
+                S:='  '+CPI.FInputName+SS+'<=';
+
+                // По всем связанным контактам
+                For J:=0 to LinkWrite.Count-1 do
+                  Begin
+                    CPI:=LinkWrite.List[J];
+                    // По всем линиям связанного контакта
+                    For K:=0 to TContact(CPI.Contact).Dimension-1 do
+                      // Если линии свзязаны
+                      if LPI.Linked[CPI.Lines[K]] then
+                        Begin
+                          if TContact(CPI.Contact).Dimension>1 then
+                            SS:='('+IntToStr(K)+')' else SS:='';
+                          CopyList.Add(S+CPI.FOutputName+SS+';');
+                        End;
+                  End;
+              End;
+          End;
+      end;
+    Links.Count:=0; LinkRead.Count:=0; LinkWrite.Count:=0;
+  End;
+
+  // Check links
+  Procedure aCheckLinks;
+  Var I,J : integer;
+  Begin
+    Links:=nil; LinkRead:=nil; LinkWrite:=nil;
+    CopyList.Add('  -- Links...');
+    try
+      Links:=TList.Create; LinkRead:=TList.Create; LinkWrite:=TList.Create;
+      For I:=0 to Scheme.CountCorpus-1 do
+        With Scheme.Corpus[I] do
+          For J:=0 to CountContact-1 do
+            aAnalyseContactLinks(Contact[J]);
+      For I:=0 to Scheme.CountContact-1 do aAnalyseContactLinks(Scheme.Contact[I]);
+    finally
+      Links.Free; LinkRead.Free; LinkWrite.Free;
+    End;
+  End;
+
+  // Build new signals
+  Procedure aBuildSignal;
+  Var
+    I,J  : integer;
+    S    : string;
+  Begin
+    SignalsStrs.Sorted:=False;
+    For I:=0 to SignalsStrs.Count-1 do
+      begin
+        S:=SignalsStrs[I];
+        J:=Integer(SignalsStrs.Objects[I]);
+        S:='  signal '+S+' : std_logic';
+        if J>1 then S:=S+'_vector('+IntToStr(J-1)+' downto 0)';
+        SignalsStrs[I]:=S+';';
+      end;
+    if SignalsStrs.Count=0 then exit;
+    SignalsStrs.Insert(0,'  -- Internal signals...');
+    List.Insert(BeginIndex,SignalsStrs.Text);
+  End;
+
+  Procedure aBuildMap;
+  Var
+    I,J,II,JJ,K,KK : integer;
+    C : TCorpus;
+    CC,CC2 : TContact;
+    Links : TList;
+    CPI     : TContactPreModeling;
+    LPI     : TLinePremodeling;
+    Ch      : string;
+    S,SS    : string;
+    Procedure aFindPinLineSource(CC : TContact; LineNo : integer);
+    var
+      I,II,JJ : integer;
+      S : string;
+    begin
+      CC.PreModelingInfo.CreateLinkNames;
+      // Получим список связанных контактов
+      Links:=CC.PreModelingInfo.GetConnections;
+      try
+        For I:=0 to Links.Count-1 do
+          begin
+            // Получим связь
+            CPI:=Links.List[I];
+            CC2:=TContact(CPI.Contact);
+            // Если это не источник то пропустить
+            if not CC2.IsCanSendValue then continue;
+            // Если связь с пином то пропустить
+            if CC2.Owner=nil then continue;
+            // Если связь с пином корпуса то соеденить
+            for II := 0 to CC.Dimension-1 do
+              begin
+                LPI := CC.PreModelingInfo.Lines[II];
+                For JJ := 0 to CC2.Dimension-1 do
+                  if LPI.Linked[CPI.Lines[JJ]] then
+                    begin
+                      if CPI.LinkNames<>nil then S:=CPI.LinkNames[JJ] else S:='';
+                      if S='' then
+                        begin
+                          SignalsStrs.AddObject(CC2.LName,Pointer(CC2.Dimension));
+                          S:=CC2.LName;
+                        end;
+                      With CC.PreModelingInfo do
+                        begin
+                          LinkNames[II]:=S;
+                          if CC2.Dimension>1 then //LinkNames.Count>1 then
+                            LinkNames.Objects[II]:=Pointer(JJ)
+                          else
+                            LinkNames.Objects[II]:=Pointer(-1);
+                        end
+                    end; // if
+              end; // for
+          end;
+      finally
+        Links.Free;
+      end;
+    end;
+    Procedure aFindPinSource(Pin : TContact);
+    var I : integer;
+    begin
+      For I:=0 to Pin.Dimension-1 do
+        aFindPinLineSource(Pin,I);
+    end;
+    Procedure aExtractName(Pin  :TContact);
+    var I : integer;
+    begin
+      if Pin.PreModelingInfo.LinkNames<>nil then
+        begin
+          For I:=0 to Pin.PreModelingInfo.LinkNames.Count-1 do
+            begin
+//              MoveStrs.Add('  '+Pin2.LName+
+            end;
+        end;
+    end;
+
+    Procedure aLinkContact(C : TContact);
+    var
+      Links,BIList,OutList,CBIList,COutList : TList;
+      CPI : TContactPremodeling;
+      LPI : TLinePremodeling;
+      I,J,K : integer;
+      C2 : TContact;
+      bExact : boolean;
+      iConnect : integer;
+      S      : string;
+
+      Procedure bSplitList(List : TList);
+      var
+        I : integer;
+        C : TContact;
+      begin
+        BIList.Clear; OutList.Clear;
+        CBIList.Clear; COutList.Clear;
+        For I:=0 to List.Count-1 do
+          begin
+            C:=TContactPremodeling(List.List[I]).Contact;
+            if C.IsCanSendValue then
+              if C.Owner<>nil then
+                begin
+                  if C.IsCanReciveValue then CBIList.Add(C)
+                    else COutList.Add(C);
+                end
+              else
+                  if C.IsCanReciveValue then BIList.Add(C)
+                    else OutList.Add(C);
+          end;
+      end;
+
+    begin
+      // Если ему нужен источник
+      if not C.IsCanReciveValue then exit;
+
+      Links:=C.PreModelingInfo.GetConnections;
+      try
+        K:=0;
+        For I:=Links.Count-1 downto 0 do
+          begin
+            C2:=TContact(TContactPreModeling(Links.List[I]).Contact);
+            if not C2.IsCanSendValue then
+              Links.Delete(I)
+            else
+              if C2.Owner=nil then Inc(K);
+          end;
+        if Links.Count=0 then exit;
+
+        if K=1 then
+          begin
+            For I:=Links.Count-1 downto 0 do
+              if TContact(TContactPreModeling(Links.List[I]).Contact).Owner<>nil then
+                begin
+     
+                end;
+          end;
+
+        NameStrs.AddObject(C.LName,Pointer(C.Dimension));                
+        if Links.Count=1 then
+          begin
+            CPI:=Links.List[0];
+            if C.PreModelingInfo.ExactConnection(CPI) then
+              begin
+                C2:=CPI.Contact;
+                // Если контакт корпуса на корпус схемы
+                if (C.Owner<>C2.Owner) and (C2.PremodelingInfo.LinkNames=nil) then
+                  begin
+                    if C.Owner=nil then
+                      begin
+                        if C.Owner<>nil then
+                          SignalsStrs.AddObject(C.LName,Pointer(C.Dimension));
+                        C2.LName:=C.LName;
+                        C2.Premodelinginfo.IsLinked:=True;
+                      end
+                    else
+                      begin
+                        if C2.Owner<>nil then
+                          SignalsStrs.AddObject(C2.LName,Pointer(C2.Dimension));
+                        C.LName:=C2.LName;
+                        C.Premodelinginfo.IsLinked:=True;
+                      end;
+                  end
+                else
+                  begin
+                    if C2.Owner<>nil then
+                      SignalsStrs.AddObject(C2.LName,Pointer(C2.Dimension));
+                    MoveStrs.Add('  '+C.LName+'<='+C2.LName+';');
+                  end;
+                exit;
+              end;
+          end;
+        C.PremodelingInfo.CreateLinkNames;
+        bExact:=True;
+        For I:=0 to C.Dimension-1 do
+          begin
+            if (I>0) and bExact then break;
+            LPI:=C.PremodelingInfo.Lines[I];
+            iConnect:=0;
+
+//            For J:=0 to Links.Count-1 do
+              if TContact(TContactPreModeling(Links.List[J]).FContact).MType=mtBI then
+                begin
+
+                end;
+
+            For J:=0 to Links.Count-1 do
+              begin
+                CPI:=TContactPreModeling(Links.List[J]);
+                C2:=CPI.Contact;
+                if not C2.IsCanSendValue then continue;
+                // Если полностью соеденены
+                if CPI.ExactConnection(C.PremodelingInfo) then
+                  begin
+                    MoveStrs.Add('  '+C.LName+' <= '+C2.LName+';');
+                    Inc(iConnect);
+                  end
+                else
+                  begin
+                    // Если не полностью соеденены
+                    For K:=0 to C2.Dimension-1 do
+                      if LPI.Linked[CPI.Lines[K]] then
+                        begin
+                          if C2.IsCanReciveValue then
+                            CPI.Lines[K].Delete(LPI);
+                          if C2.Owner<>nil then
+                            SignalsStrs.AddObject(C2.LName,Pointer(C2.Dimension));
+                          if C.Owner=nil then
+                            begin
+                              if C2.Dimension>1 then S:='('+IntToStr(K)+')' else S:='';
+                              S:=' <= '+C2.LName+S;
+                              if C.Dimension>1 then S:='('+IntToStr(I)+')'+S;
+                              MoveStrs.Add('  '+C.LName+S+';');
+                            end
+                          else
+                            begin
+                              C.PreModelingInfo.LinkNames[I]:=C2.LName;
+                              if C2.Dimension=1 then
+                                C.PreModelingInfo.LinkNames.Objects[I]:=Pointer(-1)
+                              else
+                                C.PreModelingInfo.LinkNames.Objects[I]:=Pointer(K);
+                            end;
+                        end;
+                    end;
+              end;
+            bExact:=(iConnect=Links.Count);
+          end;
+      finally
+        Links.Free;
+      end;
+    end;
+
+  Begin
+    For I:=0 to Scheme.CountCorpus-1 do
+      begin
+        C:=Scheme.Corpus[I];
+        For J:=0 to C.Contacts.Count-1 do
+          aLinkContact(C.Contacts.List[J]);
+      end;
+    For I:=0 to Scheme.CountContact-1 do
+      aLinkContact(Scheme.Contacts.List[I]);
+      
+    /////////////////////////////////////////////////////
+    MoveStrs.Duplicates:=dupIgnore;
+    MoveStrs.Sort;
+
+    List.Add('  -- Link devices...');
+    For I:=0 to Scheme.CountCorpus-1 do
+      Begin
+        // Get corpus
+        C:=Scheme.Corpus[I];
+        // If it absent
+        if C.VHDLAbsent then Continue;
+        // Link corpus
+        List.Add('  c'+StrToID(C.LName)+' : '+StrToID(C.MName)+' port map (');
+        if Length(C.LName)=0 then SS:='' else SS:=StrToID(C.LName)+'_';
+        Ch:=',';
+        For J:=0 to C.CountContact-1 do
+          Begin
+            // Get describe
+            CC:=C.Contact[J];
+            if CC.PreModelingInfo.LinkNames<>nil then
+              begin
+                S:=''; K:=-2; JJ:=-10; KK:=0;
+                For II:=CC.Dimension-1 downto -1 do
+                  begin
+                    if II>=0 then
+                      begin
+                        Ch:=',';
+                        SS:=CC.PreModelingInfo.LinkNames[II];
+                        KK:=Integer(CC.PreModelingInfo.LinkNames.Objects[II]);
+                        // Если это продолжение
+                        if (S=SS) and (JJ-1=KK) then begin JJ:=KK; Continue; end;
+                        // Если это начало
+                        if JJ<-1 then
+                          begin S:=SS; K:=II; JJ:=KK; Continue; end;
+                      end
+                    else
+                      if J=C.CountContact-1 then Ch:=');';
+                    // Если это конец
+                    // Если соеденён только один бит
+                    if SS='' then SS:=CC.LName;
+                    if II=K-1 then
+                      begin
+                        if JJ>=0 then S:=S+'('+IntToStr(JJ)+')';
+                        S:=' => '+S+Ch;
+                        if CC.Dimension>1 then S:='('+IntToStr(II+1)+')'+S;
+                        List.Add('     '+StrToID(CC.Name)+S);
+                      end
+                    else
+                      List.Add(Format('     %s(%d downto %d) => %s(%d downto %d)'+Ch,
+                        [StrToID(CC.Name),K,II+1,S,JJ+(K-II-1),JJ]));
+                    S:=SS; K:=II; JJ:=KK;
+                  end;
+              end
+            else
+              begin
+                if J=C.CountContact-1 then Ch:=');';
+                if not CC.PreModelingInfo.IsLInked then
+                  SignalsStrs.AddObject(CC.LName,Pointer(CC.Dimension));
+                List.Add('     '+StrToID(CC.Name)+' => '+CC.LName+Ch);
+              end;
+          End;
+      End;
+  End;
+
+Begin
+  Scheme.PrepareModeling;
+  CopyList:=nil; SignalsStrs:=nil; MoveStrs:=nil;
+  try
+    CopyList:=TStringList.Create; SignalsStrs:=TStringList.Create; MoveStrs:=TStringList.Create;
+    SignalsStrs.Duplicates:=dupIgnore;
+    SignalsStrs.Sorted:=True;
+
+    // Пронумеруем одинаковые имена (AND2LLL0 AND2LLL1 AND2LLL2)
+    aSetCorpusNames;
+    // Установим имена контактов
+    aSetContactNames;
+
+    List.Add('architecture behavior of '+StrToID(Name)+' is');
+    // Описание компонент
+    aBuildComponent;
+
+    // Настроим имена и связи
+    aCheckLinks;
+    // Описание переменных
+
+    BeginIndex:=List.Add('begin');
+
+    aBuildMap;
+    aBuildSignal;
+    List.Add(MoveStrs.Text);
+  finally
+    CopyList.Free;
+    SignalsStrs.Free;
+    MoveStrs:=nil;
+  End;
+End;
+
+Procedure   TVHDLBuilderForm.CreateSchemeDescribe2(Scheme : TScheme; Name : string; List : TStringList);
+Begin
+  List.Add('end behavior;');
+End;
+
+End.

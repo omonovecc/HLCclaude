@@ -1,0 +1,32 @@
+#------------------------------------------------------------------------------
+VERSION = BWS.01
+#------------------------------------------------------------------------------
+!ifndef ROOT
+ROOT = $(MAKEDIR)\..
+!endif
+#------------------------------------------------------------------------------
+MAKE = $(ROOT)\bin\make.exe -$(MAKEFLAGS) -f$**
+DCC = $(ROOT)\bin\dcc32.exe $**
+BRCC = $(ROOT)\bin\brcc32.exe $**
+#------------------------------------------------------------------------------
+PROJECTS = Indicators.dll BJComps.dll Port_SM.dll HLCCAD.bpl Hlccad.exe
+#------------------------------------------------------------------------------
+default: $(PROJECTS)
+#------------------------------------------------------------------------------
+
+Port_SM.dll: PROJECTS\SMPort\Port_SM.dpr
+  $(DCC)
+
+Indicators.dll: PROJECTS\Indicators\Indicators.dpr
+  $(DCC)
+
+BJComps.dll: PROJECTS\BlackJack\Components\BJComps.dpr
+  $(DCC)
+
+Hlccad.exe: Hlccad.dpr
+  $(DCC)
+
+HLCCAD.bpl: Users\HLCCAD.dpk
+  $(DCC)
+
+

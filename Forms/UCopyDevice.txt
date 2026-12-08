@@ -1,0 +1,77 @@
+object FormCopyDevice: TFormCopyDevice
+  Left = 205
+  Top = 151
+  BorderIcons = []
+  BorderStyle = bsSingle
+  Caption = 'Copy device'
+  ClientHeight = 75
+  ClientWidth = 350
+  Color = clBtnFace
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  OldCreateOrder = True
+  Position = poScreenCenter
+  Scaled = False
+  OnClose = FormClose
+  OnCreate = FormCreate
+  PixelsPerInch = 96
+  TextHeight = 16
+  object PanelButton: TPanel
+    Left = 0
+    Top = 50
+    Width = 350
+    Height = 25
+    Align = alBottom
+    BevelOuter = bvNone
+    TabOrder = 0
+    object ButtonCancel: TButton
+      Left = 143
+      Top = 3
+      Width = 65
+      Height = 21
+      Caption = 'Cancel'
+      TabOrder = 0
+      OnClick = ButtonCancelClick
+    end
+  end
+  object PanelMain: TPanel
+    Left = 0
+    Top = 0
+    Width = 350
+    Height = 50
+    Align = alClient
+    BevelOuter = bvNone
+    TabOrder = 1
+    object LabelDevice_: TLabel
+      Left = 6
+      Top = 30
+      Width = 46
+      Height = 16
+      Caption = 'Device :'
+    end
+    object LabelDevice: TLabel
+      Left = 102
+      Top = 30
+      Width = 241
+      Height = 14
+      AutoSize = False
+    end
+    object LabelProject_: TLabel
+      Left = 6
+      Top = 12
+      Width = 49
+      Height = 16
+      Caption = 'Project :'
+    end
+    object LabelProject: TLabel
+      Left = 102
+      Top = 12
+      Width = 241
+      Height = 15
+      AutoSize = False
+    end
+  end
+end

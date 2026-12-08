@@ -1,0 +1,68 @@
+object FormWindows: TFormWindows
+  Left = 232
+  Top = 142
+  Width = 296
+  Height = 230
+  ActiveControl = ListBox
+  BorderIcons = [biSystemMenu, biMaximize]
+  Caption = 'Windows'
+  Color = clBtnFace
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  OldCreateOrder = True
+  OnCreate = FormCreate
+  PixelsPerInch = 96
+  TextHeight = 13
+  object PanelButton: TPanel
+    Left = 0
+    Top = 182
+    Width = 288
+    Height = 21
+    Align = alBottom
+    BevelOuter = bvNone
+    TabOrder = 0
+    object ButtonOk: TButton
+      Left = 130
+      Top = 1
+      Width = 73
+      Height = 19
+      Caption = 'O&k'
+      Default = True
+      ModalResult = 1
+      TabOrder = 0
+    end
+    object ButtonCancel: TButton
+      Left = 210
+      Top = 1
+      Width = 73
+      Height = 19
+      Cancel = True
+      Caption = 'Cancel'
+      ModalResult = 2
+      TabOrder = 1
+    end
+  end
+  object PanelMain: TPanel
+    Left = 0
+    Top = 0
+    Width = 288
+    Height = 182
+    Align = alClient
+    BevelOuter = bvNone
+    BorderWidth = 5
+    TabOrder = 1
+    object ListBox: TListBox
+      Left = 5
+      Top = 5
+      Width = 278
+      Height = 172
+      Align = alClient
+      ItemHeight = 13
+      TabOrder = 0
+      OnDblClick = ListBoxDblClick
+    end
+  end
+end

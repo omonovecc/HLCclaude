@@ -1,0 +1,247 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<meta http-equiv="Content-Language" content="ru">
+<title>Формат файла тестов</title>
+</head>
+
+<body background="fon.jpg">
+
+<p align="center"><font COLOR="#0000ff"><b>Формат файла тестов</b></font>
+
+<p>Язык тестовых воздействий используется для
+автоматического тестирования функциональности разрабатываемых моделей устройств.
+При помощи команд языка тестов
+можно определять входные воздействия и
+проверять значения выходов и внутренних
+состояний устройтв.
+
+<p>Файл тестовых воздействий привязан к определённой схеме устройства. Имя файл
+задаётся в параметрах схемы (локальное меню на схеме, пункт "Параметры").
+
+<p>Файл тестовых воздействий содержит строки, в которых
+располагаются команды. Каждой команде соответствует модельное время активизации.
+Если время явно не определено в команде, то оно принимается равным времени активизации предыдущей команды.
+Для самой первой команды время активизации по умолчанию равно
+0.
+
+<p>Комментарием считается строка, которая начинается с символа ";".
+
+<p>Список команд языка тестов:
+<ul>
+  <li><a href="#SetValue">Установить значение</a>
+  <li><a href="#Assert">Проверить значение</a>
+  <li><a href="#Wait">Интервал времени</a>
+  <li><a href="#Stop">Остановить моделирование</a>
+  <li><a href="#Gen">Генератор значений</a>
+  <li><a href="#MemFile">Файл прошивки</a>
+</ul>
+
+<p align="left">См. также&nbsp; <A href="#Example">пример теста</a>
+<p align="left"><b>Примечания: </b>
+<p align="left">1. Параметры указанные в квадратных скобках
+правил языка могут отсутствовать.<br>2. Для первой команды рекомендуется явно
+устанавливать систему счисления значения. Это значение действует на все следующие за ней
+команды до явного переопределения.
+<hr>
+<p align="center"><U><a name="SetValue">Установить значение</a></U></p>
+<p><A href="#ItemName"> ItemName</A> = <A href="#ValueStr">ValueStr</A> [<A href="#Time">Time</A>]</p>
+<p>В качестве <a name="ItemName"><b>ItemName</b></a> можно указать имя контакта
+схемы или корпуса: "In1" или "Package1.In1". Можно устанавливать значения
+переменных моделей (память, регистры, биты или флаги): "Package1.R1". Если
+устройство содержит совпадающие имена (например, имя регистра и имя контакта),
+то перед именем <b>ItemName</b> можно дополнительно указать тип
+элемента в квадратных скобках <b>pin</b>, <b>mem</b> или
+<b>reg</b> (например: [<b>pin</b>] In1=10,2]).</p>
+
+<p>Значения <a name="ValueStr"><b>ValueStr</b></a> могут
+содержать текстовую строку со значением,
+где дополнительно, после запятой можно
+указать систему счисления значения.
+Указанная система счисления действует на
+все остальные значения в командах до
+следующего изменения.</p>
+
+<p>Параметр <a name="Time"><b>Time</b></a> задаёт время
+активизации команды. Допустимы два варианта:</p>
+
+<p><b>AT </b>TimeValue - в указанный момент времени<br>
+или<b><br>AFTER</b> TimeValue - после последней выполненной
+команды и спустя указанный интервал
+времени</p>
+
+<p><b>TimeValue</b> представляет собой время в
+пикосекундах. Дополнительно можно изменить масштаб времени указав дополнительно
+тип: <b>sec</b>, <b>ms</b>, <b>us</b>,
+<b>ns</b> или <b>ps</b>.</p>
+
+<p>Сохранился альтернативный способ
+установки значений, для поддержки старого
+формата языка тестов:&nbsp;</p>
+
+<p><b>SET</b> <A href="#ValueStr">ValueStr</A> <b>ON</b> <A href="#ItemName">ItemName</A>
+<b>AT</b> <A href="#Time">Time</A></p>
+
+<hr>
+<p align="center"><a name="Assert">Проверить значение</a></p>
+
+<p align="left"><b>ASSERT</b> <A href="#ItemName"> ItemName</A> LogicOper <A href="#ValueStr"> ValueStr</A>
+[<A href="#Time">Time</A>] [<b>REPORT</b> String] [<b>SEVERITY</b> <A href="#MessageType"> MessageType</A>]</p>
+
+<p align="left">Если условие не выполняется генерируется
+сообщение с типом <b>SEVERITY</b> и текстом <b>REPORT</b>.
+Тип сообщения может принимать следующие значения: <b>Warning</b>,
+<b>Message</b>, <b>Fatal</b>, <b>Error</b>.</p>
+
+<p align="left">LogicOper:</p>
+
+<table border="1" width="25%">
+  <tr>
+    <td width="25%" align="middle">=</td>
+    <td width="75%">Равно</td>
+  </tr>
+  <tr>
+    <td width="25%" align="middle">/=</td>
+    <td width="75%">Не равно</td>
+  </tr>
+  <tr>
+    <td width="25%" align="middle">&gt;</td>
+    <td width="75%">Больше</td>
+  </tr>
+  <tr>
+    <td width="25%" align="middle">&gt;=</td>
+    <td width="75%">Больше или равно</td>
+  </tr>
+  <tr>
+    <td width="25%" align="middle">&lt;</td>
+    <td width="75%">Меньше</td>
+  </tr>
+  <tr>
+    <td width="25%" align="middle">&lt;=</td>
+    <td width="75%">Меньше или равно</td>
+  </tr>
+</table>
+<p>Сохранён альтернативный способ проверки значений для поддержки старого формата:</p>
+
+<p><b>DIFF</b> <A href="#ValueStr">ValueStr</A> <b>ON</b> <A href="#ItemName">ItemName</A>
+<b>AT</b> <A href="#Time">Time</A></p>
+
+<p>Реаизует проверку значений на контактах в определённый момент времени.</p>
+<hr>
+<p align="center">Изменение<a name="Wait"> времени</a></p>
+
+<p><b>WAIT</b> <A href="#Time">Time</A> - установить время
+активизации в указанный момент времени<br>
+или<br>
+<b>WAIT</b> <b>FOR</b> <A href="#Time">Time</A> - изменить время
+активизации на указанный интервал времени</p>
+
+<hr>
+<p align="center"><a name="Stop">Остановить моделирование</a></p>
+
+<p><b>STOP_</b> <A href="#Time">Time</A> - остановить
+моделирование в указанный момент времени<br>
+или<br>
+<b>STOP_</b> <b>FOR</b> <A href="#Time">Time</A> - остановить
+моделирование после указанного интервала
+времени</p>
+
+<hr>
+<p align="center"><a name="Gen">Генератор значений</a></p>
+
+<p><b>GENERATOR_</b> ItemName&nbsp; GenParams <b>END</b></p>
+
+<p>Ключевое слово <b>GENERATOR_</b> можно заменить
+словом <b>GEN_</b>.</p>
+
+<p>В качестве GenParams можно указать параметры
+генератора. Каждый параметр разделяется
+запятой.</p>
+
+<table border="1" width="100%">
+  <tr>
+    <td width="50%"><b>COUNT_</b> <A href="#Value">Value</A></td>
+    <td width="50%">количество событий для
+      генерации</td>
+  </tr>
+  <tr>
+    <td width="50%">[<b>FROM_</b> <A href="#Time">Time</A>] <b>TO</b> Time</td>
+    <td width="50%">интервал активизации</td>
+  </tr>
+  <tr>
+    <td width="50%">[<b>FROM_</b> Time] <b>RANGE</b> Time</td>
+    <td width="50%">интервал активизации</td>
+  </tr>
+  <tr>
+    <td width="50%"><b>DELAY_</b> ( Time, Time, ... )</td>
+    <td width="50%">величины пауз между значениями&nbsp;&nbsp;</td>
+  </tr>
+  <tr>
+    <td width="50%"><b>INTERVAL_</b> Time</td>
+    <td width="50%">величина паузы между значениями</td>
+  </tr>
+  <tr>
+    <td width="50%"><b>FREQUENCY_</b> Herz</td>
+    <td width="50%">частота появления значений (Hz, KHz,
+      MHz, THz)</td>
+  </tr>
+  <tr>
+    <td width="50%"><b>FREQ_</b> Herz</td>
+    <td width="50%">частота появления значений (Hz, KHz,
+      MHz, THz)</td>
+  </tr>
+  <tr>
+    <td width="50%"><b>DATA_</b> (ValueStr2[:System], ValueStr2, ... )&nbsp;</td>
+    <td width="50%">значения (system - система счисления)</td>
+  </tr>
+  <tr>
+    <td width="50%"><b>FILE_</b> FileName</td>
+    <td width="50%">имя файла со значениями</td>
+  </tr>
+  <tr>
+    <td width="50%"><b>PHASE_</b> Time</td>
+    <td width="50%">задержка перед первым значением</td>
+  </tr>
+</table>
+<p>Если не указаны значения, то величина
+значения будет инкрементироваться начиная
+с нулевого значения.</p>
+
+<p>Интервал генерации по умолчанию равен 1 ps.</p>
+
+<hr>
+<p align="center"><a name="MemFile">Файл прошивки</a></p>
+
+<p>Загрузить содержимое дампа памяти из <A href="Format%20memory.htm">файла
+прошивки</A>:</p>
+
+<p><b>SETMEM </b> FileName <b>ON</b> <A href="#ItemName"> ItemName</A> [<A href="#Time">Time</A>]&nbsp;<br>
+или<b><br>
+LOAD </b> FileName <b>ON</b> ItemName [Time]</p>
+
+<p>Проверить содержимое дампа памяти и
+содержимое <A href="Format%20memory.htm">файла прошивки</A>:</p>
+
+<p><b>DIFFMEM </b> FileName <b>ON</b> ItemName [Time]</p>
+
+<hr>
+<p align="center"><a name="Example">Пример теста</a></p>
+<p>; Установить тактовый генератор<br>
+<b>Gen_</b> InClk, <b>freq_</b> 10 MHz <b>end<br>
+<br>
+</b>; Установить 6 на контакт In1 в 1 ps<b><br>
+</b>In1=6,10 <b>at</b> 1 ps<br>
+<br>
+; Установить 8 на контакт In2 в 1 ps<b><br>
+</b>In3=8<br>
+<br>
+; Установить 2 на контакт In1 в 10001 ps<br>
+In1=2 <b>after</b> 10 ns<br>
+<b><br>
+</b>; Проверить значение на контакте<b><br>
+assert</b> Out1=10101,2 <b>at</b> 10 ms <b>report</b> "Неправильный
+результат" <b>severity</b> ERROR</p>
+
+</body>
+</html>

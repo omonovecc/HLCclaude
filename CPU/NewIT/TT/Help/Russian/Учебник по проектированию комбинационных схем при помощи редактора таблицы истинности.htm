@@ -1,0 +1,273 @@
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=windows-1251">
+<meta name=ProgId content=Word.Document>
+<meta name=Generator content="Microsoft Word 10">
+<meta name=Originator content="Microsoft Word 10">
+<link rel=File-List
+href="3.files/filelist.xml">
+<link rel=Edit-Time-Data
+href="3.files/editdata.mso">
+<!--[if !mso]>
+<style>
+v\:* {behavior:url(#default#VML);}
+o\:* {behavior:url(#default#VML);}
+w\:* {behavior:url(#default#VML);}
+.shape {behavior:url(#default#VML);}
+</style>
+<![endif]-->
+<title>Учебник по проектированию комбинационных схем при помощи редактора
+таблицы истинности</title>
+<!--[if gte mso 9]><xml>
+ <o:DocumentProperties>
+  <o:Author>Pavel Suhoruchenko</o:Author>
+  <o:Template>Normal</o:Template>
+  <o:LastAuthor>Pavel Suhoruchenko</o:LastAuthor>
+  <o:Revision>3</o:Revision>
+  <o:TotalTime>111</o:TotalTime>
+  <o:Created>2002-10-09T06:45:00Z</o:Created>
+  <o:LastSaved>2002-10-10T15:38:00Z</o:LastSaved>
+  <o:Pages>1</o:Pages>
+  <o:Words>280</o:Words>
+  <o:Characters>1596</o:Characters>
+  <o:Company>GSU</o:Company>
+  <o:Lines>13</o:Lines>
+  <o:Paragraphs>3</o:Paragraphs>
+  <o:CharactersWithSpaces>1873</o:CharactersWithSpaces>
+  <o:Version>10.2625</o:Version>
+ </o:DocumentProperties>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:SpellingState>Clean</w:SpellingState>
+  <w:GrammarState>Clean</w:GrammarState>
+  <w:DisplayHorizontalDrawingGridEvery>0</w:DisplayHorizontalDrawingGridEvery>
+  <w:DisplayVerticalDrawingGridEvery>0</w:DisplayVerticalDrawingGridEvery>
+  <w:UseMarginsForDrawingGridOrigin/>
+  <w:Compatibility>
+   <w:FootnoteLayoutLikeWW8/>
+   <w:ShapeLayoutLikeWW8/>
+   <w:AlignTablesRowByRow/>
+   <w:ForgetLastTabAlignment/>
+   <w:LayoutRawTableWidth/>
+   <w:LayoutTableRowsApart/>
+   <w:UseWord97LineBreakingRules/>
+  </w:Compatibility>
+  <w:BrowserLevel>MicrosoftInternetExplorer4</w:BrowserLevel>
+ </w:WordDocument>
+</xml><![endif]-->
+<style>
+<!--
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{mso-style-parent:"";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+span.SpellE
+	{mso-style-name:"";
+	mso-spl-e:yes;}
+span.GramE
+	{mso-style-name:"";
+	mso-gram-e:yes;}
+@page Section1
+	{size:595.3pt 841.9pt;
+	margin:72.0pt 90.0pt 72.0pt 90.0pt;
+	mso-header-margin:36.0pt;
+	mso-footer-margin:36.0pt;
+	mso-paper-source:0;}
+div.Section1
+	{page:Section1;}
+-->
+</style>
+<!--[if gte mso 10]>
+<style>
+ /* Style Definitions */
+ table.MsoNormalTable
+	{mso-style-name:"Обычная таблица";
+	mso-tstyle-rowband-size:0;
+	mso-tstyle-colband-size:0;
+	mso-style-noshow:yes;
+	mso-style-parent:"";
+	mso-padding-alt:0cm 5.4pt 0cm 5.4pt;
+	mso-para-margin:0cm;
+	mso-para-margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Times New Roman";}
+</style>
+<![endif]--><!--[if gte mso 9]><xml>
+ <o:shapedefaults v:ext="edit" spidmax="2050"/>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <o:shapelayout v:ext="edit">
+  <o:idmap v:ext="edit" data="1"/>
+ </o:shapelayout></xml><![endif]-->
+</head>
+
+<body lang=RU style='tab-interval:36.0pt'>
+
+<div class=Section1>
+
+<p class=MsoNormal align=center style='text-align:center'><b style='mso-bidi-font-weight:
+normal'><span style='font-size:12.0pt'>Учебник по проектированию комбинационных
+схем при помощи редактора таблицы истинности.<o:p></o:p></span></b></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b style='mso-bidi-font-weight:
+normal'><span style='font-size:12.0pt'><o:p>&nbsp;</o:p></span></b></p>
+
+<p class=MsoNormal><span style='font-size:12.0pt'>Предполагается, что Вы уже
+умеете проектировать и моделировать устройства в среде </span><span lang=EN-US
+style='font-size:12.0pt;mso-ansi-language:EN-US'>HLCCAD</span><span
+style='font-size:12.0pt'>(</span><span lang=EN-US style='font-size:12.0pt;
+mso-ansi-language:EN-US'>IESSD</span><span style='font-size:12.0pt'>-2000).<o:p></o:p></span></p>
+
+<p class=MsoNormal><span style='font-size:12.0pt'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal><span style='font-size:12.0pt'>Рассмотрим на примере.<o:p></o:p></span></p>
+
+<p class=MsoNormal><span style='font-size:12.0pt'>Наша цель - создать инкремент
+(увеличивает число, поступившее на входы, на единицу) с тремя входами и
+выходами.<o:p></o:p></span></p>
+
+<p class=MsoNormal><span style='font-size:12.0pt'>В инспекторе проектов
+откройте новый проект (</span><span class=SpellE><span lang=EN-US
+style='font-size:12.0pt;mso-ansi-language:EN-US'>IncrementTest</span></span><span
+style='font-size:12.0pt'>.</span><span class=SpellE><span lang=EN-US
+style='font-size:12.0pt;mso-ansi-language:EN-US'>prd</span></span><span
+style='font-size:12.0pt'>). Вызовите над проектом всплывающее меню и выберете
+пункт «Новое устройство». Введите имя, к <span class=GramE>примеру</span> </span><span
+lang=EN-US style='font-size:12.0pt;mso-ansi-language:EN-US'>Test</span><span
+style='font-size:12.0pt'>. Откройте редактор устройства для устройства </span><span
+lang=EN-US style='font-size:12.0pt;mso-ansi-language:EN-US'>Test</span><span
+style='font-size:12.0pt'>. На корпусе создайте три выходных контакта, как это
+показано ниже.<o:p></o:p></span></p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt'><!--[if gte vml 1]><v:shapetype id="_x0000_t75"
+ coordsize="21600,21600" o:spt="75" o:preferrelative="t" path="m@4@5l@4@11@9@11@9@5xe"
+ filled="f" stroked="f">
+ <v:stroke joinstyle="miter"/>
+ <v:formulas>
+  <v:f eqn="if lineDrawn pixelLineWidth 0"/>
+  <v:f eqn="sum @0 1 0"/>
+  <v:f eqn="sum 0 0 @1"/>
+  <v:f eqn="prod @2 1 2"/>
+  <v:f eqn="prod @3 21600 pixelWidth"/>
+  <v:f eqn="prod @3 21600 pixelHeight"/>
+  <v:f eqn="sum @0 0 1"/>
+  <v:f eqn="prod @6 1 2"/>
+  <v:f eqn="prod @7 21600 pixelWidth"/>
+  <v:f eqn="sum @8 21600 0"/>
+  <v:f eqn="prod @7 21600 pixelHeight"/>
+  <v:f eqn="sum @10 21600 0"/>
+ </v:formulas>
+ <v:path o:extrusionok="f" gradientshapeok="t" o:connecttype="rect"/>
+ <o:lock v:ext="edit" aspectratio="t"/>
+</v:shapetype><v:shape id="_x0000_i1025" type="#_x0000_t75" style='width:98.25pt;
+ height:69pt'>
+ <v:imagedata src="3.files/image001.gif"
+  o:title="Test"/>
+</v:shape><![endif]--><![if !vml]><img width=131 height=92
+src="3.files/image001.gif"
+v:shapes="_x0000_i1025"><![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal><span style='font-size:12.0pt'>Сохраните корпус. Нажмите
+кнопку «Контакты во входы». Добавьте на схему три устройства </span><span
+class=SpellE><span lang=EN-US style='font-size:12.0pt;mso-ansi-language:EN-US'>gen</span></span><span
+lang=EN-US style='font-size:12.0pt'> </span><span style='font-size:12.0pt'>из
+подключенного стандартного проекта </span><span lang=EN-US style='font-size:
+12.0pt;mso-ansi-language:EN-US'>Standard</span><span lang=EN-US
+style='font-size:12.0pt'> </span><span lang=EN-US style='font-size:12.0pt;
+mso-ansi-language:EN-US'>devices</span><span style='font-size:12.0pt'>. Над
+каждым из устройств </span><span class=SpellE><span lang=EN-US
+style='font-size:12.0pt;mso-ansi-language:EN-US'>gen</span></span><span
+lang=EN-US style='font-size:12.0pt'> </span><span style='font-size:12.0pt'>вызовите
+всплывающее меню. Выберете пункт «Дополнительно<span class=GramE>»-</span>«Параметры»
+и установите поле «</span><span lang=EN-US style='font-size:12.0pt;mso-ansi-language:
+EN-US'>Start</span><span lang=EN-US style='font-size:12.0pt'> </span><span
+lang=EN-US style='font-size:12.0pt;mso-ansi-language:EN-US'>value</span><span
+style='font-size:12.0pt'>» в произвольное значение. Вызовете на пустом месте на
+схеме всплывающее меню. Выберете пункт «Новый </span><span lang=EN-US
+style='font-size:12.0pt;mso-ansi-language:EN-US'>Black</span><span lang=EN-US
+style='font-size:12.0pt'> </span><span lang=EN-US style='font-size:12.0pt;
+mso-ansi-language:EN-US'>Box</span><span style='font-size:12.0pt'>»-«</span><span
+lang=EN-US style='font-size:12.0pt;mso-ansi-language:EN-US'>True</span><span
+lang=EN-US style='font-size:12.0pt'> </span><span lang=EN-US style='font-size:
+12.0pt;mso-ansi-language:EN-US'>Table</span><span style='font-size:12.0pt'>».
+Откроется редактор таблицы истинности для нового устройства. В поле
+редактирования вызовете всплывающее меню. В нем выберете пункт меню «Добавить
+контакт». Таким способом добавьте входные контакты с именами </span><span
+lang=EN-US style='font-size:12.0pt;mso-ansi-language:EN-US'>x</span><span
+style='font-size:12.0pt'>1, </span><span lang=EN-US style='font-size:12.0pt;
+mso-ansi-language:EN-US'>x</span><span style='font-size:12.0pt'>2, </span><span
+lang=EN-US style='font-size:12.0pt;mso-ansi-language:EN-US'>x</span><span
+style='font-size:12.0pt'>3 и выходные контакты с именами </span><span
+lang=EN-US style='font-size:12.0pt;mso-ansi-language:EN-US'>y</span><span
+style='font-size:12.0pt'>1, </span><span lang=EN-US style='font-size:12.0pt;
+mso-ansi-language:EN-US'>y</span><span style='font-size:12.0pt'>2, </span><span
+lang=EN-US style='font-size:12.0pt;mso-ansi-language:EN-US'>y</span><span
+style='font-size:12.0pt'>3. При необходимости поставьте контакты в порядке
+следования, перетягивая соответствующие столбцы. Вызывая пун<span class=GramE>кт
+вспл</span>ывающего меню «Заполнить ячейки» над полем </span><span lang=EN-US
+style='font-size:12.0pt;mso-ansi-language:EN-US'>A</span><span
+style='font-size:12.0pt'>0 заполните по счету с нуля первые восемь строк
+таблицы истинности как показано ниже.<o:p></o:p></span></p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt'><!--[if gte vml 1]><v:shape id="_x0000_i1026" type="#_x0000_t75"
+ style='width:405pt;height:249pt'>
+ <v:imagedata src="3.files/image002.gif"
+  o:title="FillIn"/>
+</v:shape><![endif]--><![if !vml]><img width=540 height=332
+src="3.files/image002.gif"
+v:shapes="_x0000_i1026"><![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal><span style='font-size:12.0pt'>Аналогичные операции
+проделайте и с выходными контактами. В итоге Вы должны получить таблицу
+истинности следующего вида:<o:p></o:p></span></p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt'><!--[if gte vml 1]><v:shape id="_x0000_i1027" type="#_x0000_t75"
+ style='width:405.75pt;height:259.5pt'>
+ <v:imagedata src="3.files/image003.gif"
+  o:title="IncrementTable"/>
+</v:shape><![endif]--><![if !vml]><img width=541 height=346
+src="3.files/image003.gif"
+v:shapes="_x0000_i1027"><![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal><span style='font-size:12.0pt'>Не забудьте сохранить таблицу
+в файл (</span><span class=SpellE><span lang=EN-US style='font-size:12.0pt;
+mso-ansi-language:EN-US'>IncrementTable</span></span><span style='font-size:
+12.0pt'>.</span><span class=SpellE><span lang=EN-US style='font-size:12.0pt;
+mso-ansi-language:EN-US'>dat</span></span><span style='font-size:12.0pt'>). <o:p></o:p></span></p>
+
+<p class=MsoNormal><span style='font-size:12.0pt'>Теперь на схеме появится еще
+одно устройство. Соедините контакты как это показано ниже.<o:p></o:p></span></p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt'><!--[if gte vml 1]><v:shape id="_x0000_i1028" type="#_x0000_t75"
+ style='width:203.25pt;height:65.25pt'>
+ <v:imagedata src="3.files/image004.gif"
+  o:title="TestSceme"/>
+</v:shape><![endif]--><![if !vml]><img width=271 height=87
+src="3.files/image004.gif"
+v:shapes="_x0000_i1028"><![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal><span style='font-size:12.0pt'>Выполняя моделирование данной
+схемы можно проследить, как ведет себя инкремент.<o:p></o:p></span></p>
+
+<p class=MsoNormal><span style='font-size:12.0pt'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal><span style='font-size:12.0pt'><o:p>&nbsp;</o:p></span></p>
+
+</div>
+
+</body>
+
+</html>

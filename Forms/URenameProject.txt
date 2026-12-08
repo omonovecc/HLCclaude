@@ -1,0 +1,93 @@
+object RenameProjectForm: TRenameProjectForm
+  Left = 316
+  Top = 162
+  HelpContext = 1
+  BorderStyle = bsDialog
+  Caption = 'Rename project'
+  ClientHeight = 158
+  ClientWidth = 420
+  Color = clBtnFace
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  HelpFile = 'Windows\RenameProject.htm'
+  OldCreateOrder = True
+  Position = poScreenCenter
+  Scaled = False
+  OnCreate = FormCreate
+  PixelsPerInch = 96
+  TextHeight = 16
+  object LabelCurrent: TLabel
+    Left = 8
+    Top = 10
+    Width = 84
+    Height = 16
+    Caption = 'Current name:'
+  end
+  object LabelNew: TLabel
+    Left = 8
+    Top = 33
+    Width = 66
+    Height = 16
+    Caption = 'New name:'
+  end
+  object EditCurrent: TEdit
+    Left = 112
+    Top = 8
+    Width = 298
+    Height = 21
+    Anchors = [akLeft, akTop, akRight]
+    AutoSize = False
+    TabOrder = 0
+    OnDblClick = EditCurrentDblClick
+  end
+  object EditNew: TEdit
+    Left = 112
+    Top = 32
+    Width = 298
+    Height = 21
+    Anchors = [akLeft, akTop, akRight]
+    AutoSize = False
+    TabOrder = 1
+    OnDblClick = EditCurrentDblClick
+  end
+  object ButtonCancel: TButton
+    Left = 328
+    Top = 56
+    Width = 82
+    Height = 21
+    Anchors = [akTop, akRight]
+    Cancel = True
+    Caption = 'Cancel'
+    ModalResult = 2
+    TabOrder = 3
+  end
+  object ButtonOk: TButton
+    Left = 240
+    Top = 56
+    Width = 82
+    Height = 21
+    Anchors = [akTop, akRight]
+    Caption = 'O&k'
+    Default = True
+    ModalResult = 1
+    TabOrder = 2
+  end
+  object Comments: TStaticText
+    Left = 0
+    Top = 80
+    Width = 420
+    Height = 78
+    Align = alBottom
+    AutoSize = False
+    BorderStyle = sbsSunken
+    Caption = 
+      'Исходным можно указать только имя файла с расширением. Помимо ко' +
+      'пирования будет производиться замена ссылок в подключенных проек' +
+      'тах. Эту операцию можно производить и без самого файла. В этом с' +
+      'лучае будут скорректированы только ссылки.'
+    TabOrder = 4
+  end
+end

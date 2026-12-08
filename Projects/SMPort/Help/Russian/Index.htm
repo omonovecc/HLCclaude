@@ -1,0 +1,107 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<meta http-equiv="Content-Language" content="ru">
+<title>SMPort</title>
+</head>
+
+<body background="fon.jpg">
+
+<p align="center"><b><u><font color="#0000FF">Модель
+параллельного порта</font></u></b></p>
+<p>  Управление работой портом происходит от
+внешней программы. Перед началом
+моделирования необходимо предварительно
+настроить параметры порта:</p>
+<ul>
+  <li>Enabled - разрешение работы порта&nbsp; (True)</li>
+  <li>Name - имя порта (Port1)</li>
+  <li>Application - имя приложения управляющего
+    портом (PortControl.exe)</li>
+  <li>App start dir - каталог приложения</li>
+  <li>App priority - приоритет выполнения (Normal)</li>
+  <li>App show mode - режим запуска приложения (Minimized)</li>
+  <li>Execute app time - время запуска приложения (On
+    create)</li>
+  <li>Wait for app done - ожидание окончания работы
+    приложения (No)</li>
+  <li>Kill app on destroy - удаление приложения при
+    выключении режима моделирования (Yes)</li>
+</ul>
+<p>Перед началом моделирования модель порта
+запустит приложение Application и будет пытаться
+связаться с ним, используя ключевое имя Name.</p>
+<p>Управляющая программа может быть создана
+на любом языке программирования,
+позволяющим построить динамическую
+библиотеку (DLL) и осуществлять вызов WinAPI
+функций.&nbsp;</p>
+<p>Программа может установить связь с
+моделью порта вызвав метод <u>InitPort</u> и
+передав в качестве параметра ключевое имя
+Name. После установления связи с моделью,
+приложение может управлять процессом
+моделирования используя 4 метода:</p>
+<ul>
+  <li>procedure outp (Addr : word; Value:byte); - выдать значение
+    Value на порт Addr</li>
+  <li>
+function  inp (Addr : word): byte; - взять значение с порта
+    Addr&nbsp;</li>
+  <li>
+procedure delay(MicroSeconds : longint); - промоделировать
+    MicroSeconds микросекунд</li>
+  <li>procedure Disable; - продолжить моделирование
+    без участия управляющей программы</li>
+</ul>
+<p>В качестве параметра Addr нужно
+использовать следующие величины:
+</p>
+<p>
+  rPD - порт данных<br>
+  rPS - порта статуса<br>
+  rPC - порт управления
+</p>
+<p>После выполнения команд inp и outp происходит
+моделирование длительностью StdDelay (значение
+величины которой можно изменить).
+</p>
+<p>Все значения задержек умножаются на коэффициент
+TimeScale.
+</p>
+<p><b>Пример управляющей программы:</b></p>
+<p><font face="Courier New">{$APPTYPE CONSOLE}<br>
+program Test;<br>
+uses<br>
+&nbsp; sysutils,<br>
+&nbsp; Port_SMDef in '..\Units\Port_SMDef.pas',<br>
+&nbsp; IPCThrd in '..\Units\Ipcthrd.pas';<br>
+<br>
+const&nbsp;<br>
+</font>&nbsp; <font face="Courier New">len = 100000;<br>
+var<br>
+&nbsp;  i     : integer;<br>
+&nbsp;  t1,t2 : TDateTime;<br>
+<br>
+begin<br>
+&nbsp; if not InitPort then<br>
+&nbsp;&nbsp;&nbsp;    begin<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; writeln('Could not init port...');<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; readln;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; halt;<br>
+&nbsp;&nbsp;&nbsp; end;<br>
+&nbsp; writeln('Init');<br>
+<br>
+&nbsp; outp(rPC, $AB);<br>
+&nbsp; outp(rPD, $BC);<br>
+&nbsp; inp(rPD);<br>
+<br>
+&nbsp; ClosePort;<br>
+&nbsp; writeln('Close');<br>
+&nbsp; readln;<br>
+end.</font></p>
+
+</body>
+
+</html>

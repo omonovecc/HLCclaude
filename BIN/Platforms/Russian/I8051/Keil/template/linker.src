@@ -1,0 +1,12 @@
+Describe = Объектный модуль для I8051
+Masks = *.obj
+Script = 
+Translator = $Filter("$ExeRelative(..\translators-support\keil-8051\msg.exe) --keil", "$ExeRelative(..\translators-support\keil-8051\keil-link.bat) $GetShortPath($ExeRelative(..\translators-support\keil-8051)) $SaveToFile(keil_link.cfg, $AbsObjectFiles(,$CR) $CR TO "$RemoveQuotesIfNeed($AbsTargetName)" $CR PRINT("$RemoveQuotesIfNeed($AbsTargetName).m51") IXREF $CR RAMSIZE(256) $CR NOOVERLAY $CR CODE( 0X0000-0X4FFF ) $CR XDATA( 0X7000-0X7FFF ) $CR) $AbsTargetName $RelTargetFileName")
+ExecuteDir = project
+Path = 
+OutputExt = esi
+BeforeDelFiles = 
+AfterDelFiles = 
+Intermediate =
+HelpIndex = 
+Icon = 

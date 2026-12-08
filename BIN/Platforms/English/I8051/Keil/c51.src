@@ -1,0 +1,12 @@
+Describe = C source text for I8051
+Masks = *.c, *.h
+Script = Scripts\C.ccs
+Translator = $Filter("$ExeRelative(..\translators-support\keil-8051\msg.exe) --keil", "C:\Program Files\dd\Keil\c51v614\c51\BIN\c51.exe" $RelSourceFileName LARGE OPTIMIZE (9,SIZE) NOINTPROMOTE NOAREGS DEBUG OBJECTEXTEND CODE SYMBOLS PRINT($RelSourceName.lst) PAGEWIDTH (128) PAGELENGTH (128) PREPRINT($RelSourceName.i))
+ExecuteDir = project
+Path = 
+OutputExt = obj
+BeforeDelFiles = 
+AfterDelFiles = 
+Intermediate =
+HelpIndex = 
+Icon = Icons\C.ico, Icons\H.ico

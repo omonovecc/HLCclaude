@@ -1,0 +1,13 @@
+architecture beh of $V(DeviceName) is
+begin
+  process( $L{Data,CIn,Clk,ClkEna,Load,Async} )
+  constant cstPLValue : std_logic_vector($V{Dim} downto 0) = $V{Preload};
+  variable varValue   : std_logic_vector($V{Dim} downto 0);
+  begin
+    $D{Async:if $B{Async} then varValue:=cstPLValue;
+    els}$D{Load:if $B{Load} then varValue:=Data;
+    els}if $B{ClkEna}$D{ClkEna,Clk: and }$B{Clk} then
+      varValue:=varVariable $V{Oper} $V{Data};
+    end if;
+  end;
+end;

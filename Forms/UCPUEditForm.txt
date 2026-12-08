@@ -1,0 +1,113 @@
+object FormCPUEdit: TFormCPUEdit
+  Left = 256
+  Top = 233
+  HelpContext = 1
+  BorderStyle = bsDialog
+  Caption = 'CPU'
+  ClientHeight = 108
+  ClientWidth = 397
+  Color = clBtnFace
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  HelpFile = 'Windows\SAD.htm'
+  OldCreateOrder = True
+  Position = poScreenCenter
+  Scaled = False
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnHelp = FormHelp
+  PixelsPerInch = 120
+  TextHeight = 13
+  object LabelCaption: TLabel
+    Left = 4
+    Top = 8
+    Width = 81
+    Height = 16
+    AutoSize = False
+    Caption = '&Caption'
+    FocusControl = EditCaption
+  end
+  object LabelAsmFile: TLabel
+    Left = 4
+    Top = 36
+    Width = 81
+    Height = 16
+    AutoSize = False
+    Caption = 'ASM'
+  end
+  object LabelModel: TLabel
+    Left = 4
+    Top = 60
+    Width = 107
+    Height = 16
+    AutoSize = False
+    Caption = 'Black box model'
+  end
+  object EditCaption: TEdit
+    Left = 116
+    Top = 8
+    Width = 145
+    Height = 20
+    AutoSize = False
+    TabOrder = 0
+  end
+  object ButtonOk: TButton
+    Left = 240
+    Top = 84
+    Width = 73
+    Height = 21
+    Caption = 'Ok'
+    Default = True
+    ModalResult = 1
+    TabOrder = 5
+  end
+  object ButtonCancel: TButton
+    Left = 320
+    Top = 84
+    Width = 73
+    Height = 21
+    Cancel = True
+    Caption = 'Cancel'
+    ModalResult = 2
+    TabOrder = 6
+  end
+  object EditAsmProc: TEdit
+    Left = 264
+    Top = 32
+    Width = 129
+    Height = 20
+    AutoSize = False
+    TabOrder = 2
+  end
+  object EditBlackBoxDLLName: TEdit
+    Left = 264
+    Top = 56
+    Width = 129
+    Height = 20
+    AutoSize = False
+    TabOrder = 4
+  end
+  object EditAsmFile: TEditFileName
+    Left = 116
+    Top = 32
+    Width = 145
+    Height = 21
+    BorderStyle = bsSingle
+    Enabled = True
+    OnAfterButtonClick = EditDASMFileChange
+    TabOrder = 1
+  end
+  object EditBlackBoxModelDLL: TEditFileName
+    Left = 116
+    Top = 56
+    Width = 145
+    Height = 21
+    BorderStyle = bsSingle
+    Enabled = True
+    OnAfterButtonClick = EditDASMFileChange
+    TabOrder = 3
+  end
+end

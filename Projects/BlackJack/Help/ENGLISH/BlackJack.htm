@@ -1,0 +1,321 @@
+<html>
+
+<head>
+<title>Black Jack</title>
+</head>
+
+<body background="fon.jpg">
+
+<p align="center"><font color="#408080"><big><strong>Black Jack</strong></big></font></p>
+
+<p align="center"><strong>Game description</strong></p>
+
+<p>Purpose of card play BlackJack - to take a greater amount of spectacles. Before the
+beginning of distribution of cards a player does a shutter coming from that spectacles,
+which he has. Hereinafter he is given two cards. Each card has its weight: 
+
+<ul>
+  <li>2..10 - nominal value</li>
+  <li>knave - 2</li>
+  <li>queen - 3 </li>
+  <li>king - 4</li>
+  <li>ace - 11, but one of the aces possible to equal 1</li>
+</ul>
+
+<p>Play it is necessary to take an amount of cards, weight which more than beside the
+croupier, but not more than 21. Under the equal amount of spectacles, but smaller than 22,
+croupier wins.</p>
+
+<p>In the event of the advantage of player an amount of spectacles increases on the size
+of rate, in the event of the advantage a croupier decreases. At the loss both - stays
+unchangeable.</p>
+
+<p>Each strolled in the automaton a coin enlarges an amount of spectacles of player on 10.</p>
+
+<p align="center"><strong>Description of working the devices of automaton <a
+name="BlackJack">BlackJack</a></strong></p>
+
+<p align="center"><strong>Main scheme</strong></p>
+
+<p align="left">Scheme consists of 4 devices:</p>
+
+<ul>
+  <li>video display <a href="#BJViewer">BJViewer</a> </li>
+  <li>synthesized operating block <a href="#BJMain">BJMain</a> </li>
+  <li>generator pseudorandom numbers </li>
+  <li>pulser </li>
+</ul>
+
+<p align="center"><a name="BJMain"><strong>BJMain</strong></a></p>
+
+<p>Device consists of 6 blocks: 
+
+<ul>
+  <li><a href="#BJControl">BJControl</a> - controls move of play: exchange cards, distribution
+    of cards, stop of play</li>
+  <li><a href="#BJCards">BJCards</a> - keeps information on cards(sequences) cards, can
+    exchange cards and give them</li>
+  <li><a href="#BJBank">BJBank</a> - keeps amount of spectacles taken by player and size of
+    rate</li>
+  <li><a href="#BJSummer">BJSummer</a> - defines optimum weight cards taken by player</li>
+  <li><a href="#BJComputer">BJComputer</a> - defines optimum weight taken croupier of cards
+    and comes to a conclusion on most further move</li>
+  <li><a href="#BJChecker">BJChecker</a> - defines winner of play</li>
+</ul>
+
+<p>Appointment of input contacts: 
+
+<ul>
+  <li>Get - to take next card</li>
+  <li>Pass - to stop kit of cards</li>
+  <li>InsCoin - to throw coin</li>
+  <li>Next - to begin following circle of play</li>
+  <li>Inc - to enlarge size of rate</li>
+  <li>Dec - to reduce size of rate</li>
+  <li>Clk - control signal</li>
+  <li>Rnd - pseudorandom number</li>
+</ul>
+
+<p>Appointment of output contacts: 
+
+<ul>
+  <li>Card - current card</li>
+  <li>Who - for who card (0 - player, 1 - croupier)</li>
+  <li>Add - on rising edge reads Card value and Who</li>
+  <li>Show - to display result of plays</li>
+  <li>Input - обновить состояние клавиш</li>
+  <li>Rst - to initialize device</li>
+  <li>Bonus - amount of spectacles of player</li>
+  <li>Rate - size of rate</li>
+  <li>CSum - total weight of cards a croupier</li>
+  <li>PSum - total weight of player cards</li>
+  <li>PWin - sign of victory of player</li>
+  <li>CWin - sign of victory a croupier</li>
+</ul>
+
+<p align="center"><a name="BJViewer"><strong>BJViewer</strong></a></p>
+
+<p>Device realizes a function specialized display.</p>
+
+<p>Appointment of input contacts: 
+
+<ul>
+  <li>Card - current card</li>
+  <li>Who - for who card (0 - player, 1 - croupier)</li>
+  <li>Add - on falling edge reads Card value and Who</li>
+  <li>Show - to display result of game</li>
+  <li>Input - update condition of keys</li>
+  <li>Rst - to initialize device</li>
+  <li>Bonus - amount of spectacles of player</li>
+  <li>Rate - size of rate</li>
+  <li>CSum - total weight of cards a croupier</li>
+  <li>PSum - total weight of player cards</li>
+  <li>PWin - sign of victory of player</li>
+  <li>CWin - sign of victory a croupier</li>
+</ul>
+
+<p>Appointment of output contacts: 
+
+<ul>
+  <li>Get - to take next card</li>
+  <li>Pass - to stop kit of cards</li>
+  <li>InsCoin - to throw coin</li>
+  <li>Next - to begin following circle of play</li>
+  <li>Inc - to enlarge size of rate</li>
+  <li>Dec - to reduce size of rate</li>
+</ul>
+
+<p align="center"><strong><a name="BJControl">BJControl</a></strong></p>
+
+<p>Purpose and description of functioning the devices on schemes: 
+
+<ul>
+  <li>register keeps a condition of play - a stage number. Stages take values within the range
+    of from 0 before 15. Register must give 1 on the line corresponding stage of play
+    (2^[stage of play]). Unit must be only one. On the inverse front of controlling signal
+    occurs a transition to following&nbsp; a stage of play. By default occurs a transition to
+    the stage, number which to the unit more. Beginning of play comes of the stage 15.<p>Description
+    of stages:<ul>
+      <li>0 - to get radom number</li>
+      <li>1 - to remember number as first address, and get following number</li>
+      <li>2 - to remember number as second address</li>
+      <li>3 - to take two cards from cards</li>
+      <li>4 - to change places two cards in cards</li>
+      <li>5 - to get condition buttons pressed by player<ul>
+          <li>if press buttons rate management (Inc or Dec), move to stage 5</li>
+          <li>if pressed button beginning of play (New), move to stage 6</li>
+          <li>else move to stage 0</li>
+        </ul>
+      </li>
+      <li>6 - to clean scene on display</li>
+      <li>7 - to take card from cards</li>
+      <li>8 - to add card a player</li>
+      <li>9 - to take card from cards</li>
+      <li>10 - to add card a player</li>
+      <li>11 - to get condition buttons pressed by player<ul>
+          <li>if pressed button &quot;Get&quot;, the transition on stage 9</li>
+          <li>if pressed button &quot;Pass&quot;, the transition on stage 12</li>
+          <li>else transition on stage 11</li>
+        </ul>
+      </li>
+      <li>12 - to take card from cards</li>
+      <li>13 - to add card a croupier<ul>
+          <li>if croupier wants to take card, the transition on stage 12</li>
+          <li>else transition on stage 14</li>
+        </ul>
+      </li>
+      <li>14 - to lead total and transition on stage</li>
+      <li>15 - to initialize blocks of device</li>
+    </ul>
+  </li>
+</ul>
+
+<ul>
+  <li>triggers fix pressed player of key</li>
+</ul>
+
+<p>Appointment of input contacts: 
+
+<ul>
+  <li>Clk - control signal</li>
+  <li>PGet - player wants to take one more card</li>
+  <li>PPass - player has stopped kit of cards</li>
+  <li>PGet - croupier wants to take one more card</li>
+  <li>PPass - croupier has stopped kit of cards</li>
+  <li>Start - player wants to begin play</li>
+</ul>
+
+<p>Appointment of output contacts: 
+
+<ul>
+  <li>GetCard - to get necessary card their cards</li>
+  <li>GetAddr1 - to remember first address</li>
+  <li>GetAddr2 - to remember second address</li>
+  <li>ReadM - to take two cards from колоды</li>
+  <li>WriteM - to change places chosen cards in колоде</li>
+  <li>GetKey - to get condition buttons pressed by player</li>
+  <li>NewRnd - to get new random number</li>
+  <li>PutCardC - to add current card a croupier</li>
+  <li>PutCardP - to add current card a player</li>
+  <li>CheckResult - to lead result of play</li>
+  <li>InitOut - to display result of plays</li>
+  <li>Select - condition of play: 1 - choice of rate, 0 - play</li>
+  <li>Reset - initializing the devices</li>
+</ul>
+
+<p align="center"><a name="BJCards"><strong>BJCards</strong></a></p>
+
+<p>Device realizes two functions of automaton: exchange cards and reception of cards from
+cards.</p>
+
+<p>For realization of exchange cards cards is kept in two RAM. After getting two casual
+addresses of memory, device produces a reading, but then when writing changes given from
+one RAM the others.</p>
+
+<p>Appointment of input contacts: 
+
+<ul>
+  <li>GetCard - to get next card their card</li>
+  <li>GetAddr1 - to remember first address</li>
+  <li>GetAddr2 - to remember second address</li>
+  <li>ReadM - to take two cards</li>
+  <li>WriteM - to change places chosen cards</li>
+  <li>Rnd - random number</li>
+  <li>Select - mode of play (see <a href="#BJControl">BJControl</a>)</li>
+</ul>
+
+<p>Appointment of output contacts: 
+
+<ul>
+  <li>Card - current card</li>
+</ul>
+
+<p align="center"><a name="BJBank"><strong>BJBank</strong></a></p>
+
+<p>Device controls player data (spectacles amount and size of rate)..</p>
+
+<p>Appointment of input contacts: 
+
+<ul>
+  <li>InsCoin - sign insert coins in automaton</li>
+  <li>IncRate - command to enlarge rate</li>
+  <li>DecRate - command to enlarge rate</li>
+  <li>Clk - control signal</li>
+  <li>pWin - sign of victory of player</li>
+  <li>cWin - sign of victory a croupier</li>
+  <li>CheckResult - to lead result of play</li>
+  <li>Reset - to initialize device</li>
+  <li>Select - mode of play (see <a href="#BJControl">BJControl</a>)</li>
+</ul>
+
+<p>Appointment of output contacts: 
+
+<ul>
+  <li>Bonus - current amount of spectacles of player</li>
+  <li>Rate - size of rate</li>
+  <li>Empty - sign of zero rate</li>
+</ul>
+
+<p align="center"><a name="BJSummer"><strong>BJSummer</strong></a></p>
+
+<p>Device counts an optimum total weight of taking cards with the account of ace.</p>
+
+<p>Appointment of input contacts: 
+
+<ul>
+  <li>Get - command to take card</li>
+  <li>Card - current card</li>
+  <li>Rst - initializing a device</li>
+</ul>
+
+<p>Appointment of output contacts: 
+
+<ul>
+  <li>Bonus - total weight of cards</li>
+  <li>Over - sign of overflow (Bonus&gt;21)</li>
+</ul>
+
+<p align="center"><a name="BJComputer"><strong>BJComputer</strong></a></p>
+
+<p>Device counts an optimum total weight of taking cards with the account of ace and comes
+to a conclusion on the most further move (take a card or no)..</p>
+
+<p>Appointment of input contacts: 
+
+<ul>
+  <li>Read - command to take card</li>
+  <li>Card - current card</li>
+  <li>Rst - initializing a device</li>
+</ul>
+
+<p>Appointment of output contacts: 
+
+<ul>
+  <li>Bonus - total weight of cards</li>
+  <li>Get - to take card (Bonus&lt;18)</li>
+  <li>Pass - not to take more cards (Bonus&gt;=18)</li>
+  <li>Over - sign of overflow (Bonus&gt;21)</li>
+</ul>
+
+<p align="center"><a name="BJChecker"><strong>BJChecker</strong></a></p>
+
+<p>Device defines a winner of play on the total weight taken by them cards and signs of
+overflow (amount more 21).</p>
+
+<p>Appointment of input contacts: 
+
+<ul>
+  <li>Player - total weight of player cards</li>
+  <li>Computer - total weight of cards a croupier</li>
+  <li>POver - sign of overflow beside player</li>
+  <li>COver - sign of overflow beside croupier</li>
+</ul>
+
+<p>Appointment of output contacts: 
+
+<ul>
+  <li>pWin - sign of victory of player</li>
+  <li>cWin - sign of victory a croupier</li>
+</ul>
+</body>
+</html>

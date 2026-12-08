@@ -1,0 +1,12 @@
+Describe = Code in ESI for ARM7DTMI
+Masks = *.esi
+Script = 
+Translator = $CopyToOutputFile
+ExecuteDir = project
+Path = 
+OutputExt = esi
+BeforeDelFiles = 
+AfterDelFiles = 
+Intermediate =
+HelpIndex = 
+Icon = 

@@ -1,0 +1,88 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1250">
+<meta http-equiv="Content-Language" content="en-gb">
+<title>SMPort</title>
+</head>
+
+<body background="fon.jpg">
+
+<p align="center"><b><u><font color="#0000FF">Model
+parallel port</font></u></b></p>
+<p>Control by the port derives from external program. 
+Before beginning of modeling it is necessary beforehand 
+to adjust parameters of port:</p>
+<ul>
+  <li>Enabled - permit of functioning a port (True)</li>
+  <li>Name - name of port (Port1)</li>
+  <li>Application - name of application controlling port (PortControl.exe)</li>
+  <li>App start dir - directory of application</li>
+  <li>App priority - priority of application (Normal)</li>
+  <li>App show mode - mode of starting application (Minimized)</li>
+  <li>Execute app time - time of starting application (On create)</li>
+  <li>Wait for app done - waiting a completion of functioning application (No)</li>
+  <li>Kill app on destroy - close application when switching off a mode of modeling (Yes)</li>
+</ul>
+<p>Before the beginning of modeling port model will start Application and will 
+try with him, using key name Name.</p>
+<p>Control program can be created in any language programming, allowing build a 
+dynamic library (DLL) and realize a calling WinAPI functions.</p>
+<p>Program can set relationship up with model of port having caused method <u>InitPort</u> and
+having sent as a parameter key name Name. After determination of relationship with 
+model, application can control process of modeling using 4 methods:</p>
+<ul>
+  <li>procedure outp (Addr : word; Value:byte); - to give value
+    Value on port Addr</li>
+  <li>
+function  inp (Addr : word): byte; - to take value from port Addr</li>
+  <li>
+procedure delay(MicroSeconds : longint); - to modeling
+    MicroSeconds microseconds</li>
+  <li>procedure Disable; - to continue modeling without participation of controlling program</li>
+</ul>
+<p>As parameter Addr needed to use following values:
+</p>
+<p>
+  rPD - port of data<br>
+  rPS - port of status<br>
+  rPC - port of control</p>
+<p>After performing the commands inp and outp occurs modeling duration StdDelay 
+(value which possible change).</p>
+<p>All values of delays are multiplied by factor TimeScale.
+</p>
+<p><b>Example of controlling program:</b></p>
+<p><font face="Courier New">{$APPTYPE CONSOLE}<br>
+program Test;<br>
+uses<br>
+&nbsp; sysutils,<br>
+&nbsp; Port_SMDef in '..\Units\Port_SMDef.pas',<br>
+&nbsp; IPCThrd in '..\Units\Ipcthrd.pas';<br>
+<br>
+const&nbsp;<br>
+</font>&nbsp; <font face="Courier New">len = 100000;<br>
+var<br>
+&nbsp;  i     : integer;<br>
+&nbsp;  t1,t2 : TDateTime;<br>
+<br>
+begin<br>
+&nbsp; if not InitPort then<br>
+&nbsp;&nbsp;&nbsp;    begin<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; writeln('Could not init port...');<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; readln;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; halt;<br>
+&nbsp;&nbsp;&nbsp; end;<br>
+&nbsp; writeln('Init');<br>
+<br>
+&nbsp; outp(rPC, $AB);<br>
+&nbsp; outp(rPD, $BC);<br>
+&nbsp; inp(rPD);<br>
+<br>
+&nbsp; ClosePort;<br>
+&nbsp; writeln('Close');<br>
+&nbsp; readln;<br>
+end.</font></p>
+
+</body>
+
+</html>

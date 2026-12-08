@@ -1,0 +1,53 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<title>VHDL types</title>
+</head>
+
+<body background="fon.jpg">
+
+<p align="center"><font color="#0000FF"><u><strong>VHDL types</strong></u></font></p>
+
+<p>In VHDL determined usual types given programming languages:
+
+<ul>
+  <li>boolean</li>
+  <li>character</li>
+  <li>integer</li>
+  <li>real</li>
+  <li>string</li>
+</ul>
+
+<p>as well as additional types:
+
+<ul>
+  <li>bit</li>
+  <li>bit_vector</li>
+</ul>
+
+<p>However, majority designers uses IEEE 1164 - standard types instead of bit and
+bit_vector:
+
+<ul>
+  <li>std_logic</li>
+  <li>std_logic_vector</li>
+</ul>
+
+<p>which defines in IEEE library in package std_logic_1164</p>
+
+<p>For their use in project is added:</p>
+
+<p><small>library ieee; <br>
+use ieee.std_logic_1164.all;</small></p>
+
+<p>Determinations of all standard types are given in the file std.vhd, which is kept
+package standard.</p>
+
+<p>Checking the types is realized during the analysis. Types serves for deciding also,
+what overbusy subroutine is used. Users can define their own types: scalar, arrays,
+structures.</p>
+
+<p>VHDL also supports subranges - subtypes. This mechanism defines a subset of type.</p>
+</body>
+</html>

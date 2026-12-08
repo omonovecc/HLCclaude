@@ -1,0 +1,152 @@
+object ProjectParameters: TProjectParameters
+  Left = 231
+  Top = 133
+  HelpContext = 1
+  BorderStyle = bsDialog
+  Caption = 'Project parameters'
+  ClientHeight = 174
+  ClientWidth = 288
+  Color = clBtnFace
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  HelpFile = 'Windows\ProjectParameters.htm'
+  OldCreateOrder = True
+  Scaled = False
+  PixelsPerInch = 96
+  TextHeight = 16
+  object LabelName: TLabel
+    Left = 3
+    Top = 11
+    Width = 33
+    Height = 16
+    Caption = '&Name'
+    FocusControl = EditName
+  end
+  object LabelFileName: TLabel
+    Left = 3
+    Top = 34
+    Width = 56
+    Height = 16
+    Caption = '&File name'
+    FocusControl = EditFileName
+  end
+  object LabelHelpFile: TLabel
+    Left = 3
+    Top = 58
+    Width = 46
+    Height = 16
+    Caption = 'Help file'
+    FocusControl = EditFileName
+  end
+  object EditName: TEdit
+    Left = 123
+    Top = 8
+    Width = 161
+    Height = 20
+    AutoSize = False
+    TabOrder = 0
+    Text = 'EditName'
+  end
+  object EditFileName: TEdit
+    Left = 123
+    Top = 32
+    Width = 161
+    Height = 20
+    AutoSize = False
+    ReadOnly = True
+    TabOrder = 1
+    Text = 'EditFileName'
+  end
+  object GroupBoxParamters: TGroupBox
+    Left = 3
+    Top = 77
+    Width = 177
+    Height = 94
+    TabOrder = 2
+    object CheckBoxReadOnly: TCheckBox
+      Left = 8
+      Top = 12
+      Width = 163
+      Height = 17
+      Caption = 'Read &only'
+      TabOrder = 0
+    end
+    object CheckBoxProtect: TCheckBox
+      Left = 8
+      Top = 48
+      Width = 166
+      Height = 17
+      Caption = '&Password protection'
+      TabOrder = 2
+    end
+    object CheckBoxHideScheme: TCheckBox
+      Left = 8
+      Top = 30
+      Width = 164
+      Height = 17
+      Caption = 'Hide &scheme'
+      TabOrder = 1
+    end
+    object ButtonPassword: TButton
+      Left = 32
+      Top = 68
+      Width = 137
+      Height = 20
+      Caption = 'Passwor&d...'
+      TabOrder = 3
+      OnClick = ButtonPasswordClick
+    end
+  end
+  object ButtonOk: TButton
+    Left = 187
+    Top = 83
+    Width = 97
+    Height = 20
+    Caption = 'O&k'
+    Default = True
+    ModalResult = 1
+    TabOrder = 3
+  end
+  object ButtonCancel: TButton
+    Left = 187
+    Top = 107
+    Width = 97
+    Height = 20
+    Cancel = True
+    Caption = 'Cancel'
+    ModalResult = 2
+    TabOrder = 4
+  end
+  object ButtonDeviceParams: TButton
+    Left = 187
+    Top = 130
+    Width = 97
+    Height = 20
+    Caption = 'Paramete&rs...'
+    TabOrder = 5
+    OnClick = ButtonDeviceParamsClick
+  end
+  object ButtonConvertDemo: TButton
+    Left = 187
+    Top = 153
+    Width = 97
+    Height = 20
+    Caption = 'Convert DEMO'
+    TabOrder = 6
+    Visible = False
+    OnClick = ButtonConvertDemoClick
+  end
+  object EditHelpFile: TEditFileName
+    Left = 124
+    Top = 56
+    Width = 161
+    Height = 21
+    BorderStyle = bsSingle
+    Enabled = True
+    OnAfterButtonClick = EditHelpFileAfterButtonClick
+    TabOrder = 7
+  end
+end

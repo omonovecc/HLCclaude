@@ -1,0 +1,204 @@
+object CompileProcess: TCompileProcess
+  Left = 203
+  Top = 143
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsToolWindow
+  Caption = 'Compile'
+  ClientHeight = 156
+  ClientWidth = 528
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  OldCreateOrder = True
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  PixelsPerInch = 120
+  TextHeight = 16
+  object PanelMain: TPanel
+    Left = 0
+    Top = 0
+    Width = 528
+    Height = 129
+    Align = alTop
+    BevelOuter = bvNone
+    TabOrder = 0
+    object GaugePanel: TPanel
+      Left = 2
+      Top = 102
+      Width = 525
+      Height = 24
+      BorderWidth = 1
+      TabOrder = 0
+      object Gauge: TGauge
+        Left = 2
+        Top = 2
+        Width = 521
+        Height = 20
+        Align = alClient
+        BackColor = clSilver
+        BorderStyle = bsNone
+        ForeColor = clNavy
+        Progress = 49
+      end
+    end
+    object PanelCompileParam: TPanel
+      Left = 0
+      Top = 0
+      Width = 528
+      Height = 102
+      Align = alTop
+      BevelOuter = bvNone
+      TabOrder = 1
+      object PanelWarnings: TPanel
+        Left = 2
+        Top = 78
+        Width = 263
+        Height = 23
+        TabOrder = 0
+        object LabelWarnings: TLabel
+          Left = 4
+          Top = 4
+          Width = 60
+          Height = 16
+          Caption = 'Warnings:'
+          Enabled = False
+        end
+        object WarningsLabel: TLabel
+          Left = 73
+          Top = 5
+          Width = 7
+          Height = 16
+          Caption = '0'
+        end
+      end
+      object PanelErrors: TPanel
+        Left = 265
+        Top = 78
+        Width = 262
+        Height = 23
+        TabOrder = 1
+        object LabelErrors: TLabel
+          Left = 4
+          Top = 4
+          Width = 39
+          Height = 16
+          Caption = 'Errors:'
+          Enabled = False
+        end
+        object ErrorsLabel: TLabel
+          Left = 53
+          Top = 5
+          Width = 7
+          Height = 16
+          Caption = '0'
+        end
+      end
+      object PanelProject: TPanel
+        Left = 2
+        Top = 28
+        Width = 525
+        Height = 25
+        BevelInner = bvRaised
+        BevelOuter = bvNone
+        TabOrder = 2
+        object LabelProject: TLabel
+          Left = 4
+          Top = 4
+          Width = 45
+          Height = 16
+          Caption = 'Project:'
+          Enabled = False
+        end
+        object ProjectNameLabel: TLabel
+          Left = 53
+          Top = 5
+          Width = 79
+          Height = 16
+          Caption = 'ProjectName'
+        end
+      end
+      object PanelCompiling: TPanel
+        Left = 2
+        Top = 53
+        Width = 308
+        Height = 25
+        TabOrder = 3
+        object LabelCompiling: TLabel
+          Left = 4
+          Top = 4
+          Width = 63
+          Height = 16
+          Caption = 'Compiling:'
+          Enabled = False
+        end
+        object CompilingSchemeLabel: TLabel
+          Left = 73
+          Top = 5
+          Width = 93
+          Height = 16
+          Caption = 'Current scheme'
+        end
+      end
+      object PanelTotalDevice: TPanel
+        Left = 310
+        Top = 53
+        Width = 217
+        Height = 25
+        TabOrder = 4
+        object LabelTotalDevice: TLabel
+          Left = 4
+          Top = 4
+          Width = 85
+          Height = 16
+          Caption = 'Total devices:'
+          Enabled = False
+        end
+        object TotalDevicesLabel: TLabel
+          Left = 97
+          Top = 5
+          Width = 7
+          Height = 16
+          Caption = '0'
+        end
+      end
+      object PanelAction: TPanel
+        Left = 2
+        Top = 4
+        Width = 525
+        Height = 24
+        BevelInner = bvRaised
+        BevelOuter = bvNone
+        TabOrder = 5
+        object LabelAction: TLabel
+          Left = 4
+          Top = 4
+          Width = 40
+          Height = 16
+          Caption = 'Action:'
+          Enabled = False
+        end
+        object ActionLabel: TLabel
+          Left = 49
+          Top = 5
+          Width = 33
+          Height = 16
+          Caption = 'None'
+        end
+      end
+    end
+  end
+  object StopButton: TButton
+    Left = 226
+    Top = 129
+    Width = 93
+    Height = 25
+    Caption = '&Stop'
+    TabOrder = 1
+    OnClick = StopButtonClick
+  end
+end

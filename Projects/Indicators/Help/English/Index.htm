@@ -1,0 +1,61 @@
+<html>
+
+<head>
+<meta name="GENERATOR" content="Microsoft FrontPage 4.0">
+<title>Indicators</title>
+</head>
+
+<body background="../images/fon.jpg">
+
+<p align="center"><font color="#008000"><u><strong>Indicators</strong></u></font></p>
+
+<p>Project &quot;Indicators&quot; is kept a kit of indicators for output results. On given
+moment to developer available following types of indicators: 
+
+<ul>
+  <li>Seven degree with spot</li>
+  <li>Point indicator and single-line scale</li>
+  <li>Matrix and colour graphic display</li>
+</ul>
+
+<p align="center"><font color="#008000"><a name="SSI"><u>Seven degree with spot</u></a></font></p>
+
+<p><img src="../Images/Ssi.gif" width="48" height="55" alt="Ssi.gif (1144 bytes)"> - on
+inputs I1..In enters information for displaying each numeral of indicator on the right on
+the left. Dimension In is 8. Input E is controlling. Dimension E is an amount of displayed
+numerals of indicator. If on N lines&nbsp; E installed 0, the numeral is not flashed.
+Control entry can be absent. In this case light segments, corresponding lines which
+installed in 1.</p>
+
+<p>&nbsp; Edit parameters of indicator by means of the special <a href="SSIDesigner.htm">constructor</a>
+possible.</p>
+
+<p align="center"><a name="Scale"><font color="#008000"><u>Point indicator and single-line
+scale</u></font></a></p>
+
+<p><img src="../Images/Scale.GIF" width="48" height="37" alt="Scale.GIF (1091 bytes)"> -
+are shone cells at presence of difference of potentials between corresponding entry line D
+and entry E. Dimension D is an amount of cells in the scale. Dimension E is 1. Control
+input can be absent. In this case light cells, corresponding lines which installed in 1.</p>
+
+<p>&nbsp; Edit parameters of indicator by means of the special <a href="ScaleDesigner.htm">constructor</a>
+ possible.</p>
+
+<p align="center"><font color="#008000"><u><b><a name="Matrix">Matrix and colour graphic display</a></b></u></font></p>
+
+<p align="left"><img src="../Images/Matrix.gif" width="48" height="55"
+alt="Matrix.gif (1176 bytes)"> </p>
+
+<p align="left">At presence of input P device works in the mode colour graphic display,
+otherwise - in the mode matrix.</p>
+
+<p align="left"><strong>Colour graphic display:</strong> glows a cell, addressed by input
+R and C colour from the palette, assigned by input P.</p>
+
+<p align="left"><strong>Matrix display:</strong> are shone cells at presence of difference
+of potentials between corresponding lines of entering a line (R) and column(C).</p>
+
+<p>&nbsp; Edit parameters of indicator by means of the special <a
+href="MatrixDesigner.htm">constructor</a> possible.</p>
+</body>
+</html>

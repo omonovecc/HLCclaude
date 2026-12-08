@@ -1,0 +1,88 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<meta name="GENERATOR" content="Microsoft FrontPage 3.0">
+<title>Конструкции управления</title>
+</head>
+
+<body background="fon.jpg">
+<b><i>
+
+<p align="center"></i></b><strong><font color="#0000FF"><u>Конструкции
+управления</u></font></strong><i></p>
+</i>
+
+<p>VHDL имеет следующие параллельные конструкции
+для создания условной логики:
+
+<ul>
+  <li>условие назначения сигнала</li>
+  <li>назначение выбранного сигнала</li>
+</ul>
+
+<p>VHDL имеет следующие последовательные
+конструкции для создания условной логики:
+
+<ul>
+  <li>if</li>
+  <li>case</li>
+</ul>
+
+<p>Примеры параллельных выражений назначения
+сигналов по условию:</p>
+
+<p><small>entity control_stmts is<br>
+&nbsp; port (a, b, c: boolean; m: out boolean);<br>
+end control_stmts;<br>
+architecture example of control_stmts is<br>
+begin<br>
+&nbsp; m &lt;= b when a else c;<br>
+end example;</small></p>
+
+<p>Все возможные варианты должны учитываться в
+case-выражении (это условие гарантируется
+использованием others):</p>
+
+<p><small>entity control_stmts is<br>
+&nbsp; port (sel:bit_vector(0 to 1);a,b,c,d : bit;m: out bit);<br>
+end control_stmts;<br>
+architecture example of control_stmts is<br>
+begin<br>
+&nbsp; with sel select<br>
+&nbsp;&nbsp;&nbsp; m &lt;= c when b&quot;00&quot;, <br>
+&nbsp;&nbsp;&nbsp; m &lt;= d when b&quot;01&quot;,<br>
+&nbsp;&nbsp;&nbsp; m &lt;= a when b&quot;10&quot;,<br>
+&nbsp;&nbsp;&nbsp; m &lt;= b when others;<br>
+end example;<br>
+</small></p>
+
+<p>Эта же функция может быть реализована
+используя последовательные выражения в
+процессе. Условие в if--выражении должно быть типа
+boolean:</p>
+
+<p><small>entity control_stmts is<br>
+&nbsp; port (a, b, c: boolean; m: out boolean);<br>
+end control_stmts;<br>
+architecture example of control_stmts is<br>
+begin<br>
+&nbsp; process (a, b, c)<br>
+&nbsp;&nbsp;&nbsp; variable n: boolean;<br>
+&nbsp; begin<br>
+&nbsp;&nbsp;&nbsp; if a then n := b;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else n := c;<br>
+&nbsp;&nbsp;&nbsp; end if;<br>
+&nbsp;&nbsp;&nbsp; m &lt;= n;<br>
+&nbsp; end process;<br>
+end example;</small></p>
+
+<p>При использовании case-выражения компиляция
+обычно занимает меньше времени и синтезируется
+логика с меньшей задержкой сигнала, чем при
+использовании вложенных if-выражений. </p>
+
+<p>If-выражения и выборочное назначение сигналов
+также используются для определения регистров.</p>
+</body>
+</html>

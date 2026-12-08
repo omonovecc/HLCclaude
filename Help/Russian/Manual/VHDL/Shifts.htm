@@ -1,0 +1,56 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<title>Операторы сдвигов</title>
+</head>
+
+<body background="fon.jpg">
+
+<p align="center"><strong><font color="#0000FF"><u>Операторы сдвигов</u></font></strong></p>
+
+<p>VHDL имеет следующие операторы сдвига:
+
+<ul>
+  <li>sll </li>
+  <li>srl </li>
+  <li>sla </li>
+  <li>sra </li>
+  <li>rol </li>
+  <li>ror </li>
+</ul>
+
+<p>Левый операнд может быть одномерным массивом
+типа BIT илиr BOOLEAN, а правый должен быть типа INTEGER.
+Если правый операнд - константа или
+металогическое выражение, то никакой логики не
+синтезируется. </p>
+
+<p><small>entity sr_1 is <br>
+&nbsp; port (a, b,c: in bit_vector (5 downto 0 ); <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ctl : integer range 0 to 2**5 -1; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; w,x,y: out bit_vector (5 downto 0);<br>
+end sr_1;<br>
+architecture example of sr_1 is<br>
+begin<br>
+&nbsp; w &lt;= a sll ctl;-- shift left , fill with '0'<br>
+&nbsp; x &lt;= a sra ctl;-- shift right, fill with a'left[a(5)]<br>
+&nbsp; y &lt;= a rol ctl; -- rotate left <br>
+end example;</small><br>
+</p>
+
+<p>Отрицательный правый операнд означает, что
+сдвиг происходит в обратном направлении. Если
+правый аргумент не константа и не металогическое
+выражение и имеет тип, который может принимать
+отрицательный значения, то конструируется
+структура с возможностью сдвига в обоих
+направлениях. Это может стоить весьма дорого в
+схеме, например:</p>
+
+<p><small>function to_natural ( arg : bit_vector) return natural;<br>
+function to_integer ( arg : bit_vector) return integer;<br>
+call to_natural (bv);<br>
+call to_integer (bv); ------ EXPENSIVE</small></p>
+</body>
+</html>

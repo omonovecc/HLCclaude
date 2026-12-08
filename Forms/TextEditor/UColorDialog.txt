@@ -1,0 +1,40 @@
+object ColorDialogForm: TColorDialogForm
+  Left = 289
+  Top = 159
+  BorderStyle = bsNone
+  Caption = 'ColorDialogForm'
+  ClientHeight = 144
+  ClientWidth = 184
+  Font.Charset = ANSI_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  Scaled = False
+  OnCreate = FormCreate
+  OnKeyDown = FormKeyDown
+  PixelsPerInch = 120
+  TextHeight = 16
+  object Panel: TPanel
+    Left = 0
+    Top = 0
+    Width = 184
+    Height = 144
+    Align = alClient
+    BevelOuter = bvLowered
+    TabOrder = 0
+    object ColorGrid: TColorGrid
+      Left = 1
+      Top = 1
+      Width = 96
+      Height = 96
+      ClickEnablesColor = True
+      Ctl3D = True
+      BackgroundIndex = -1
+      BackgroundEnabled = False
+      ParentCtl3D = False
+      TabOrder = 0
+      OnMouseDown = ColorGridMouseDown
+    end
+  end
+end

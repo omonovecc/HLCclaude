@@ -1,0 +1,54 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1251">
+<TITLE>Windowing</TITLE>
+</HEAD>
+<BODY LINK="#0000ff" VLINK="#800080" BGCOLOR="#ffffff">
+
+<B><P ALIGN="JUSTIFY"><A NAME="Main">Windowing Functions</A></P>
+</B><P ALIGN="JUSTIFY">This chapter describes several of the windowing functions commonly used in signal processing. A window is a mathematical function by which a signal is multiplied to improve the characteristics of some subsequent analysis. Windows are commonly used in FFT-based spectral analysis.</P>
+<P ALIGN="JUSTIFY"><IMG SRC="Image170.gif" WIDTH=600 HEIGHT=442></P>
+<P ALIGN="JUSTIFY">The DSP Library provides the following functions to generate window samples.</P>
+
+<UL>
+<P ALIGN="JUSTIFY"><LI>Bartlett windowing function</LI></P>
+<P ALIGN="JUSTIFY"><LI>Blackman family of windowing functions</LI></P>
+<P ALIGN="JUSTIFY"><LI>Hamming windowing function</LI></P>
+<P ALIGN="JUSTIFY"><LI>Hann windowing function</LI></P>
+<P ALIGN="JUSTIFY"><LI>Kaiser windowing function</LI></P></UL>
+
+<P ALIGN="JUSTIFY">These functions generate the window samples and multiply them into an existing signal. To obtain the window samples themselves, initialize the vector argument to the unity vector before calling the window function. </P>
+<P ALIGN="JUSTIFY">If you want to multiply different frames of a signal by the same window multiple times, it is better to use the generator of pure window function to calculate the window. Then use multiplication device to multiply the window into the signal each time a new set of input samples is available. This avoids repeatedly calculating the window samples. </P>
+<B><P ALIGN="JUSTIFY"><A NAME="WinBartlett">WinBartlett</A></P>
+</B><P ALIGN="JUSTIFY">The<B> WinBartlett </B>device generate samples of Bartlett (triangular) window, which is defined as follows:</P>
+<P ALIGN="JUSTIFY"><IMG SRC="Image171.gif" WIDTH=318 HEIGHT=103></P>
+
+<B><P ALIGN="JUSTIFY"><A NAME="WinBlackman">WinBlackman</A></P>
+</B><P ALIGN="JUSTIFY">Alpha-An adjustable parameter associated with the Blackman windowing equation.</P>
+<P ALIGN="JUSTIFY">Blackman family of windows are defined below.</P>
+<B><P ALIGN="JUSTIFY">WinBlackman. </B>The WinBlackman function allows to specify Alpha.</P>
+<P ALIGN="JUSTIFY"><IMG SRC="Image172.gif" WIDTH=573 HEIGHT=51></P>
+
+<B><P ALIGN="JUSTIFY"><A NAME="WinBlackmanStd">WinBlackmanStd.</A></B>The traditional, standard Blackman window. This generator simply calls WinBlackman with the value of Alpha_std = -0.16. </P>
+
+<B><P ALIGN="JUSTIFY"><A NAME="WinBlackmanOpt">WinBlackmanOpt.</A></B>The WinBlackmanOpt function provides a modified window that has a 30-dB/octave roll-off by calling WinBlackman with the value of Alpha_opt shown below.</P>
+<P ALIGN="JUSTIFY"><IMG SRC="Image173.gif" WIDTH=229 HEIGHT=108></P>
+<P ALIGN="JUSTIFY">For large N, Alpha_opt converges asymptotically to Alpha_asym = -0.25.</P>
+
+<B><P ALIGN="JUSTIFY"><A NAME="WinHamming">WinHamming</A></P>
+</B><P ALIGN="JUSTIFY">The device WinHamming generates samples of Hamming window, which is defined as follows:</P>
+<P ALIGN="JUSTIFY"><IMG SRC="Image174.gif" WIDTH=373 HEIGHT=51></P>
+
+<B><P ALIGN="JUSTIFY"><A NAME="WinHann">WinHann</A></P>
+</B><P ALIGN="JUSTIFY">The device WinHann generates samples of the window Hann, which is defined as follows:</P>
+<P ALIGN="JUSTIFY"><IMG SRC="Image175.gif" WIDTH=351 HEIGHT=51></P>
+
+<B><P ALIGN="JUSTIFY"><A NAME="WinKaiser">WinKaiser</A></P>
+</B><P ALIGN="JUSTIFY">The parameter: Beta;</P>
+<P ALIGN="JUSTIFY">Beta-An adjustable parameter associated with the Kaiser windowing equation.</P>
+<P ALIGN="JUSTIFY">The device WinKaiser generates samples of the window Kaiser, which is defined as follows:</P><DIR>
+
+<P ALIGN="JUSTIFY"><IMG SRC="Image176.gif" WIDTH=488 HEIGHT=136></P></DIR>
+
+<P ALIGN="JUSTIFY">where I<SUB>0</SUB> () is the modified zero-order Bessel function of the first kind.</P></BODY>
+</HTML>

@@ -1,0 +1,88 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<title>Третье состояние</title>
+</head>
+
+<body background="fon.jpg">
+<b>
+
+<p align="center"></b><strong><font color="#0000FF"><u>Третье состояние</u></font></strong></p>
+
+<p>Существует два способа описания Z-состояния.
+Во-первых, можно использовать 'Z' к типу std_logic,
+определенному в ieee.std_logic_1164. Во-вторых, можно
+использовать присваивание NULL чтобы выключить
+драйвер. Первый метод подходит только для типа
+std_logic, второй - для любого типа. Обычно используют
+первый метод.</p>
+
+<p><small>library ieee;<br>
+use ieee.std_logic_1164.all;<br>
+<br>
+entity tbuf2 is<br>
+&nbsp; port (enable : boolean; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; a : std_logic_vector(0 to 4);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; m : out std_logic_vector(0 to 4));<br>
+end tbuf2;<br>
+architecture example of tbuf2 is<br>
+begin<br>
+&nbsp; process (enable, a)<br>
+&nbsp; begin<br>
+&nbsp;&nbsp;&nbsp; if enable then m &lt;= a;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else m &lt;= 'Z';<br>
+&nbsp;&nbsp;&nbsp; end if;<br>
+&nbsp; end process;<br>
+end example; </small></p>
+
+<p>или эквивалентное параллельное описание:</p>
+
+<p><small>architecture example2 of tbuf2 is<br>
+begin<br>
+&nbsp; m &lt;= a when enable else 'Z';<br>
+end; </small></p>
+
+<p>Внутренняя шина с третьим состоянием может
+быть описана как в следующем примере. Однако все
+тристабильные буфера, управляющие данной шиной
+должны быть в одной архитектуре. Также можно
+использовать тристабильные компоненты (components),
+при условии, что описание содержит тристабильные
+компоненты. Pullups могут быть соединены с
+внутренней тристабильной шиной путем введения
+pullup component.</p>
+
+<p><small>architecture example3 of tbuf3 is<br>
+begin<br>
+&nbsp; m &lt;= a0 when enable0 else 'Z';<br>
+&nbsp; m &lt;= a1 when enable1 else 'Z';<br>
+&nbsp; m &lt;= a2 when enable2 else 'Z';<br>
+end; <br>
+</small></p>
+
+<p>Назначение null сигналу в шине выключает его
+драйвер. Если такое назначение находится в
+if-конструкции, то оно синтезируется в
+тристабильный буфер.</p>
+
+<p><small>package example_bus is<br>
+&nbsp; subtype bundle is bit_vector (0 to 4);<br>
+end example_bus;<br>
+use work.example_bus.all;<br>
+<br>
+entity tbuf is<br>
+&nbsp; port (enable: boolean; a: bundle; m: out bundle bus);<br>
+end tbuf;<br>
+architecture example of tbuf is<br>
+begin<br>
+&nbsp; process (enable, a)<br>
+&nbsp; begin<br>
+&nbsp;&nbsp;&nbsp; if enable then m &lt;= a;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else m &lt;= null;<br>
+&nbsp;&nbsp;&nbsp; end if;<br>
+&nbsp; end process;<br>
+end example;</small><br>
+</p>
+</body>
+</html>

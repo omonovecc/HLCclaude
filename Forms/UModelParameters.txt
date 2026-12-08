@@ -1,0 +1,195 @@
+object CorpusParametersForm: TCorpusParametersForm
+  Left = 249
+  Top = 106
+  HelpContext = 1
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsDialog
+  Caption = 'Model type'
+  ClientHeight = 279
+  ClientWidth = 354
+  Color = clBtnFace
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  HelpFile = 'Windows\DeviceParameters.htm'
+  OldCreateOrder = True
+  Position = poScreenCenter
+  Scaled = False
+  OnCreate = FormCreate
+  OnHelp = FormHelp
+  PixelsPerInch = 96
+  TextHeight = 16
+  object GroupBoxModelType: TGroupBox
+    Left = 0
+    Top = 0
+    Width = 353
+    Height = 103
+    Caption = 'Model type'
+    TabOrder = 0
+    object EditDLLProc: TEdit
+      Left = 236
+      Top = 34
+      Width = 112
+      Height = 20
+      AutoSize = False
+      MaxLength = 250
+      TabOrder = 3
+    end
+    object RadioButtonScheme: TRadioButton
+      Left = 8
+      Top = 16
+      Width = 329
+      Height = 17
+      Caption = '&Scheme'
+      Checked = True
+      TabOrder = 0
+      TabStop = True
+    end
+    object RadioButtonDll: TRadioButton
+      Left = 8
+      Top = 36
+      Width = 65
+      Height = 17
+      Caption = '&DLL'
+      TabOrder = 1
+    end
+    object EditDLLName: TFilenameEdit
+      Left = 81
+      Top = 34
+      Width = 152
+      Height = 21
+      OnAfterDialog = EditDLLNameAfterDialog
+      ButtonWidth = 20
+      NumGlyphs = 1
+      TabOrder = 2
+    end
+    object ButtonBlackBox: TRadioButton
+      Left = 8
+      Top = 58
+      Width = 133
+      Height = 17
+      Caption = 'Black box'
+      Enabled = False
+      TabOrder = 4
+    end
+    object EditBlackBoxName: TComboBox
+      Left = 236
+      Top = 56
+      Width = 113
+      Height = 21
+      Font.Charset = RUSSIAN_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'Tahoma'
+      Font.Style = []
+      ItemHeight = 13
+      ParentFont = False
+      TabOrder = 5
+    end
+    object ButtonVHDL: TRadioButton
+      Left = 8
+      Top = 80
+      Width = 133
+      Height = 17
+      Caption = 'VHDL'
+      TabOrder = 6
+    end
+    object EditVHDLName: TFilenameEdit
+      Left = 80
+      Top = 79
+      Width = 268
+      Height = 21
+      OnAfterDialog = EditDLLNameAfterDialog
+      Filter = 'VHDL(*.vhd,*.vhdl,*.pvh)|*.vhd;*.vhdl;*.pvh|All files (*.*)|*.*'
+      ButtonWidth = 20
+      NumGlyphs = 1
+      TabOrder = 7
+    end
+  end
+  object ButtonOk: TButton
+    Left = 196
+    Top = 256
+    Width = 73
+    Height = 20
+    Caption = 'O&k'
+    Default = True
+    ModalResult = 1
+    TabOrder = 4
+  end
+  object ButtonCancel: TButton
+    Left = 276
+    Top = 256
+    Width = 73
+    Height = 20
+    Cancel = True
+    Caption = 'Cancel'
+    ModalResult = 2
+    TabOrder = 5
+  end
+  object GroupBoxFileName: TGroupBox
+    Left = 0
+    Top = 215
+    Width = 353
+    Height = 38
+    TabOrder = 2
+    object ButtonMemory: TButton
+      Left = 8
+      Top = 12
+      Width = 169
+      Height = 20
+      Caption = 'Memory parameters...'
+      TabOrder = 0
+      OnClick = ButtonMemoryClick
+    end
+  end
+  object GroupBoxModeling: TGroupBox
+    Left = 0
+    Top = 104
+    Width = 353
+    Height = 71
+    Caption = 'Modeling'
+    TabOrder = 1
+    object CheckHideCorpusValue: TCheckBox
+      Left = 8
+      Top = 16
+      Width = 331
+      Height = 17
+      Caption = 'Hide corpus output value'
+      TabOrder = 0
+    end
+    object CheckHideSchemeValue: TCheckBox
+      Left = 8
+      Top = 33
+      Width = 330
+      Height = 17
+      Caption = 'Hide scheme output value'
+      TabOrder = 1
+    end
+    object CheckNotModeling: TCheckBox
+      Left = 8
+      Top = 50
+      Width = 330
+      Height = 17
+      Caption = 'Not modeling'
+      TabOrder = 2
+    end
+  end
+  object GroupVHDL: TGroupBox
+    Left = 0
+    Top = 175
+    Width = 353
+    Height = 41
+    Caption = 'VHDL'
+    TabOrder = 3
+    object CheckVHDL: TCheckBox
+      Left = 8
+      Top = 16
+      Width = 329
+      Height = 17
+      Caption = 'Generate VHDL'
+      TabOrder = 0
+    end
+  end
+end

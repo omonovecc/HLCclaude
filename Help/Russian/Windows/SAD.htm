@@ -1,0 +1,78 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<title>Stand alone device</title>
+</head>
+
+<body background="fon.jpg">
+
+<p align="center"><b>Stand alone device</b></p>
+
+<p align="center"><img src="SAD.png" border="0" alt=""></p>
+
+<p>StandAloneDevice (SAD) являются устройствами, модель которых
+представлена высокуровневой моделью. SAD-устройства не имеют
+проекта-владельца. Создание устройства осуществляется из редактора
+схемы при выборе определённого из списка в локальном меню.
+
+<br>
+Система автоматически вызывает функцию "Prefix_Creator" (Prefix
+задаётся в параметрах модели как и имя DLL-библиотеки). Функция
+аналогична вызову функции внешнего редактора устройства.
+Обычно эта функция создаёт описание устройства и настраивает его параметры.</p>
+
+<p>
+Для каждого SAD-устройства может быть определён компилятор
+входных описаний (см. <a href="DeviceParameters.htm">параметр устройства &quot;ассемблер&quot;</a>).
+
+<p>
+Функция ассемблера определена следующим образом:<br>
+<small>
+Pascal:<br>
+<b>
+type<br>
+  TOnErrorProc = procedure (Code : integer; Line,Column : integer; Text : PChar); stdcall;<br>
+  TOnNewFileProc = procedure (FileName : PChar); stdcall;<br>
+  TOnNewLineProc = procedure (Line : integer); stdcall;<br>
+  TAsmProc = procedure(DLLPath,AsmFile,Args : PChar; OnError : TOnErrorProc; OnNewFile : TOnNewFileProc; OnNewLine : TOnNewLineProc; LangName : PChar); stdcall;<br>
+</b>
+C++:<br>
+<b>
+typedef void (__stdcall _OnErrorProc) (DWORD code, DWORD Line, DWORD Column, char* Text);<br>
+typedef void (__stdcall _OnNewFileProc) (char* FileName);<br>
+typedef void (__stdcall _OnNewLineProc) (DOWRD Line);<br>
+typedef void (__stdcall AsmProc) (char *DLLPath, char* AsmFile, char* Args, TOnErrorProc* OnError, TOnNewFileProc* OnNewFile, TOnNewLineProc* OnNewLine, char* LangName);<br>
+</b>
+где:<br>
+DLLPath - имя DLL файла ассемблера<br>
+AsmFile - имя асемблируемого фацла<br>
+Args - аргументы (описание см. ниже)<br>
+OnError - обработчик событий об ошибках<br>
+OnNewFile - обработчик компиляции файла<br>
+OnNewLine - обработчик компиляции строки исходного текста<br>
+LangName - названия текущего языка системы<br>
+</small>
+</p>
+
+<p>
+Аргументы позволяют настроить компилятор под конкретное описание устройства.
+Строка аргументов генерируется системой автоматически.
+Строка начинается с префикса '-D'. Далее следуют название параметров и их значения.
+Параметры разделяются запятыми. <br>
+<small><b>
+dvcName="Device name"<br>
+pin[PinName]_dim = разрядность контакта<br>
+prm[ParamName]_value = значение параметра устройства<br>
+</b></small>
+Например:<br>
+<small><b>
+-DdvcName="AT90S2313",pinRst_dim=1,prmCodeMemory_value="demo.avr"<br>
+</b></small>
+</p>
+
+<p>Генерация и загрузка результата возлагается полностью на ассемблер и
+саму модель</p>
+
+</body>
+</html>

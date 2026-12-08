@@ -1,0 +1,35 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1251">
+<TITLE>Triangle Generator</TITLE>
+</HEAD>
+<BODY LINK="#0000ff" VLINK="#800080" BGCOLOR="#ffffff">
+
+<B><P ALIGN="JUSTIFY">Triangle Generator</P>
+<P ALIGN="JUSTIFY">rfreq</B>- &#9;The frequency of the triangle relative to the sampling frequency. It must be between 0.0 and 0.5.</P>
+<B><P ALIGN="JUSTIFY">phase-</B> &#9;The phase of the triangle relative to a cosine triangular analog wave. It must be between 0.0 and 2p.</P>
+<B><P ALIGN="JUSTIFY">mag-</B> &#9;The magnitude of the triangle; that is, the maximum value attained by the wave.</P>
+<B><P ALIGN="JUSTIFY">asym-</B> &#9;The asymmetry h of a triangle. It must be between -p and p. If h=0, then the triangle is symmetric and a direct analog of a tone.</P>
+<P ALIGN="JUSTIFY">This section describes device that generate a real periodical signal <B>x[n] </B>with triangular waveform (further referred to as “triangle”) of a given frequency <B>(rfreq)</B>, phase <B>(phase)</B>, magnitude <B>(mag)</B>, and asymmetry <B>(h)</B> which is defined as follows:</P>
+<B><P ALIGN="JUSTIFY">X[n]</B> = mag*<B>ct</B><SUB>h</SUB>(2<FONT FACE="SYMBOL">p </FONT>*rfreq*n + phase) n = 0,1,2,… </P>
+<P ALIGN="JUSTIFY">A complex periodical signal with triangular wave form <B>x[n]</B> of a given frequency <B>(rfreq)</B>, phase <B>(phase)</B>, magnitude <B>(mag)</B>, and asymmetry <B>(h)</B> is defined as follows:</P>
+<B><P ALIGN="JUSTIFY">X[n]</B> = mag*(<B>ct</B><SUB>h</SUB>(2<FONT FACE="SYMBOL">p </FONT>*rfreq*n + phase) + j*<B>st</B><SUB>h</SUB>(2<FONT FACE="SYMBOL">p </FONT>*rfreq*n + phase)),&#9;</P>
+<P ALIGN="JUSTIFY">n= 0,1,2,… </P>
+<P ALIGN="JUSTIFY">The <B>ct</B><SUB>h</SUB>() function is determined as follows:</P>
+<P ALIGN="JUSTIFY"><IMG SRC="Image181.gif" WIDTH=413 HEIGHT=113>H = <FONT FACE="SYMBOL">p + </FONT>h</P>
+<B><P ALIGN="JUSTIFY">ct</B><SUB>h</SUB>(<FONT FACE="SYMBOL">a</FONT>+ k*2<FONT FACE="SYMBOL">p</FONT>) = <B>ct</B><SUB>h</SUB>( <FONT FACE="SYMBOL">a</FONT> ), &#9;k=0,<FONT FACE="TAHOMA">±</FONT>1,<FONT FACE="TAHOMA">±2</FONT>,…</P>
+<P ALIGN="JUSTIFY">When H = <FONT FACE="SYMBOL">p</FONT>, asymmetry h = 0, and function <B>ct</B><SUB>h</SUB>() is symmetric and a triangular analog of the cos() function. Note the following equations:</P>
+<B><P ALIGN="JUSTIFY">ct</B><SUB>h</SUB>(H<B>/2</B>+ k*<FONT FACE="SYMBOL">p</FONT>) = 0, &#9;k=0,<FONT FACE="TAHOMA">±</FONT>1,<FONT FACE="TAHOMA">±2</FONT>,…</P>
+<B><P ALIGN="JUSTIFY">ct</B><SUB>h</SUB>(k*<B>2</B>*<FONT FACE="SYMBOL">p</FONT>) = 1, &#9;&#9;k=0,<FONT FACE="TAHOMA">±</FONT>1,<FONT FACE="TAHOMA">±2</FONT>,…</P>
+<B><P ALIGN="JUSTIFY">ct</B><SUB>h</SUB>(H+ k*<B>2</B>*<FONT FACE="SYMBOL">p</FONT>) = -1, &#9;k=0,<FONT FACE="TAHOMA">±</FONT>1,<FONT FACE="TAHOMA">±2</FONT>,…</P>
+<P ALIGN="JUSTIFY">&nbsp;</P>
+<P ALIGN="JUSTIFY">The<B> st<SUB>h</B></SUB>() function is determined as follows:</P>
+<P ALIGN="JUSTIFY"><IMG SRC="Image182.gif" WIDTH=485 HEIGHT=150></P>
+<B><P ALIGN="JUSTIFY">st</B><SUB>h</SUB>(<FONT FACE="SYMBOL">a</FONT>+ k*2<FONT FACE="SYMBOL">p</FONT>) = <B>st</B><SUB>h</SUB>(<FONT FACE="SYMBOL">a</FONT>), &#9;k=0,<FONT FACE="TAHOMA">±</FONT>1,<FONT FACE="TAHOMA">±2</FONT>,…</P>
+<P ALIGN="JUSTIFY">When H=<FONT FACE="SYMBOL">p</FONT>, asymmetry h=0, and function <B>st<SUB>h</B></SUB>() is a triangular analog of a sine function. Note the following equations:</P>
+<B><P ALIGN="JUSTIFY">st</B><SUB>h</SUB>(<FONT FACE="SYMBOL">a</FONT>) = <B>ct</B><SUB>h</SUB>(<FONT FACE="SYMBOL">a</FONT>+(3<FONT FACE="SYMBOL">p</FONT>+h)/2) </P>
+<B><P ALIGN="JUSTIFY">st</B><SUB>h</SUB>(<FONT FACE="SYMBOL">p</FONT>k) = 0, &#9;k=0,<FONT FACE="TAHOMA">±</FONT>1,<FONT FACE="TAHOMA">±2</FONT>,…</P>
+<B><P ALIGN="JUSTIFY">st</B><SUB>h</SUB>((<FONT FACE="SYMBOL">p</FONT>-h)/2+2<FONT FACE="SYMBOL">p</FONT>k) = 1, &#9;k=0,<FONT FACE="TAHOMA">±</FONT>1,<FONT FACE="TAHOMA">±2</FONT>,…</P>
+<B><P ALIGN="JUSTIFY">st</B><SUB>h</SUB>((3<FONT FACE="SYMBOL">p</FONT>+h)/2+2<FONT FACE="SYMBOL">p</FONT>k) = -1, &#9;k=0,<FONT FACE="TAHOMA">±</FONT>1,<FONT FACE="TAHOMA">±2</FONT>,…</P></BODY>
+</HTML>
+

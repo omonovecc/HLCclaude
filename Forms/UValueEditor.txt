@@ -1,0 +1,77 @@
+object ValueEditorForm: TValueEditorForm
+  Left = 254
+  Top = 133
+  BorderStyle = bsDialog
+  Caption = 'Value'
+  ClientHeight = 51
+  ClientWidth = 319
+  Color = clBtnFace
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  OldCreateOrder = True
+  Position = poScreenCenter
+  Scaled = False
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  PixelsPerInch = 96
+  TextHeight = 16
+  object LabelValue_: TLabel
+    Left = 6
+    Top = 7
+    Width = 32
+    Height = 16
+    Caption = '&Value'
+  end
+  object ButtonOk: TButton
+    Left = 248
+    Top = 6
+    Width = 70
+    Height = 20
+    Caption = 'O&k'
+    Default = True
+    ModalResult = 1
+    TabOrder = 2
+  end
+  object ButtonCancel: TButton
+    Left = 248
+    Top = 28
+    Width = 70
+    Height = 20
+    Cancel = True
+    Caption = 'Cancel'
+    ModalResult = 2
+    TabOrder = 3
+  end
+  object ButtonParameters: TButton
+    Left = 158
+    Top = 29
+    Width = 85
+    Height = 20
+    Caption = '&Parameters...'
+    TabOrder = 4
+    OnClick = ButtonParameterClick
+  end
+  object EditList: TComboBox
+    Left = 66
+    Top = 26
+    Width = 87
+    Height = 24
+    Style = csDropDownList
+    ItemHeight = 16
+    Sorted = True
+    TabOrder = 1
+    OnChange = EditValueChange
+  end
+  object EditValue: TEdit
+    Left = 66
+    Top = 6
+    Width = 175
+    Height = 20
+    AutoSize = False
+    TabOrder = 0
+    OnChange = EditValueChange
+  end
+end

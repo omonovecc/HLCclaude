@@ -1,0 +1,82 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<title>Subroutines and cycles</title>
+</head>
+
+<body background="fon.jpg">
+<b>
+
+<p align="center"><font color="#0000FF"><u>Subroutines and cycles</u></font></p>
+</b>
+
+<p>VHDL has following designs for duplication of logic:
+
+<ul>
+  <li>generate</li>
+  <li>loop</li>
+  <li>for loop</li>
+  <li>while loop</li>
+  <li>function</li>
+  <li>procedure</li>
+</ul>
+
+<p>These designs are synthesized in the logic, which is duplicated for each calling a
+subroutine and for each iterations of cycle.</p>
+
+<p>Indexes in cycles must be constants, otherwise logic is duplicated for all possible
+values of index that can give highly greater scheme.</p>
+
+<p><small>entity loop_stmt is<br>
+&nbsp; port (a: bit_vector (0 to 3); <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; m: out bit_vector (0 to 3));<br>
+end loop_stmt;<br>
+architecture example of loop_stmt is<br>
+begin<br>
+&nbsp; process (a)<br>
+&nbsp;&nbsp;&nbsp; variable b:bit;<br>
+&nbsp; begin<br>
+&nbsp;&nbsp;&nbsp; b := '1';<br>
+&nbsp;&nbsp;&nbsp; for i in 0 to 3 loop --don't need to declare i<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b := a(3-i) and b;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; m(i) &lt;= b;<br>
+&nbsp;&nbsp;&nbsp; end loop;<br>
+&nbsp; end process;<br>
+end example;</small></p>
+
+<p>Evaluation of amount of iterations must be possible In the cycle during compiling. This
+superimposes restrictions on while-a cycle (but какже for-a cycle). These cycles
+without fall must be finished on the condition, hanging only from metodological expression
+(calculated during compiling). But if cycle is finished on the condition, hanging from the
+signal, as a result will be got endless cycle.</p>
+
+<p>Cycles can end on exit, or separate iterations can be torn off on next. At exit
+симуляции or next can accelerate a process an симуляции, for the
+syntheses however, where each iteration выливается in the iron, speedup
+(functioning (working) a scheme) doubtful. On the contrary, exit or next can be
+synthesized in the logic, from which depends a following iteration that as a result gives
+a chain structure with the big delay of passing of signal.</p>
+
+<p>Function always ends return with the value of return. Return can be used and in
+procedures, but no value does not return</p>
+
+<p><small>entity subprograms is<br>
+&nbsp; port (a: bit_vector (0 to 2); <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; m: out bit_vector (0 to 2));<br>
+end subprograms;<br>
+architecture example of subprograms is<br>
+&nbsp; function simple (w, x, y: bit) return bit is<br>
+&nbsp; begin<br>
+&nbsp;&nbsp;&nbsp; return (w and x) or y;<br>
+&nbsp; end;<br>
+begin<br>
+&nbsp; process (a)<br>
+&nbsp; begin<br>
+&nbsp;&nbsp;&nbsp; m(0) &lt;= simple(a(0), a(1), a(2));<br>
+&nbsp;&nbsp;&nbsp; m(1) &lt;= simple(a(2), a(0), a(1));<br>
+&nbsp;&nbsp;&nbsp; m(2) &lt;= simple(a(1), a(2), a(0));<br>
+&nbsp; end process;<br>
+end example;</small></p>
+</body>
+</html>

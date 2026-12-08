@@ -1,0 +1,12 @@
+Describe = Код в формате Intel HEX для MC68HC08
+Masks = *.hex
+Script = 
+Translator = $CopyToOutputFile
+ExecuteDir = project
+Path = 
+OutputExt = hex
+BeforeDelFiles = 
+AfterDelFiles = 
+Intermediate =
+HelpIndex = 
+Icons = 

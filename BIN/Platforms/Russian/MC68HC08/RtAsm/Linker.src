@@ -1,0 +1,12 @@
+Describe = Объектный модуль для MC68HC08
+Masks = *.obj
+Script = 
+Translator = $ExeRelative(..\as\lnk.exe) -B$BaseDir $AbsObjectFiles -P$AbsTargetFileName -HCODE=hex
+ExecuteDir = translator
+Path = 
+OutputExt = esi
+BeforeDelFiles = 
+AfterDelFiles = 
+Intermediate =
+HelpIndex = 
+Icon = 

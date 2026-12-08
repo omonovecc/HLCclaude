@@ -1,0 +1,64 @@
+object FormMain: TFormMain
+  Left = 259
+  Top = 134
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsDialog
+  Caption = 'Demo "External parameter editor"'
+  ClientHeight = 69
+  ClientWidth = 261
+  Color = clBtnFace
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  OldCreateOrder = True
+  Position = poScreenCenter
+  Scaled = False
+  PixelsPerInch = 96
+  TextHeight = 13
+  object LabelText: TLabel
+    Left = 4
+    Top = 11
+    Width = 22
+    Height = 13
+    Caption = 'Text'
+  end
+  object CheckBox: TCheckBox
+    Left = 56
+    Top = 31
+    Width = 113
+    Height = 17
+    Caption = 'Flag'
+    TabOrder = 1
+  end
+  object ButtonOk: TButton
+    Left = 104
+    Top = 48
+    Width = 75
+    Height = 20
+    Caption = 'Ok'
+    Default = True
+    ModalResult = 1
+    TabOrder = 2
+  end
+  object ButtonCancel: TButton
+    Left = 184
+    Top = 48
+    Width = 75
+    Height = 20
+    Cancel = True
+    Caption = 'Cancel'
+    ModalResult = 2
+    TabOrder = 3
+  end
+  object Edit: TEdit
+    Left = 56
+    Top = 8
+    Width = 201
+    Height = 20
+    AutoSize = False
+    MaxLength = 40
+    TabOrder = 0
+  end
+end

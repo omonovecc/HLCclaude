@@ -1,0 +1,205 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<meta http-equiv="Content-Language" content="en-gb">
+<title>Test file format</title>
+</head>
+
+<body background="fon.jpg">
+<b>
+
+<p align="center"></b><font COLOR="#0000ff"><strong><u>Test file format</u></strong></p>
+</font>
+
+<p>File is kept lines, in which are located a commands.&nbsp;&nbsp;<br>
+Commentary is considered line, which begins from symbols &quot;;&quot;. The
+parameters specified in square brackets of rules can be absent.</p>
+
+<p>List of commands:</p>
+
+<blockquote>
+  <ul>
+    <li><a href="#SetValue">Set values</a></li>
+    <li><a href="#Assert">Check values</a></li>
+    <li><p align="left"><a href="#Wait">Time interval</a>
+    <li><p align="left"><a href="#Stop">Stop modeling</a></li>
+    <li><p align="left"><a href="#Gen">Generator</a></li>
+    <li><p align="left"><a href="#MemFile">Memory file</a></p>
+    </li>
+  </ul>
+</blockquote>
+<p align="left">See. &quot;<a href="#Example">Test example</a>&quot;</p>
+<hr>
+<p align="center"><u><a name="SetValue">Set value</a></u></p>
+<p><a href="#ItemName"> ItemName</a> = <a href="#ValueStr">ValueStr</a> [<a href="#Time">Time</a>]</p>
+<p>As <a name="ItemName">ItemName</a>  possible indicate name of contact of scheme or
+package: &quot;In1&quot; or
+&quot;Package1.In1&quot;. Possible install values of variable models (memory, registers, bits or flags):
+&quot;Package1.R1&quot;. If device is kept a coincide name (for instance, name of register and name of contact), before the name ItemName possible in addition indicate a type of the element in square brackets pin, mem or reg (for instance:
+[pin] In1=10,2]).</p>
+
+<p>Values <a name="ValueStr">ValueStr</a>  can to contain a textual line with the value, where in addition, after the comma possible to indicate a system of numeration (reckoning) of value.
+Specified numeration (reckoning) system acts on all rest values in commands before following change.</p>
+
+<p>Parameter <a name="Time">Time</a>  time of assignee command activations. Possible two
+variants:</p>
+
+<p><b>AT </b>TimeValue - in specified a moment of time<br>
+or<br>
+<b>AFTER</b> TimeValue - after last executed commands and after specified time lag</p>
+
+<p>TimeValue presents itself a time in picoseconds. In addition possible change a scale of time having indicated in addition type:<br>
+sec, ms, us, ns or ps.</p>
+
+<p>Saved alternative way of installing the values, for support of old format:</p>
+
+<p><b>SET</b> <a href="#ValueStr">ValueStr</a> <b>ON</b> <a href="#ItemName">ItemName</a>
+<b>AT</b> <a href="#Time">Time</a></p>
+
+<hr>
+<p align="center"><a name="Assert">Check values</a></p>
+
+<p align="left"><b>ASSERT</b> <a href="#ItemName"> ItemName</a> LogicOper <a href="#ValueStr"> ValueStr</a>
+[<a href="#Time">Time</a>] [<b>REPORT</b> String] [<b>SEVERITY</b> <a href="#MessageType"> MessageType</a>]</p>
+
+<p align="left">If condition is not executed is generated message with SEVERITY type and text REPORT. Type of reporting can take the following values: Warning, Message, Fatal, Error.</p>
+
+<p align="left">LogicOper:</p>
+
+<table border="1" width="25%">
+  <tr>
+    <td width="25%" align="center">=</td>
+    <td width="75%">Equal</td>
+  </tr>
+  <tr>
+    <td width="25%" align="center">/=</td>
+    <td width="75%">Not equal</td>
+  </tr>
+  <tr>
+    <td width="25%" align="center">&gt;</td>
+    <td width="75%">Great</td>
+  </tr>
+  <tr>
+    <td width="25%" align="center">&gt;=</td>
+    <td width="75%">Great or equal</td>
+  </tr>
+  <tr>
+    <td width="25%" align="center">&lt;</td>
+    <td width="75%">Less</td>
+  </tr>
+  <tr>
+    <td width="25%" align="center">&lt;=</td>
+    <td width="75%">Less or equal</td>
+  </tr>
+</table>
+
+<p>Saved alternative way of installing the values, for support of old format:</p>
+
+<p><b>SET</b> <a href="#ValueStr">ValueStr</a> <b>ON</b> <a href="#ItemName">ItemName</a>
+<b>AT</b> <a href="#Time">Time</a></p>
+
+<hr>
+<p align="center"><a name="Wait">Time interval</a></p>
+
+<p><b>WAIT</b> <a href="#Time">Time</a> - to install time activations in specified a moment of time<br>
+or<br>
+<b>WAIT</b> <b>FOR</b> <a href="#Time">Time</a> - to change time activations for specified time lag</p>
+
+<hr>
+<p align="center"><a name="Stop">Stop modeling</a></p>
+
+<p><b>STOP_</b> <a href="#Time">Time</a> - to stop modeling in specified a moment of time<br>
+or<br>
+<b>STOP_</b> <b>FOR</b> <a href="#Time">Time</a> - to stop modeling after specified time lag</p>
+
+<hr>
+<p align="center"><a name="Gen">Generator</a></p>
+
+<p><b>GENERATOR_</b> ItemName&nbsp; GenParams <b>END</b></p>
+
+<p>Keyword <b>GENERATOR_</b>  possible change word <b>GEN_</b>.</p>
+
+<p>As GenParams possible indicate parameters of generator. Each parameter is separated comma.</p>
+
+<table border="1" width="100%">
+  <tr>
+    <td width="50%"><b>COUNT_</b> <a href="#Value">Value</a></td>
+    <td width="50%">amount of events for generations</td>
+  </tr>
+  <tr>
+    <td width="50%">[<b>FROM_</b>] <a href="#Time">Time</a>&nbsp; <b>TO</b> Time</td>
+    <td width="50%">interval to activations</td>
+  </tr>
+  <tr>
+    <td width="50%">[<b>FROM_</b>] Time <b>RANGE</b> Time</td>
+    <td width="50%">interval to activations</td>
+  </tr>
+  <tr>
+    <td width="50%"><b>DELAY_</b> ( Time, Time, ... )</td>
+    <td width="50%">values of pauses between values</td>
+  </tr>
+  <tr>
+    <td width="50%"><b>INTERVAL_</b> Time</td>
+    <td width="50%">value of pause between values</td>
+  </tr>
+  <tr>
+    <td width="50%"><b>FREQUENCY_</b> Herz</td>
+    <td width="50%">frequency of appearance of values (Hz, KHz,
+      MHz, THz)</td>
+  </tr>
+  <tr>
+    <td width="50%"><b>FREQ_</b> Herz</td>
+    <td width="50%">frequency of appearance of values (Hz, KHz,
+      MHz, THz)</td>
+  </tr>
+  <tr>
+    <td width="50%"><b>DATA_</b> (ValueStr2 , ValueStr2, ... )&nbsp;</td>
+    <td width="50%">values</td>
+  </tr>
+  <tr>
+    <td width="50%"><b>FILE_</b> FileName</td>
+    <td width="50%">filename with values</td>
+  </tr>
+  <tr>
+    <td width="50%"><b>PHASE_</b> Time</td>
+    <td width="50%">delay before first value</td>
+  </tr>
+</table>
+<p>Unless specified values, the value of value will to increase on as from the zero value.</p>
+
+<p>Interval to generations by default is 1 ps.</p>
+
+<hr>
+<p align="center"><a name="MemFile">Memory file</a></p>
+
+<p>Load memory dump from <a href="Format%20memory.htm">memory file</a>:</p>
+
+<p><b>SETMEM </b> FileName <b>ON</b> <a href="#ItemName"> ItemName</a> [<a href="#Time">Time</a>]&nbsp;<br>
+or<b><br>
+LOAD </b> FileName <b>ON</b> ItemName [Time]</p>
+
+<p>Check memory dump with <a href="Format%20memory.htm">memory file</a>:</p>
+
+<p><b>DIFFMEM </b> FileName <b>ON</b> ItemName [Time]</p>
+
+<hr>
+<p align="center"><a name="Example">Test example</a></p>
+<p>; Install clock generator<br>
+<b>Gen_</b> InClk, <b>freq_</b> 10 MHz <b>end<br>
+<br>
+</b>; Install 6 on pin In1 at 1 ps<b><br>
+</b>In1=6,10 <b>at</b> 1 ps<br>
+<br>
+; Install 8 on pin In2 at 1 ps<b><br>
+</b>In3=8<br>
+<br>
+; Install 2 on pin In1 at 10001 ps<br>
+In1=2 <b>after</b> 10 ns<br>
+<b><br>
+</b>; Check value on pin<b><br>
+assert</b> Out1=10101,2 <b>at</b> 10 ms <b>report</b> &quot;Incorrect value&quot;
+<b>severity</b> ERROR</p>
+
+</body>
+</html>

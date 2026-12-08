@@ -1,0 +1,115 @@
+REGEDIT4
+
+[HKEY_CURRENT_USER\SOFTWARE\SynEdit\Lexics]
+"Version"=dword:00000005
+
+[HKEY_CURRENT_USER\SOFTWARE\SynEdit\Lexics\Text files]
+"File"="Text.csp"
+"Ext"="txt"
+"Default"=dword:00000001
+
+[HKEY_CURRENT_USER\SOFTWARE\SynEdit\Lexics\Pascal files]
+"File"="Pascal.csp"
+"Ext"="pas dpr"
+"Default"=dword:00000002
+
+[HKEY_CURRENT_USER\SOFTWARE\SynEdit\Lexics\C files]
+"File"="C.csp"
+"Ext"="c"
+"Default"=dword:00000003
+
+[HKEY_CURRENT_USER\SOFTWARE\SynEdit\Lexics\C++ files]
+"File"="Cpp.csp"
+"Ext"="cpp h hpp"
+"Default"=dword:00000004
+
+[HKEY_CURRENT_USER\SOFTWARE\SynEdit\Lexics\VHDL files]
+"File"="VHDL.csp"
+"Ext"="vhd vhdl"
+"Default"=dword:00000005
+
+[HKEY_CURRENT_USER\SOFTWARE\SynEdit\Lexics\INI files]
+"File"="ini.csp"
+"Ext"="ini reg"
+"Default"=dword:00000006
+
+[HKEY_CURRENT_USER\SOFTWARE\SynEdit\Lexics\BNF files]
+"File"="Bnf.csp"
+"Ext"="bnf bnh"
+"Default"=dword:00000007
+
+[HKEY_CURRENT_USER\SOFTWARE\SynEdit\Lexics\HTML files]
+"File"="HTML.csp"
+"Ext"="htm html"
+"Default"=dword:00000008
+
+[HKEY_CURRENT_USER\SOFTWARE\SynEdit\Lexics\Script files]
+"File"="script.csp"
+"Ext"="spt hsp"
+"Default"=dword:00000009
+
+[HKEY_CURRENT_USER\SOFTWARE\SynEdit\Lexics\Mem files]
+"File"="Mem.csp"
+"Ext"="mem"
+"Default"=dword:0000000a
+
+[HKEY_CURRENT_USER\SOFTWARE\SynEdit\Lexics\Tex files]
+"File"="Tex.csp"
+"Ext"="tex"
+"Default"=dword:0000000b
+
+[HKEY_CURRENT_USER\SOFTWARE\SynEdit\Lexics\Test files]
+"File"="tst.csp"
+"Ext"="tst"
+"Default"=dword:0000000c
+
+[HKEY_CURRENT_USER\SOFTWARE\SynEdit\Lexics\Intel HEX files]
+"File"="Hex.csp"
+"Ext"="hex"
+"Default"=dword:0000000d
+
+[HKEY_CURRENT_USER\SOFTWARE\SynEdit\Lexics\i8086 assembler files]
+"File"="i8086.csp"
+"Ext"="asm"
+"Default"=dword:0000000e
+
+[HKEY_CURRENT_USER\SOFTWARE\SynEdit\Lexics\i8051 assembler files]
+"File"="MCS51.csp"
+"Ext"="a51"
+"Default"=dword:0000000f
+
+[HKEY_CURRENT_USER\SOFTWARE\SynEdit\Lexics\AVR assembler files]
+"File"="AVR.csp"
+"Ext"="avr AT2313 AT2323"
+"Default"=dword:00000010
+
+[HKEY_CURRENT_USER\SOFTWARE\SynEdit\Lexics\MC68HC05 assembler files]
+"File"="MC68HC05.csp"
+"Ext"="MC6805"
+"Default"=dword:00000011
+
+[HKEY_CURRENT_USER\SOFTWARE\SynEdit\Lexics\MC68HC08 assembler files]
+"File"="MC68HC08.csp"
+"Ext"="MC6808"
+"Default"=dword:00000012
+
+[HKEY_CURRENT_USER\SOFTWARE\SynEdit\Lexics\MPA assembler files]
+"File"="MPA.csp"
+"Ext"="mpa"
+"Default"=dword:00000013
+
+[HKEY_CURRENT_USER\SOFTWARE\SynEdit\Lexics\Java files]
+"File"="Java.csp"
+"Ext"="java"
+"Default"=dword:00000014
+
+[HKEY_CURRENT_USER\SOFTWARE\SynEdit\Lexics\TMS370 assembler files]
+"File"="TMS370.csp"
+"Ext"="tms"
+"Default"=dword:00000015
+
+[HKEY_CURRENT_USER\SOFTWARE\SynEdit\Lexics\PIC17C4X assembler files]
+"File"="PIC17C4X.csp"
+"Ext"="pic"
+"Default"=dword:00000016
+

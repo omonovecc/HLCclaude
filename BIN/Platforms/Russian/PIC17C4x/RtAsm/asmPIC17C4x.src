@@ -1,0 +1,12 @@
+Describe = Текст на ассемблере для PIC17C4x
+Masks = *.asm, *.inc, *.pic
+Script = Scripts\PIC17C4x.ccs
+Translator = $ExeRelative(..\as\as.exe) -LasmPIC17C4x.dll $AbsSourceFileName
+ExecuteDir = translator
+Path = 
+OutputExt = obj
+BeforeDelFiles = 
+AfterDelFiles = 
+Intermediate =
+HelpIndex = ..\as\Help\Russian\AsmDescribe.Idx
+Icon = Icons\Asm.ico, Icons\Inc.ico, Icons\Asm.ico

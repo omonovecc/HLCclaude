@@ -1,0 +1,194 @@
+object ContactParametersForm: TContactParametersForm
+  Left = 469
+  Top = 389
+  HelpContext = 1
+  BorderStyle = bsDialog
+  Caption = 'Contact parameters'
+  ClientHeight = 201
+  ClientWidth = 261
+  Color = clBtnFace
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  HelpFile = 'Windows\ContactParameters.htm'
+  OldCreateOrder = True
+  Position = poScreenCenter
+  Scaled = False
+  OnCreate = FormCreate
+  OnHelp = FormHelp
+  PixelsPerInch = 120
+  TextHeight = 13
+  object LabelName: TLabel
+    Left = 8
+    Top = 35
+    Width = 27
+    Height = 13
+    Caption = 'Nam&e'
+  end
+  object LabelDimension: TLabel
+    Left = 8
+    Top = 62
+    Width = 48
+    Height = 13
+    Caption = '&Dimension'
+    FocusControl = EditDimension
+  end
+  object LabelCaption: TLabel
+    Left = 8
+    Top = 10
+    Width = 37
+    Height = 13
+    Caption = '&Caption'
+    FocusControl = EditCaption
+  end
+  object LabelModelType: TLabel
+    Left = 8
+    Top = 91
+    Width = 53
+    Height = 13
+    Caption = 'Model type'
+  end
+  object LabelInputType: TLabel
+    Left = 8
+    Top = 114
+    Width = 51
+    Height = 13
+    Caption = 'Input type'
+  end
+  object LabelPhysicalType: TLabel
+    Left = 8
+    Top = 137
+    Width = 63
+    Height = 13
+    Caption = 'Physical type'
+  end
+  object EditDimension: TSpinEdit
+    Left = 104
+    Top = 56
+    Width = 73
+    Height = 26
+    HelpContext = 1401
+    AutoSize = False
+    MaxLength = 7
+    MaxValue = 1000000
+    MinValue = 1
+    TabOrder = 2
+    Value = 1
+    OnKeyUp = EditDimensionKeyUp
+  end
+  object ComboBoxMType: TComboBox
+    Left = 104
+    Top = 112
+    Width = 73
+    Height = 22
+    HelpContext = 1402
+    Style = csOwnerDrawFixed
+    ItemHeight = 16
+    TabOrder = 4
+    Items.Strings = (
+      'IN'
+      'OUT'
+      'BI')
+  end
+  object ComboBoxCType: TComboBox
+    Left = 104
+    Top = 88
+    Width = 73
+    Height = 22
+    HelpContext = 1403
+    Style = csOwnerDrawFixed
+    ItemHeight = 16
+    TabOrder = 3
+    Items.Strings = (
+      'LINE'
+      'DOT'
+      'CLK'
+      'DOT/CLK'
+      'BUS'
+      'DOT/BUS')
+  end
+  object ButtonOk: TButton
+    Left = 184
+    Top = 8
+    Width = 73
+    Height = 21
+    Caption = 'O&k'
+    Default = True
+    ModalResult = 1
+    TabOrder = 8
+  end
+  object ButtonCancel: TButton
+    Left = 184
+    Top = 32
+    Width = 73
+    Height = 21
+    Cancel = True
+    Caption = 'Cancel'
+    ModalResult = 2
+    TabOrder = 9
+  end
+  object ButtonOutParameters: TButton
+    Left = 8
+    Top = 179
+    Width = 169
+    Height = 21
+    HelpContext = 1405
+    Caption = '&Out parameters'
+    TabOrder = 7
+    OnClick = ButtonOutParametersClick
+  end
+  object EditCaption: TEdit
+    Left = 104
+    Top = 9
+    Width = 73
+    Height = 20
+    AutoSize = False
+    MaxLength = 15
+    TabOrder = 0
+    Text = 'DATA'
+    OnChange = EditCaptionChange
+  end
+  object CheckHideValue: TCheckBox
+    Left = 8
+    Top = 159
+    Width = 169
+    Height = 17
+    Caption = 'Hide output value'
+    TabOrder = 6
+  end
+  object ComboBoxPType: TComboBox
+    Left = 104
+    Top = 136
+    Width = 73
+    Height = 22
+    HelpContext = 1403
+    Style = csOwnerDrawFixed
+    ItemHeight = 16
+    TabOrder = 5
+    Items.Strings = (
+      ''
+      'Z'
+      'OC'
+      'OE')
+  end
+  object EditName: TEdit
+    Left = 104
+    Top = 32
+    Width = 73
+    Height = 20
+    AutoSize = False
+    MaxLength = 15
+    TabOrder = 1
+    Text = 'DATA'
+  end
+  object CheckBox1: TCheckBox
+    Left = 80
+    Top = 32
+    Width = 17
+    Height = 17
+    TabOrder = 10
+    OnClick = CheckBox1Click
+  end
+end

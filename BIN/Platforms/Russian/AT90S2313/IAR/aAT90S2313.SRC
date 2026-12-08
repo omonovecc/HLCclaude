@@ -1,0 +1,12 @@
+Describe = Текст на ассемблере для AT90S2313
+Masks = *.asm, *.s90
+Script = Scripts\AT90S2313.ccs
+Translator = $Filter($ExeRelative(..\translators-support\iar-avr\msg.exe) --iar-avr, "C:\Apps\aavr.exe" $RelSourceFileName -v0 -s+ -w+ -r -I"C:\Apps\..\inc\" -t8)
+ExecuteDir = project
+Path = 
+OutputExt = r90
+BeforeDelFiles = 
+AfterDelFiles = 
+Intermediate =
+HelpIndex = 
+Icon = Icons\Asm.ico

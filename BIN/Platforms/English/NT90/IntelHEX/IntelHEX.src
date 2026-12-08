@@ -1,0 +1,12 @@
+Describe = Code in Intel HEX for NT90
+Masks = *.hex
+Script = Scripts\Hex.ccs
+Translator = $CopyToOutputFile
+ExecuteDir = project
+Path = 
+OutputExt = hex
+BeforeDelFiles = 
+AfterDelFiles = 
+Intermediate =
+HelpIndex = 
+Icon = Icons\Hex.ico

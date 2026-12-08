@@ -1,0 +1,721 @@
+<html>
+
+<head>
+<meta HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1251">
+<meta NAME="GENERATOR" CONTENT="Microsoft FrontPage 3.0">
+<meta NAME="Template" CONTENT="C:\PROGRAM FILES\MICROSOFT OFFICE\OFFICE\html.dot">
+<meta name="Microsoft Theme" content="none">
+<title>Making the device models</title>
+</head>
+
+<body background="fon.jpg">
+
+<p align="center"><strong>Making the device models</strong></p>
+
+<ol>
+  <li><font color="#000000"><a HREF="#HowCreateModel"><u>How to create model</u></a></font></li>
+  <li><font color="#000000"><a HREF="#ExternalModel"><u>External model</u></a></font></li>
+  <li><font color="#000000"><a HREF="#InternalMemoryUsing"><u>Use by internal memory model</u></a></font></li>
+  <li><font color="#000000"><a HREF="#CreateModelFunction"><u>Function of making an interface
+    models</u></a></font></li>
+  <li><font color="#000000"><a HREF="#ValueFormat"><u>Format of value on contact</u></a></font></li>
+  <li><font color="#000000"><a HREF="#IModel"><u>Interface models IModel</u></a></font></li>
+  <li><font color="#000000"><a HREF="#IHLCCAD"><u>IHLCCAD System Interface</u></a></font></li>
+  <li><font color="#000000"><u><a href="#IMemory">Interface of work with IMemory memory</a></u></font></li>
+  <li><font color="#000000"><a HREF="#Help"><u>Help on models</u></a></font></li>
+  <li><font color="#000000"><a HREF="#Example of model"><u>Example model</u></a></font></li>
+</ol>
+
+<p ALIGN="CENTER"><strong><font color="#000000"><a NAME="HowCreateModel"></a>How to create
+model</font></strong></p>
+<font size="3">
+
+<p>Sequence of steps when making models:</font>
+
+<ol>
+  <font size="3">
+  <li>To create (or open existing) project, in which is expected to describe device, which
+    hereinafter will possible use in other projects</li>
+  <li>To create new device</li>
+  <li>To edit its body (this body will appear on the scheme, where you will use this device):
+    create contacts of necessary type and dimensionality, install sizes of body etc.</li>
+  <li>In parameters of body a pointer a name DLL file (in which inheres model) and name models</li>
+</ol>
+
+<p>Hereon device possible to use.</p>
+</font>
+
+<p ALIGN="CENTER"><strong><font COLOR="#008080"><a NAME="ExternalModel"></a></font>External
+model</strong></p>
+<font size="2">
+
+<p></font>Model presents itself an interface, which situated in external performed file
+(dynamic library DLL), ensuring modeling of functioning (working) a device in system.
+Library must contain a function, which creates an interface and returns on it pointer
+(description of interface models and other structures, connected with modeling, described
+in the modula IntTypes.pas). Each device model must уметь to build VHDL its
+functioning description that ensure an automatic building VHDL-a text for schemes, to
+which is used this device.<font size="3"> </p>
+
+<p>In general sense a model must serve on leaving a device of value depending on values on
+entering a device and its internal condition. Model can be actuated in one of following
+two situations (sometimes in both):</font>
+
+<ul>
+  <li><font size="3">OnChange - </font>occurred change on contacts of device</li>
+  <li><font size="3">ExecAfter - </font>pass specified time</li>
+</ul>
+<font size="3">
+
+<p>The First way suitable to describe a functioning (working) a different logic (when on
+entry pay output), but second - processors, pulsing generators etc.</p>
+</font><font COLOR="#008080" size="5">
+
+<p align="center"></font><strong><font COLOR="#008080" size="3"><a
+NAME="InternalMemoryUsing"></a></font>Use by internal memory model</strong><font
+COLOR="#008080" size="3"></p>
+</font><font size="3">
+
+<p>System affords models a mechanism of work with the memory. You may create a memory
+(select a block of specified size) or impose on the area already created earlier memories.
+In any event you will be afforded interface IMemory through which you will be able to work
+with this memory. Herewith you may get a pointer on memory itself (pointer) and work with
+her straight (this can turn out to be greatly more production).&nbsp; However if the whole
+work with the memory you realize through the interface, you will be able in the system to
+examine a route of this memory for any time from смоделированного range.</p>
+</font>
+
+<p>So imperative is recommended at the development of devices of type RAM, ROM etc. (where
+contents of memories greatly therefor, who uses a model) use an internal mechanism of
+memory HLCCAD.</p>
+<font COLOR="#008080">
+
+<p ALIGN="CENTER"></font><strong><font color="#000000"><a NAME="CreateModelFunction"></a>Function
+of making an interface models</font></strong><font COLOR="#008080"></p>
+</font>
+
+<p>This function must be imported from the dynamic library and have a name ИМЯ_Init,
+where NAME - a name of procedure, specified for the body of device in parameters of
+modeling in editor. Format to functions following:<br>
+<small><strong><font COLOR="#0000ff">TInit = function(HLCCAD: IHLCCAD; Action:
+integer):IModel; stdcall;</font></strong></small><br>
+<small>&nbsp; HLCCAD - </small>interface of work with system<small><br>
+&nbsp; Action - </small>indicates for what is created model</p>
+
+<blockquote>
+  <ul>
+    <li>acModel = 1; // for modeling</li>
+    <li>acVHDL = 2; // VHDL generations</li>
+    <li>acCPU = 3; // disassembling</li>
+  </ul>
+</blockquote>
+
+<p>Example<br>
+<small>function ROM_Init(HLCCAD: IHLCCAD; Action: integer):IModel; stdcall;<br>
+begin<br>
+&nbsp; Result:=TROM.Create(HLCCAD, Action);<br>
+end;</small></p>
+
+<p ALIGN="CENTER"><strong><font color="#000000"><a NAME="ValueFormat"></a>Format of value
+on contact</font></strong><font COLOR="#008080"></p>
+
+<p></font>Value on the contact is presented by the binary line, length complying with
+dimensionality of contact. Input value can contain the following symbols:<br>
+0,1 - logical values 0 and 1 on lines<big><br>
+</big>U - impossible define condition of line<big><br>
+</big>P - forbidden condition on lines<big><br>
+</big>Z - condition of high resistance on lines</p>
+
+<p>The output value installed by the model, must contain ONLY symbols '0','1 and 'Z.</p>
+
+<p ALIGN="CENTER"><font color="#000000"><strong><u><big><a NAME="IModel"></a></big></u>Interface
+models IModel</strong></font></p>
+
+<p><font face="Courier New"><small>IModel = interface(IUnknown)<br>
+&nbsp; function&nbsp; Correct:boolean;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; stdcall;<br>
+&nbsp; function&nbsp; Options:longint;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; stdcall;<br>
+&nbsp; function&nbsp; MemorySize:longint;&nbsp;&nbsp; stdcall;<br>
+&nbsp; procedure AutoStart; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+stdcall;<br>
+&nbsp; procedure OnChanged; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+stdcall;<br>
+&nbsp; function&nbsp; ExecAfter:comp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; stdcall;<br>
+&nbsp; function&nbsp; VHDLGetName: PChar;&nbsp;&nbsp; stdcall;<br>
+&nbsp; procedure VHDLBuildDescribe;&nbsp;&nbsp;&nbsp; stdcall;<br>
+&nbsp; procedure ShowForms; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+stdcall;<br>
+&nbsp; function&nbsp; Version:integer;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; stdcall; <br>
+&nbsp; procedure Syn(AParam: integer); stdcall;<br>
+&nbsp; procedure OnDestroy; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+stdcall;<br>
+&nbsp; procedure DizAssembler(Data:Pointer; var AsmLine, LabelLine, DebugLine :
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; PChar); stdcall;<br>
+&nbsp; function&nbsp; GetInstrSize(Data : byte):integer; stdcall;<br>
+end;<br>
+</small></font><big><br>
+</big><strong><font color="#0000FF"><small>function Correct:boolean; stdcall</small></font><font
+color="#000000">;</font></strong><big><br>
+</big>Returns True, if model was created successfully and body of device corresponds given
+models (has all necessary contacts, dimensionality of contacts verne etc.) For instance,
+reverser must have always 2 contacts of alike dimensionality.<br>
+<big><br>
+</big><strong><font color="#0000FF"><small>function Options:longint; stdcall;</small></font></strong><big><br>
+</big>This function defines parameters of device - what models are used (calling on a time
+or when changing the values), how much memories uses a model (concerns only memories, used
+through facility HLCCAD) etc.:<br>
+<small>&nbsp; flRead&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; =&nbsp; 1; // </small>requires
+memory with access on reading<small><br>
+&nbsp; flWrite&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; =&nbsp; 2; // </small>requires
+memory with access on record<br>
+<small>&nbsp; flReadWrite =&nbsp; 3; // </small>requires memory with access on
+reading/record<br>
+<small>&nbsp; flOnChange =&nbsp; 4; // </small>to actuate model when changing the values
+on contacts<br>
+<small>&nbsp; flOnTime&nbsp;&nbsp;&nbsp;&nbsp; =&nbsp; 8; // </small>to actuate model
+through specified gap of time<br>
+<small>&nbsp; flCPU&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; =16; // </small>given
+model - CPU<small><br>
+</small><big><br>
+<strong><a name="MemorySize"></a></big><font color="#0000FF"><small>function
+MemorySize:longint; stdcall;</small></font></strong><big><br>
+</big>Returns volume of required memory in bits (required right of access to memories are
+referenced in Options)<br>
+<big><br>
+</big><strong><font color="#0000FF"><small>procedure AutoStart; stdcall; </small></font></strong><big><br>
+</big>Caused during 0 for initializing (presence unnecessary). In this procedure is
+initialized memory, variable.<br>
+<big><br>
+</big><strong><font color="#0000FF"><small>procedure OnChanged; stdcall;</small></font></strong><big><br>
+</big>Caused when changing the values on contacts (if specified in Options)<big><br>
+<br>
+<strong><a name="ExecAfter"></a></big><font color="#0000FF"><small>function
+ExecAfter:comp; stdcall;</small></font></strong><big><br>
+</big>Caused in certain time lags, if specified in Options. The first is once caused at a
+moment of the time 0, must return a time in picoseconds, through which is required its
+cause once again (-1 if more its cause does not follow).&nbsp; If will constantly return 0
+- modeling looped.<br>
+<big><br>
+</big><strong><font color="#0000FF"><small>function VHDLGetName: PChar; stdcall;</small></font></strong><big><br>
+</big>To return name of device for generated devices on VHDL<br>
+<big><br>
+<strong><a name="VHDLBuildDescribe"></a></big><font color="#0000FF"><small>procedure
+VHDLBuildDescribe; stdcall;</small></font></strong><big><br>
+</big>To build VHDL description of functioning (working) a device<br>
+<big><br>
+</big><font color="#0000FF"><small><strong>procedure ShowForms; stdcall;</strong></small></font><big><br>
+</big>To show forms, created by model (is caused at choice of corresponding command in
+system)</p>
+
+<p><font color="#0000FF"><strong><small>function&nbsp;
+Version:integer;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; stdcall; </small><br>
+</strong></font>To return version models</p>
+
+<p><font color="#0000FF"><strong><small>procedure Syn(AParam: integer); stdcall;</small><br>
+</strong></font>This method is caused for functioning (working) with windows models.
+Caused through IHLCCAD method only CallSyn.</p>
+
+<p><font color="#0000FF"><strong><small>procedure OnDestroy;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; stdcall;</small><br>
+</strong></font>Method is caused before removing models.</p>
+
+<p><font color="#0000FF"><strong><small>procedure DizAssembler(Data:Pointer; var AsmLine,
+LabelLine, DebugLine : &nbsp;PChar); stdcall;</small><br>
+</strong></font>Method of disassembling. Sent pointer to the chain a byte to be
+disassembled.<font color="#000000"><br>
+<small>AsmLine - </small>mnemonics of command<br>
+<small>LabelLine - </small>lebel<br>
+<small>DebugLine - </small>debugging information<br>
+</font>If mnemonics or debugging information occupy more one line, they are presented in
+the manner of one divided by symbol #13#10<br>
+</p>
+
+<p><font color="#0000FF"><strong><small>function&nbsp; GetInstrSize(Data : byte):integer;
+stdcall;<br>
+</small></strong></font>To get a size an иструкции in bytes on the first byte.</p>
+<font COLOR="#008080">
+
+<p ALIGN="CENTER"></font><strong><font color="#000000"><u><a NAME="IHLCCAD"></a></u>IHLCCAD
+System Interface</font></strong></p>
+
+<p><small><font face="Courier New">IHLCCAD = interface(IUnknown)<br>
+&nbsp; function&nbsp; GetDeviceParamsCount:integer; stdcall;<br>
+&nbsp; function&nbsp; GetDeviceParam(n : integer):PChar; stdcall;<br>
+&nbsp; function&nbsp; GetContactCount:longint; stdcall;<br>
+&nbsp; function&nbsp; GetContact(Name : PChar):pointer; stdcall;<br>
+&nbsp; function&nbsp; GetContactAt(i : integer):pointer; stdcall;<br>
+&nbsp; function&nbsp; LinkFault:boolean; stdcall;<br>
+&nbsp; function&nbsp; GetContactName(Contact: pointer):PChar; stdcall;<br>
+&nbsp; function&nbsp; GetContactOptions(Contact : pointer):word; stdcall;<br>
+&nbsp; function&nbsp; GetContactType(Contact : pointer):word; stdcall;<br>
+&nbsp; function&nbsp; GetDeviceDelay:comp; stdcall;<br>
+&nbsp; function&nbsp; GetContactDim(Contact : pointer):longint; stdcall;<br>
+&nbsp; function&nbsp; GetContactRWOptions(C: pointer):integer; stdcall;<br>
+&nbsp; procedure InsertContact(AName : PChar; ADim : integer; PContact : pointer; AOptions
+: integer); stdcall;<br>
+&nbsp; procedure ErrorMsg(Code : integer; Param : pointer); stdcall;<br>
+&nbsp; function&nbsp; TerminationOn:boolean; stdcall;<br>
+&nbsp; function&nbsp; MainHandle: HWND; stdcall;<br>
+&nbsp; function&nbsp; CreateValue(AName: PChar; AAddr,ASize: integer) : Pointer; stdcall;<br>
+&nbsp; function&nbsp; ReadValue(Addr,Count : longint):PChar; stdcall;<br>
+&nbsp; procedure WriteValue(Addr : longint; Value : PChar); stdcall;<br>
+&nbsp; function&nbsp; LoadMemoryFromTextFile(ACapacity : integer; AName : &nbsp;&nbsp;
+PChar):integer; stdcall;<br>
+&nbsp; procedure InsertVHDLString(S: PChar); stdcall;<br>
+&nbsp; function&nbsp; GetContactValue(Contact : pointer):PChar; stdcall;<br>
+&nbsp; function&nbsp; GetValidContactValue(Contact : pointer):PChar; stdcall;<br>
+&nbsp; procedure SetContactValue(Contact : pointer; Value : PChar); stdcall;<br>
+&nbsp; procedure SetZ(Contact : pointer); stdcall;<br>
+&nbsp; procedure SetRTContactValue(Contact: pointer; Value: PChar); stdcall;<br>
+&nbsp; procedure CallSyn(AModel: IModel; AParam: integer); stdcall;<br>
+&nbsp; function&nbsp; GetTime:comp; stdcall; <br>
+&nbsp; Procedure ReadBytes(Addr,Count : integer; Var Buf); stdcall;<br>
+&nbsp; Procedure WriteBytes(Addr,Count : integer; Var Buf); stdcall;<br>
+&nbsp; Function&nbsp; CreateMemory(Size : integer; Name : PChar) : integer; stdcall;<br>
+&nbsp; Function&nbsp; mReadValue(Index,Addr,Count : integer):PChar; stdcall;<br>
+&nbsp; Procedure mWriteValue(Index,Addr : integer; Value : PChar); stdcall;<br>
+&nbsp; Procedure mReadBytes(Index,Addr,Count : integer; Var Buf); stdcall;<br>
+&nbsp; Procedure mWriteBytes(Index,Addr,Count : integer; Var Buf); stdcall;<br>
+&nbsp; Function&nbsp; mLoadMemoryFromTextFile(Index : integer; ACapacity : integer; AName
+: PChar):integer; stdcall;<br>
+&nbsp; function&nbsp; mCreateValue(Index : integer; AName: PChar; AAddr,ASize: integer) :
+Pointer; stdcall;<br>
+end;</font></small></p>
+
+<p><font color="#0000FF"><small><strong>function GetDeviceParamsCount:integer; stdcall;</strong><br>
+</small></font>Returns number of parameters (строковых) devices<br>
+<big><br>
+</big><small><font color="#0000FF"><strong>function GetDeviceParam(n : integer):PChar;
+stdcall;</strong></font></small><big><br>
+</big>Returns a parameter on the index (as from 0). First parameter will be sent full
+filename, for file of project, specified in line &quot;Parameter&quot; in window &quot;<a
+href="../Windows/DeviceParameters.htm">Parameters of device</a>&quot;<br>
+<big><br>
+</big><small><font color="#0000FF"><strong>function GetContactCount:longint; stdcall;</strong></font></small><big><br>
+</big>Returns number of contacts in device<br>
+<big><br>
+</big><font color="#0000FF"><small><strong>function GetContact(Name : PChar):pointer;
+stdcall;</strong></small></font><big><br>
+</big>Returns a pointer on the contact with the specified name.<big><br>
+<br>
+</big><font color="#0000FF"><small><strong>function GetContactAt(i : integer):pointer;
+stdcall;</strong></small></font><big><br>
+</big>Returns pointer on contact on index (as from 0)<br>
+<big><br>
+</big><font color="#0000FF"><small><strong>function LinkFault:boolean; stdcall;</strong></small></font><big><br>
+</big>Returns True if after last calling although one calling GetContact was unsuccessful.<br>
+<big><br>
+</big><font color="#0000FF"><small><strong>function GetContactName(Contact:
+pointer):PChar; stdcall;</strong></small></font><big><br>
+</big>To get name of contact on pointer<br>
+<big><br>
+</big><font color="#0000FF"><small><strong>function GetContactOptions(Contact :
+pointer):word; stdcall;</strong></small></font><big><br>
+</big>To Get parameters of contact. As far as exists several types of contacts and
+depending on their types device model can behave on different, the model has a possibility
+to get a type of interesting contact. Possible values:
+
+<ul>
+  <li><font size="2" face="Courier New">mtIn&nbsp; = 0; - </font>simple input</li>
+  <li><font size="2" face="Courier New">mtOut = 1; - </font>simple output</li>
+  <li><font size="2" face="Courier New">mtBi&nbsp;&nbsp;= 2; - </font>bidirectional</li>
+  <li><font size="2" face="Courier New">mtZ&nbsp;&nbsp;&nbsp;= 3; - </font>output with
+    Z-condition</li>
+  <li><font size="2" face="Courier New">mtOC&nbsp; = 4; - </font>bidirectional with an open
+    collector</li>
+  <li><font size="2" face="Courier New">mtOE&nbsp; = 5; - </font>bidirectional with an open
+    эмиттером</li>
+</ul>
+
+<p><font color="#0000FF"><small><strong>function GetContactType(Contact : pointer):word;
+stdcall;<br>
+</strong></small></font>To Get a type of the contact. This function is used seldom, as far
+as, as a rule, type of the contact does not play essential dug device models when making.
+Possible values:
+
+<ul>
+  <li><font size="2" face="Courier New">ctLine &nbsp;&nbsp;= 0; - </font>line</li>
+  <li><font size="2" face="Courier New">ctDOT &nbsp;&nbsp;&nbsp;= 1; - </font>line with
+    reverser</li>
+  <li><font size="2" face="Courier New">ctClk &nbsp;&nbsp;&nbsp;= 2; - </font>falling edge</li>
+  <li><font size="2" face="Courier New">ctDOTClk&nbsp;= 3; - </font>risinge edge</li>
+  <li><font size="2" face="Courier New">ctBus &nbsp;&nbsp;&nbsp;= 4; - bus </font></li>
+  <li><font size="2" face="Courier New">ctDOTBus = 5; - </font>bus with reverser</li>
+</ul>
+
+<p><font color="#0000FF"><small><strong>function GetDeviceDelay:comp; stdcall;<br>
+</strong></small></font>To get delay of device in picoseconds (time of operating)<br>
+<big><br>
+</big><font color="#0000FF"><small><strong>procedure ErrorMsg(Code : integer; Param :
+pointer); stdcall;</strong></small></font><big><br>
+</big>To give a report on the mistake. Model can generate a report on the mistake with the
+help of this functions, which will come up for system in the special window of reporting
+and will allow quickly to find a scheme and device with the mistake. Code - a code of
+error, Param - a parameter. Possible codes:<font size="3"></p>
+
+<p></font><font face="Courier New"><font size="2">erContactsCount&nbsp;= 1; // Incorrect
+number of contacts (Param must be nil)<br>
+erContactType&nbsp;&nbsp;&nbsp;= 2; // Incorrect type of contact (Param - pointer on
+contact)<br>
+erContactDim&nbsp;&nbsp;&nbsp;&nbsp;= 3; // Incorrect dimensionality of contact (Param -
+pointer on contact)<br>
+erContactFind&nbsp;&nbsp;&nbsp;= 4; // Mistake of searching contact (Param - Pchar -
+expected name)<br>
+</font><small>erContactAccess = 5; // Access Mistake to contact (inadmissible address)
+(Param - pointer on contact)<br>
+erVHDLAbsent&nbsp;&nbsp;&nbsp; = 6; // Has Not VHDL descriptions (Param must be nil)<br>
+erParameters&nbsp;&nbsp;&nbsp; = 7<small>;</small> // Incorrect parameter</small></font></p>
+
+<p><font color="#0000FF"><small><strong>function GetContactDim(Contact : pointer):longint;
+stdcall;</strong><br>
+</small></font>Returns dimensionality of contact.<big><br>
+<br>
+<a name="GetContactRWOptions"></a></big><font color="#0000FF"><small><strong>function
+GetContactRWOptions(C: pointer):integer; stdcall; </strong></small></font><big><br>
+</big>Returns flags, indicating, what access possible when addressing to value on this
+contact:<br>
+<font face="Courier New"><small>flRead&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 1; //<small> </small>reading
+(input, bidirectional)<br>
+flWrite&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 2; //<small> </small>record (different output,
+bidirectional)<br>
+flReadWrite = 3; //<small> </small>reading and record (bidirectional)</small><br>
+</font><big><br>
+<strong><a name="InsertContact"></a></big><font color="#0000FF"><small>procedure
+InsertContact(AName : PChar; ADim : integer; PContact : pointer; AOptions :&nbsp;&nbsp;
+integer); stdcall;</small></font></strong><big><br>
+</big>For processors (in Options installed by flCPU): finds a contact with AName name and
+places a pointer on it in PContact, checks that dimensionality of contact complied with
+ADim, but parameters with AOptions and in the event of the mistake gives a message.<br>
+<big><br>
+<strong><a name="TerminationOn"></a></big><font color="#0000FF"><small>function
+TerminationOn:boolean; stdcall;</small></font></strong><big><br>
+</big>If model executes in OnChange methods or ExecAfter round-robin actions long-lasting
+on a time, not возвращая control in the system, it must seasonly interview this
+function and in the event of True immediately finish an execution that ensure a correct
+stop of modeling on the request of user.<br>
+<big><br>
+</big><font color="#0000FF"><strong><small>function&nbsp; MainHandle: HWND; stdcall;</small><br>
+To get Handle main system.<br>
+<small><br>
+function&nbsp; CreateValue(AName: PChar; AAddr,ASize: integer) : Pointer; stdcall;</small></strong><br>
+</font>To create variable models with the name AName, situated to AAddr (in bits), size
+ASize bit.</p>
+
+<p><font color="#0000FF"><small><strong>function ReadValue(Addr,Count : longint):PChar;
+stdcall;</strong></small></font><big><br>
+</big>To read Off Addr address (bit number) Count bit. Returns a line, containing '0 and
+'1.<big><br>
+<br>
+</big><font color="#0000FF"><small><strong>procedure WriteValue(Addr : longint; Value :
+PChar); stdcall;</strong></small></font><big><br>
+</big>To write Value binary value (line is kept '0 and '1') in memory to Addr (bit number)<br>
+<big><br>
+<strong><a name="LoadMemoryFromTextFile"></a></big><font color="#0000FF"><small>function
+LoadMemoryFromTextFile(ACapacity : integer; AName :</strong> <strong>PChar):integer;
+stdcall;</strong></small></font><big><br>
+</big>To read in the memory not more ACapacity byte from AName textual file in the format
+of file of lace trim <a href="Format%20memory.htm">ROM</a>.</p>
+
+<p><font color="#0000FF"><small><strong>procedure InsertVHDLString(S: PChar); stdcall;</strong></small></font><big><br>
+</big>To insert a next textual line of description of functioning (working) a device on
+VHDL.</p>
+
+<p align="center"><font color="#000000"><strong>Facilities available only during modeling
+(in OnChanged and ExecAfter)</strong></font></p>
+
+<p><font color="#0000FF"><small><strong>function GetContactValue(Contact : pointer):PChar;
+stdcall;</strong><br>
+</small></font>To get a value on the contact.<big><br>
+<br>
+</big><font color="#0000FF"><small><strong>function GetValidContactValue(Contact :
+pointer):PChar; stdcall;</strong></small></font><big><br>
+</big>To get value from contact in the manner of binary line (ONLY symbols '0 and '1')<big><br>
+<br>
+</big><font color="#0000FF"><small><strong>procedure SetContactValue(Contact : pointer;
+Value : PChar); stdcall;</strong></small></font><big><br>
+</big>To install a value on the contact (binary line, containing symbols '0','1','Z').<big><br>
+<br>
+</big><font color="#0000FF"><small><strong>procedure SetZ(Contact : pointer); stdcall;</strong></small></font><big><br>
+</big>To install Z-condition on contact (similarly calling SetContactValue with line,
+filled 'Z')</p>
+
+<p><font color="#0000FF"><strong><small>procedure CallSyn(AModel: IModel; AParam:
+integer); stdcall;</small><br>
+</strong></font>To call method</p>
+
+<p><strong><strong><font color="#0000FF"><small>function GetTime:comp; stdcall; </small><br>
+</font></strong></strong>To get a current model time.</p>
+
+<p><font color="#0000FF"><strong><small>Procedure ReadBytes(Addr,Count : integer; Var
+Buf); stdcall;</small><br>
+</strong></font>To read a block given from the memory from Addr address (in bytes) by the
+size Count byte in Buf buffer.</p>
+
+<p><font color="#0000FF"><strong><small>Procedure WriteBytes(Addr,Count : integer; Var
+Buf); stdcall;</small><br>
+</strong></font>To write a block given in the memory from Addr address (in bytes) by the
+size Count byte from Buf buffer.</p>
+
+<p><font color="#0000FF"><strong><small>Function CreateMemory(Size : integer; Name :
+PChar) : integer; stdcall;</small><br>
+</strong></font>To create a memory model by the size Size bit with Name name. Function
+returns a number memory models, on which will is produced access. Main memory in this case
+not it is available.</p>
+
+<p><font color="#0000FF"><strong><small>Function mReadValue(Index,Addr,Count :
+integer):PChar; stdcall;</small><br>
+</strong></font>To read from the memory with Index number from the address Addr (in bits)
+Count bit.</p>
+
+<p><font color="#0000FF"><strong><small>Procedure mWriteValue(Index,Addr : integer; Value
+: PChar); stdcall;</small><br>
+</strong></font>To write In the memory with Index number from the address Addr (in bits)
+Count bit a value Value.</p>
+
+<p><font color="#0000FF"><strong><small>Procedure mReadBytes(Index,Addr,Count : integer;
+Var Buf); stdcall;</small><br>
+</strong></font>To read a block given from the memory with Index number from the address
+Addr (in bytes) by the size Count byte in Buf buffer.</p>
+
+<p><font color="#0000FF"><strong><small>Procedure mWriteBytes(Index,Addr,Count : integer;
+Var Buf); stdcall;</small><br>
+</strong></font>To write a block given in the memory with Index number from the address
+Addr (in bytes) by the size Count byte from Buf buffer.</p>
+
+<p><font color="#0000FF"><strong><small>Function mLoadMemoryFromTextFile(Index : integer;
+ACapacity : integer; AName : PChar):integer; stdcall;</small><br>
+</strong></font>To Read in the memory with the number Index not more ACapacity byte from
+AName textual file in the format of file of lace trim <a href="Format%20memory.htm">ROM.</a></p>
+
+<p><strong><font color="#0000FF"><small>function&nbsp;mCreateValue(Index : integer; AName:
+PChar; AAddr,ASize: integer) : Pointer; stdcall;</small></font><br>
+</strong>To create variable models with the name AName, situated in memories with Index
+number to AAddr (in bits), size ASize bit.</p>
+
+<p align="center"><font color="#000000"><b><a name="IMemory">Interface of work with
+IMemory memory</a></b></font></p>
+
+<p align="left"><font size="2">IMemory = interface(IUnknown)<br>
+&nbsp; procedure Map(aName: PChar; aBitAddr, aBitSize, aBitOffset, aBPW: integer;
+aOptions: word;&nbsp;&nbsp; Var IMem : IMemory); stdcall;<br>
+&nbsp; function&nbsp; GetPtr:pointer; stdcall;// Return first byte ptr for direct access<br>
+&nbsp; procedure ReadBits (aBitAddr, aBitSize: integer; aDst: pointer); stdcall;<br>
+&nbsp; procedure WriteBits (aBitAddr, aBitSize: integer; aSrc: pointer); stdcall;<br>
+&nbsp; procedure WriteBytes(aByteAddr, aByteSize: integer; aSrc: pointer); stdcall;<br>
+&nbsp; procedure ReadStr(aBitAddr, aBitCount: integer; aDst: PChar); stdcall;<br>
+&nbsp; procedure WriteStr(aBitAddr, aBitCount: integer; aSrc: PChar); stdcall;<br>
+&nbsp; procedure Readln(aDst: pointer); stdcall; // write all!<br>
+&nbsp; procedure Writeln(aSrc: pointer); stdcall; // write all - Optimized!<br>
+&nbsp; function LoadFromFile(aFileName: PChar):boolean; stdcall;<br>
+end;</font></p>
+
+<p align="left"><b><font color="#0000FF" size="2">&nbsp; procedure Map(aName: PChar;
+aBitAddr, aBitSize, aBitOffset, aBPW: integer; aOptions: word;&nbsp;&nbsp; Var IMem :
+IMemory); stdcall;<br>
+</font></b>Creates new memory, assessed on эту.&nbsp;<br>
+<font size="2">aName - name of new memory (will be seen in system)<br>
+aBitAddr - with what address (in old memories) will begin create memory<br>
+aBitSize - size of new memory in bits<br>
+aBitOffset - offset with which will begin addressing a new memory (i.e. turned to equal
+aBitOffset in new memories you get ditto that in old memories to aBitAddr)<br>
+aBPW - number a bit in word for new memory<br>
+aOptions - adjusting a memory (type of the most memory and type of access):<br>
+&nbsp; atRegister = 0;<br>
+&nbsp; atFlag&nbsp; = 1;<br>
+&nbsp; atBit&nbsp; = 2;<br>
+&nbsp; atMemory = 3;<br>
+&nbsp; atRead = 256;<br>
+&nbsp; atWrite = 512;<br>
+&nbsp; atHide = 1024;<br>
+IMem - </font>pointer on which will be brought interface for access to new memories</p>
+
+<p><font color="#0000FF" size="2"><b>function&nbsp; GetPtr:pointer; stdcall;<br>
+</b></font>Returns a pointer on the area of memory for the direct access.</p>
+
+<p><font color="#0000FF" size="2"><b>procedure ReadBits (aBitAddr, aBitSize: integer;
+aDst: pointer); stdcall;<br>
+</b></font>Reads aBitCount bit from the memory from aBitAddr address in the buffer aDst.</p>
+
+<p><font color="#0000FF" size="2"><b>procedure WriteBits (aBitAddr, aBitSize: integer;
+aSrc: pointer); stdcall;<br>
+</b></font>Writes aBitCount bit in the memory from aBitAddr address from the buffer aSrc.</p>
+
+<p><font size="2"><b><font color="#0000FF">procedure WriteBytes(aByteAddr, aByteSize:
+integer; aSrc: pointer); stdcall;</font></b><br>
+</font>Writes aByteCount byte in the memory from aByteAddr address from the buffer aSrc.</p>
+
+<p><font size="2"><b><font color="#0000FF">procedure ReadStr(aBitAddr, aBitCount: integer;
+aDst: PChar); stdcall;</font></b><br>
+</font>Reads aBitCount bit from the memory from aBitAddr address in the binary line aDst.</p>
+
+<p><font size="2"><b><font color="#0000FF">procedure WriteStr(aBitAddr, aBitCount:
+integer; aSrc: PChar); stdcall;</font></b><br>
+</font>Writes aBitCount bit in the memory from aBitAddr address from the binary line aSrc.</p>
+
+<p><font size="2"><b><font color="#0000FF">procedure Readln(aDst: pointer); stdcall;&nbsp;</font></b><br>
+</font>Reads the whole memory in aDst buffer</p>
+
+<p><font size="2"><b><font color="#0000FF">procedure Writeln(aSrc: pointer);
+stdcall;&nbsp;</font></b>f<br>
+</font>Writes the whole memory from aSrc buffer</p>
+
+<p><font color="#0000FF" size="2"><b>function LoadFromFile(aFileName: PChar):boolean;
+stdcall;</b><br>
+</font>Loads in the memory given from aFileName file (are supported files of format HEX
+and internal format PRM).</p>
+
+<p align="center"><strong><font color="#000000">Help on models</font></strong></p>
+<font size="2">
+
+<p></font>Model can indicate a filename, containing help on the device (principle of work,
+possible mistakes etc.). This help will possible use in the system when using models.</p>
+
+<p ALIGN="CENTER"><strong><a name="Example of model">Example model</a></strong></p>
+
+<p ALIGN="left"><font size="2">library Demo;<br>
+{ As an example will consider a simplest register with two entry (In, Get) and one output
+(Out).<br>
+Given example is written on Delphi (was checked with Delphi 5.0, but must work and on
+other versions).<br>
+Value is always given On output OUT from the memory.<br>
+Under 1 on GET contents IN is rememberred in the memory.<br>
+<br>
+Model is written from the very beginning that demonstrate a work with mechanisms of
+exchange by information between the model and system. In practice more suitable to create
+pattern (base обьект) in which describe high-volume mechanisms. }<br>
+Uses<br>
+IntTypes;<br>
+<br>
+Type<br>
+&nbsp; TDemoReg = class(TInterfacedObject, IModel)<br>
+&nbsp;&nbsp;&nbsp; cIN, cGET, cOUT : pointer; // pointers on contacts<br>
+&nbsp;&nbsp;&nbsp; pIN, pGET : pChar; // references to values of entry<br>
+&nbsp;&nbsp;&nbsp; Dim : integer; // dimensionality of contacts IN,OUT<br>
+&nbsp;&nbsp;&nbsp; strOUT : string; // for sending on OUT values from memory<br>
+&nbsp;&nbsp;&nbsp; HLCCAD : IHLCCAD;<br>
+&nbsp;&nbsp;&nbsp; Valid : boolean; // sign that model is created without mistakes<br>
+&nbsp;&nbsp;&nbsp; Mem : IMemory; // pointer<br>
+&nbsp;&nbsp;&nbsp; PSelf : IModel;<br>
+<br>
+&nbsp;&nbsp;&nbsp; constructor Create(aHLCCAD: IHLCCAD);<br>
+&nbsp;&nbsp;&nbsp; destructor Destroy; override;<br>
+<br>
+&nbsp;&nbsp;&nbsp; Function Correct:boolean; stdcall;<br>
+&nbsp;&nbsp;&nbsp; Function Options:longint; stdcall;<br>
+<br>
+&nbsp;&nbsp;&nbsp; Procedure AutoStart; stdcall;<br>
+&nbsp;&nbsp;&nbsp; procedure OnChanged; stdcall;<br>
+<br>
+// these methods be here filled not will (for our models they not important)<br>
+&nbsp;&nbsp;&nbsp; Procedure AfterCreate; stdcall;<br>
+&nbsp;&nbsp;&nbsp; Procedure OnDestroy; stdcall;<br>
+&nbsp;&nbsp;&nbsp; Function MemorySize:longint; stdcall;<br>
+&nbsp;&nbsp;&nbsp; Function Version:integer; stdcall; // the Version of the interface<br>
+&nbsp;&nbsp;&nbsp; Function ExecAfter:comp; stdcall;<br>
+&nbsp;&nbsp;&nbsp; Procedure ShowForms; stdcall;<br>
+&nbsp;&nbsp;&nbsp; Function DizAssembler (Data: Pointer; Var AsmLine: PChar): integer;
+stdcall;<br>
+&nbsp;&nbsp;&nbsp; Function GetInstrSize (Data: Pointer):integer; stdcall;<br>
+&nbsp;&nbsp;&nbsp; Function GetMaxInstrLength: integer; stdcall;<br>
+&nbsp;&nbsp;&nbsp; Function IsInstructionRun: integer; stdcall;<br>
+&nbsp;&nbsp;&nbsp; Function GetCodeMemoryWordSize: integer; stdcall;<br>
+&nbsp;&nbsp;&nbsp; Procedure Save; stdcall;<br>
+&nbsp;&nbsp;&nbsp; Procedure Load; stdcall;<br>
+&nbsp;&nbsp;&nbsp; Function VHDLGetName: PChar; stdcall;<br>
+&nbsp;&nbsp;&nbsp; Procedure VHDLBuildDescribe; stdcall;<br>
+&nbsp;&nbsp;&nbsp; Procedure VHDLLibraryDescribe; stdcall;<br>
+&nbsp;&nbsp;&nbsp; Procedure SaveEvent (ME: TModelEvent); stdcall;<br>
+&nbsp;&nbsp;&nbsp; Function LoadEvent (HE: THLCCADEvent): TModelEvent; stdcall;<br>
+&nbsp;&nbsp;&nbsp; procedure ExecEvent (ME: TModelEvent); stdcall;<br>
+&nbsp;&nbsp;&nbsp; function GetExecutedInstructionCount:integer; stdcall;<br>
+end;<br>
+<br>
+// constructor of models<br>
+constructor TDemoReg.Create(aHLCCAD: IHLCCAD);<br>
+begin<br>
+&nbsp; inherited Create;<br>
+&nbsp; PSelf := Self;<br>
+&nbsp; Valid := false;<br>
+&nbsp; HLCCAD := aHLCCAD;<br>
+&nbsp; if (HLCCAD.GetContactCount&lt;&gt;3) then exit;<br>
+&nbsp; cIN := aHLCCAD.GetContact('IN');<br>
+&nbsp; cGET := aHLCCAD.GetContact('GET');<br>
+&nbsp; cOUT := aHLCCAD.GetContact('OUT');<br>
+&nbsp; if not assigned(cIN) or not assigned(cGET) or not assigned(cOUT) then exit;<br>
+&nbsp; DIM := HLCCAD.GetContactDim(cIN);<br>
+&nbsp; if (DIM&lt;1) or (HLCCAD.GetContactDim(cOUT)&lt;&gt;DIM) or
+(HLCCAD.GetContactDim(cGET)&lt;&gt;1) then exit;<br>
+&nbsp; if HLCCAD.GetContactMType(cIN) &lt;&gt;mtIN then exit;<br>
+&nbsp; if HLCCAD.GetContactMType(cGET)&lt;&gt;mtIN then exit;<br>
+&nbsp; if HLCCAD.GetContactMType(cOUT)&lt;&gt;mtOUT then exit;<br>
+&nbsp; if HLCCAD.GetContactCType(cIN) in [ctDOT, ctDOTBus] then exit;<br>
+&nbsp; if HLCCAD.GetContactCType(cOUT) in [ctDOT, ctDOTBus] then exit;<br>
+&nbsp; SetLength(strOUT, Dim);<br>
+&nbsp; HLCCAD.MemNew('Demo register', Dim, 0, Dim, atRead+atWrite+atRegister, Mem);<br>
+&nbsp; pIn := HLCCAD.GetContactValue(cIN);<br>
+&nbsp; pGET := HLCCAD.GetContactValue(cGET);<br>
+&nbsp; Valid := true;<br>
+end;<br>
+<br>
+destructor TDemoReg.Destroy;<br>
+begin<br>
+&nbsp; Mem := nil; // needed to free a memory models!<br>
+&nbsp; inherited;<br>
+end;<br>
+<br>
+Function TDemoReg.Correct:boolean; // check that body corresponds models<br>
+begin<br>
+&nbsp; Result := Valid;<br>
+end;<br>
+<br>
+Function TDemoReg.Options:longint;<br>
+begin<br>
+&nbsp; result := flOnChange; // to cause model when changing on contacts<br>
+end;<br>
+<br>
+procedure TDemoReg.OnChanged; // this method is caused when changing on contacts<br>
+begin<br>
+&nbsp; // read in memory a value (if needed)<br>
+&nbsp; if pGET='1' then Mem.WriteStr(0, Dim, pIN);<br>
+&nbsp; // serve on output a value from memory<br>
+&nbsp; Mem.ReadStr(0, Dim, pChar(strOUT));<br>
+&nbsp; HLCCAD.SetContactValue(cOUT, pChar(strOUT));<br>
+end;<br>
+<br>
+Procedure TDemoReg.AutoStart; // when initializing needed tax on output a value<br>
+begin<br>
+&nbsp; OnChanged;<br>
+end;<br>
+<br>
+//===============================================================================<br>
+Procedure TDemoReg.AfterCreate; begin end;<br>
+Procedure TDemoReg.OnDestroy; begin end;<br>
+Function TDemoReg.MemorySize:longint; begin result := 0; end;<br>
+Function TDemoReg.Version:integer; begin end; // the Version of the interface<br>
+Function TDemoReg.ExecAfter:comp; begin end;<br>
+Procedure TDemoReg.ShowForms; begin end;<br>
+Function TDemoReg.DizAssembler (Data: Pointer; Var AsmLine: PChar): integer; begin end;<br>
+Function TDemoReg.GetInstrSize (Data: Pointer):integer; begin end;<br>
+Function TDemoReg.GetMaxInstrLength: integer; begin end;<br>
+Function TDemoReg.IsInstructionRun: integer; begin end;<br>
+Function TDemoReg.GetCodeMemoryWordSize: integer; begin end;<br>
+Procedure TDemoReg.Save; begin end;<br>
+Procedure TDemoReg.Load; begin end;<br>
+Function TDemoReg.VHDLGetName: PChar; begin end;<br>
+Procedure TDemoReg.VHDLBuildDescribe; begin end;<br>
+Procedure TDemoReg.VHDLLibraryDescribe; begin end;<br>
+Procedure TDemoReg.SaveEvent (ME: TModelEvent); begin end;<br>
+Function TDemoReg.LoadEvent (HE: THLCCADEvent): TModelEvent; begin end;<br>
+Procedure TDemoReg.ExecEvent (ME: TModelEvent); begin end;<br>
+Function TDemoReg.GetExecutedInstructionCount:integer; begin end;<br>
+<br>
+function Demo_Init(HLCCAD: PHLCCAD; Action: integer):PModel; stdcall;<br>
+begin<br>
+&nbsp; result := TDemoReg.Create(HLCCAD^).PSelf;<br>
+end;<br>
+<br>
+exports<br>
+&nbsp; Demo_Init;<br>
+<br>
+end.</font></p>
+</body>
+</html>

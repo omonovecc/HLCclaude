@@ -1,0 +1,81 @@
+architecture RTL of $V{DeviceName} is
+  signal cQ : std_logic_vector(N'Length-1 downto 0);
+  signal cR, cPreR : std_logic_vector(N'Length*D'Length-1 downto 0);
+  signal zD : std_logic_vector(D'Length-1 downto 0);
+begin
+  -- Init first step
+lInitZero:
+  for i in D'Length-1 downto 0 generate
+    zD(i) <= '0';
+  end generate;
+
+lInit:
+  for i in D'Length-1 downto 1 generate
+    cR( N'Length*(D'Length-1)+i ) <= '0';
+  end generate;
+
+  cR( N'Length*(D'Length-1) ) <= N( N'Length-1 );
+
+  --     All other steps
+lMain:
+  for i in N'Length-1 downto 0 generate
+  begin
+    cQ(i) <= '1' when (cR(D'Length*(i+1)-1 downto D'Length*i) >= D) else '0';
+    cPreR(D'Length*(i+1)-1 downto D'Length*i) <=
+      (cR(D'Length*(i+1)-1 downto D'Length*i) - D) when (cQ(i) = '1')
+    else
+      cR(D'Length*(i+1)-1 downto D'Length*i);
+lMain2:
+    if i<N'Length-1 generate
+      cR(D'Length*(i+1)-1 downto D'Length*i) <= cPreR(D'Length*(i+2)-2 downto D'Length*(i+1)) & N(i);
+    end generate;
+  end generate;
+
+  -- Set result$D{Q:
+lQr:
+  if Q'Length > cQ'Length generate
+lQrHighMove:
+    for i in Q'Length-1 downto cQ'Length generate
+      Q(i) <= '0';
+    end generate;
+  end generate;
+lQr1:
+  if Q'Length < cQ'Length generate
+lQr11:
+    for i in Q'Length-1 downto 0 generate
+      Q(i) <= cQ(i);
+    end generate;
+  end generate;
+lQr2:
+  if Q'Length >= cQ'Length generate
+lQr22:
+    for i in cQ'Length-1 downto 0 generate
+      Q(i) <= cQ(i);
+    end generate;
+  end generate;
+}$D{R:
+lRn:
+  if R'Length > D'Length generate
+lRnHighMove:
+    for i in R'Length-1 downto D'Length generate
+      R(i) <= '0';
+    end generate;
+  end generate;
+lRn1:
+  if R'Length < D'Length generate
+lRn11:
+    for i in R'Length-1 downto 0 generate
+      R(i) <= cPreR(i);
+    end generate;
+  end generate;
+lRn2:
+  if R'Length >= D'Length generate
+lRn22:
+    for i in D'Length-1 downto 0 generate
+      R(i) <= cPreR(i);
+    end generate;
+  end generate;
+}$D{E:
+lEr:
+  E <= '1' when (D = zD) else '0';}
+end RTL;

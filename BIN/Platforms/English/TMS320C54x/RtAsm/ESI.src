@@ -1,0 +1,11 @@
+Describe = Code in ESI for TMS320C54x
+Masks = *.esi
+Script =
+Translator = $CopyToOutputFile
+ExecuteDir = project
+Path =
+OutputExt = esi
+BeforeDelFiles =
+AfterDelFiles =
+Intermediate =
+HelpIndex =

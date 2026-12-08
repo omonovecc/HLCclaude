@@ -1,0 +1,545 @@
+object DebugForm: TDebugForm
+  Left = 140
+  Top = 140
+  Width = 502
+  Height = 354
+  HelpContext = 1
+  Caption = 'Debug'
+  Color = clBtnFace
+  Constraints.MinHeight = 100
+  Constraints.MinWidth = 100
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  HelpFile = 'Windows\Debugger.htm'
+  OldCreateOrder = True
+  Scaled = False
+  ShowHint = True
+  OnActivate = FormActivate
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnHelp = FormHelp
+  OnMouseWheel = FormMouseWheel
+  OnResize = FormResize
+  PixelsPerInch = 120
+  TextHeight = 16
+  object PanelMain: TPanel
+    Left = 0
+    Top = 0
+    Width = 494
+    Height = 321
+    Align = alClient
+    BevelOuter = bvNone
+    TabOrder = 0
+    object NameControl: TTabControl
+      Left = 0
+      Top = 0
+      Width = 494
+      Height = 321
+      Align = alClient
+      PopupMenu = DebugMenu
+      TabOrder = 0
+      Tabs.Strings = (
+        'Device-1')
+      TabIndex = 0
+      OnChange = NameControlChange
+      OnChanging = NameControlChanging
+      object PanelImage: TPanel
+        Left = 4
+        Top = 53
+        Width = 486
+        Height = 264
+        Align = alClient
+        BevelOuter = bvNone
+        BorderStyle = bsSingle
+        Font.Charset = RUSSIAN_CHARSET
+        Font.Color = clBlack
+        Font.Height = -13
+        Font.Name = 'Courier New'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 0
+        object Image: TImageWithScroll
+          Left = 0
+          Top = 0
+          Width = 482
+          Height = 242
+          Align = alClient
+          DragCursor = crDefault
+          OnDblClick = ImageDblClick
+          OnDragDrop = ImageDragDrop
+          OnDragOver = ImageDragOver
+          OnMouseDown = ImageMouseDown
+          OnMouseMove = ImageMouseMove
+          OnMouseUp = ImageMouseUp
+          OnStartDrag = ImageStartDrag
+          HorScrollBar = HScrollBar
+          VerScrollBar = VScrollBar
+        end
+        object VScrollBar: TScrollBar
+          Left = 339
+          Top = 4
+          Width = 20
+          Height = 153
+          Ctl3D = False
+          Kind = sbVertical
+          Max = 3000
+          PageSize = 0
+          ParentCtl3D = False
+          SmallChange = 20
+          TabOrder = 0
+          TabStop = False
+          OnChange = VScrollBarChange
+        end
+        object Panel1: TPanel
+          Left = 0
+          Top = 242
+          Width = 482
+          Height = 18
+          Align = alBottom
+          BevelOuter = bvNone
+          TabOrder = 1
+          object HScrollBar: TScrollBar
+            Left = 1
+            Top = 0
+            Width = 340
+            Height = 18
+            Ctl3D = False
+            Max = 3000
+            PageSize = 0
+            ParentCtl3D = False
+            SmallChange = 20
+            TabOrder = 0
+            TabStop = False
+            OnChange = VScrollBarChange
+          end
+          object PanelRightBottomConer: TPanel
+            Left = 468
+            Top = 0
+            Width = 14
+            Height = 18
+            Align = alRight
+            BevelOuter = bvNone
+            TabOrder = 1
+          end
+        end
+      end
+      object PanelButtons: TPanel
+        Left = 4
+        Top = 27
+        Width = 486
+        Height = 26
+        Align = alTop
+        BevelOuter = bvNone
+        TabOrder = 1
+        object ButtonRun: TSpeedButton
+          Left = 90
+          Top = 1
+          Width = 24
+          Height = 24
+          Hint = 'Run'
+          Flat = True
+          Glyph.Data = {
+            72010000424D7201000000000000760000002800000015000000150000000100
+            040000000000FC00000000000000000000001000000010000000000000000000
+            80000080000000808000800000008000800080800000C0C0C000808080000000
+            FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+            7777777770007777777777777777777770007777777077777777777770007777
+            7770077777777777700077777770C07777777777700077777770CC0777777777
+            700077777770CCC077777777700077777770CCCC07777777700077777770CCCC
+            C0777777700077777770CCCCCC077777700077777770CCCCCCC0777770007777
+            7770CCCCCC077777700077777770CCCCC0777777700077777770CCCC07777777
+            700077777770CCC077777777700077777770CC0777777777700077777770C077
+            7777777770007777777007777777777770007777777077777777777770007777
+            77777777777777777000777777777777777777777000}
+          OnClick = ButtonRunClick
+        end
+        object ButtonTrace: TSpeedButton
+          Left = 114
+          Top = 1
+          Width = 24
+          Height = 24
+          Hint = 'Trace'
+          Flat = True
+          Glyph.Data = {
+            72010000424D7201000000000000760000002800000015000000150000000100
+            040000000000FC00000000000000000000001000000010000000000000000000
+            80000080000000808000800000008000800080800000C0C0C000808080000000
+            FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+            7777777770007777777888888877777770007777770000000877777770007777
+            770FFFFF0877777770007777770FFFFF0877777770007777770FFFFF08777777
+            70007777770FFFFF0877777770007777770FFFFF087777777000777777000000
+            0777777770007777777777777777707770007777777777777777000770007707
+            7777777777700000700077777777777777777777700077777777777777777777
+            7000777077777777777707777000777777777777777777777000777770777777
+            7707777770007777777707707777777770007777777777777777777770007777
+            77777777777777777000777777777777777777777000}
+          OnClick = ButtonTraceClick
+        end
+        object ButtonSave: TSpeedButton
+          Left = 1
+          Top = 1
+          Width = 24
+          Height = 24
+          Hint = 'Run'
+          Flat = True
+          Glyph.Data = {
+            72010000424D7201000000000000760000002800000015000000150000000100
+            040000000000FC00000000000000000000001000000010000000000000000000
+            80000080000000808000800000008000800080800000C0C0C000808080000000
+            FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+            7777777770007777777777777777777770007777777777777777777770007777
+            8000000000000877700077770CC08CCF770CC077700077770CC08CCF770CC077
+            700077770CC07887770CC077700077770CC60000006CC077700077770CCCCCCC
+            CCCCC077700077770C6000000006C077700077770C0FFFFFFFF0C07770007777
+            0C0FFFFFFFF0C077700077770C0FFFFFFFF0C077700077770C0FFFFFFFF0C077
+            70007777000FFFFFFFF00077700077770C0FFFFFFFF0C0777000777780000000
+            0000087770007777777777777777777770007777777777777777777770007777
+            77777777777777777000777777777777777777777000}
+          Visible = False
+          OnClick = ButtonSaveClick
+        end
+        object ButtonReturnValue: TSpeedButton
+          Left = 33
+          Top = 1
+          Width = 24
+          Height = 24
+          Hint = 'Reset'
+          Flat = True
+          Glyph.Data = {
+            72010000424D7201000000000000760000002800000015000000150000000100
+            040000000000FC00000000000000000000001000000010000000000000000000
+            80000080000000808000800000008000800080800000C0C0C000808080000000
+            FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+            7777088880007777777777777777088880007777777777777777088880007777
+            7777777777770888800077777777777777770888800077777777777777770888
+            8000777777777777777708888000777777777777777000888000777777777777
+            7708880880007777777777777088888080000000000000000088888080007777
+            7777777770888880800077777977999777088808800077779797797777700088
+            8000777797979977777708888000777779777977777708888000777777777777
+            7777088880007077000777777777088880000707707777777777088880000707
+            00777777777708888000707770777777777708888000}
+          OnClick = ButtonReturnValueClick
+        end
+        object ButtonStop: TSpeedButton
+          Left = 146
+          Top = 1
+          Width = 24
+          Height = 24
+          Hint = 'Stop'
+          Flat = True
+          Glyph.Data = {
+            72010000424D7201000000000000760000002800000015000000150000000100
+            040000000000FC00000000000000000000001000000010000000000000000000
+            80000080000000808000800000008000800080800000C0C0C000808080000000
+            FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+            7777777770007777777777777777777770007777778888777888877770007777
+            70000877000087777000777770BB08770BB087777000777770BB08770BB08777
+            7000777770BB08770BB087777000777770BB08770BB087777000777770BB0877
+            0BB087777000777770BB08770BB087777000777770BB08770BB0877770007777
+            70BB08770BB087777000777770BB08770BB087777000777770BB08770BB08777
+            7000777770BB08770BB087777000777770BB08770BB087777000777770BB0877
+            0BB0877770007777700007770000777770007777777777777777777770007777
+            77777777777777777000777777777777777777777000}
+          OnClick = ButtonStopClick
+        end
+        object ButtonFrom: TSpeedButton
+          Left = 57
+          Top = 1
+          Width = 24
+          Height = 24
+          Flat = True
+          Glyph.Data = {
+            72010000424D7201000000000000760000002800000015000000150000000100
+            040000000000FC00000000000000000000001000000010000000000000000000
+            80000080000000808000800000008000800080800000C0C0C000808080000000
+            FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00DDD0DDDDDDDD
+            DDDDDDDDD000DD00D0DDDDDDDDDDDDDDD000D08000D0DDDDDDDDDDDDD0000780
+            8000DDDDDDDDDDDDD00087F780800DDDDDDDDDDDD0008F7777800DDDDDD0DDDD
+            D000D88777770DDDDD00D0DDD000DDD88770DDDDD08000D0D000DDDDD88DDDDD
+            07808000D000DDDDDDDDDDCD87F780800000DDDDDCCCCCCC8F7777800000DDD0
+            DDDDDDCDD88777770000DD00D0DDDDDDDDD88770D000D08000D0DDDDDDDDD88D
+            D00007808000DDDDDDDDDDDDD00087F780800DDDDDDDDDDDD0008F7777800DDD
+            DDDDDDDDD000D88777770DDDDDDDDDDDD000DDD88770DDDDDDDDDDDDD000DDDD
+            D88DDDDDDDDDDDDDD000DDDDDDDDDDDDDDDDDDDDD000}
+          OnClick = ButtonFromClick
+        end
+        object ViewTypeComboBox: TComboBox
+          Left = 182
+          Top = 0
+          Width = 185
+          Height = 24
+          Hint = 'Output type'
+          Style = csDropDownList
+          ItemHeight = 16
+          TabOrder = 0
+          OnChange = ViewTypeComboBoxChange
+          Items.Strings = (
+            'LineStateOnly'
+            'OutputStateOnly'
+            'BothStates')
+        end
+      end
+    end
+  end
+  object DebugMenu: TPopupMenu
+    AutoPopup = False
+    Left = 360
+    object MClose: TMenuItem
+      Caption = 'Close'
+      ShortCut = 32882
+      OnClick = MCloseClick
+    end
+    object MZoom: TMenuItem
+      Caption = 'Zoom'
+      ShortCut = 116
+      OnClick = MZoomClick
+    end
+    object MUp: TMenuItem
+      Caption = 'Up'
+      ShortCut = 38
+      OnClick = MKeysClick
+    end
+    object MDown: TMenuItem
+      Caption = 'Down'
+      ShortCut = 40
+      OnClick = MKeysClick
+    end
+    object MLeft: TMenuItem
+      Caption = 'mLeft'
+      ShortCut = 37
+      OnClick = MKeysClick
+    end
+    object MRight: TMenuItem
+      Caption = 'mRight'
+      ShortCut = 39
+      OnClick = MKeysClick
+    end
+    object mPgUp: TMenuItem
+      Caption = 'mPgUp'
+      ShortCut = 33
+      OnClick = MKeysClick
+    end
+    object mPgDown: TMenuItem
+      Caption = 'PgDown'
+      ShortCut = 34
+      OnClick = MKeysClick
+    end
+    object mPgLeft: TMenuItem
+      Caption = 'PgLeft'
+      ShortCut = 16421
+      OnClick = MKeysClick
+    end
+    object mPgRight: TMenuItem
+      Caption = 'PgRight'
+      ShortCut = 16423
+      OnClick = MKeysClick
+    end
+  end
+  object CorpusMenu: TPopupMenu
+    Images = MainForm.ImageList
+    OnPopup = CorpusMenuPopup
+    Left = 128
+    object MOpenScheme: TMenuItem
+      Caption = '&Open scheme...'
+      OnClick = MOpenSchemeClick
+    end
+    object MRegisters: TMenuItem
+      Tag = -1
+      Caption = '&Registers'
+      HelpContext = 1
+      OnClick = MRegistersClick
+    end
+    object MBits: TMenuItem
+      Tag = -1
+      Caption = 'Bit&s'
+      OnClick = MBitsClick
+    end
+    object MMemory: TMenuItem
+      Tag = -1
+      Caption = '&Memory'
+      OnClick = MMemoryClick
+    end
+    object MDizassembler: TMenuItem
+      Tag = -1
+      Caption = 'Dizassemble&r'
+      HelpContext = 2
+      OnClick = MDizassemblerClick
+    end
+    object MSource: TMenuItem
+      Tag = -1
+      Caption = 'Sourc&e'
+      OnClick = MSourceClick
+    end
+    object MStack: TMenuItem
+      Tag = -1
+      Caption = 'Stac&k'
+      OnClick = MStackClick
+    end
+    object MVariables: TMenuItem
+      Tag = -1
+      Caption = 'Variables'
+      OnClick = MVariablesClick
+    end
+    object MShowforms: TMenuItem
+      Caption = '&Show forms'
+      OnClick = MShowformsClick
+    end
+    object MCorpusHistory: TMenuItem
+      Tag = 16
+      Caption = 'Histor&y'
+      Visible = False
+      OnClick = MCorpusHistoryClick
+      object MCorpusHistoryContacts: TMenuItem
+        Tag = 17
+        Caption = '&Contacts of corpus'
+        OnClick = MCorpusHistoryContactsClick
+      end
+      object MCorpusHistoryIOs: TMenuItem
+        Tag = 17
+        Caption = '&IOs'
+        OnClick = MCorpusHistoryContactsClick
+      end
+      object MCorpusHistoryCorpuses: TMenuItem
+        Tag = 18
+        Caption = 'Corpuse&s'
+        OnClick = MCorpusHistoryContactsClick
+      end
+      object MCorpusHistoryWithout: TMenuItem
+        Tag = 19
+        Caption = 'Without inserte&d'
+        OnClick = MCorpusHistoryContactsClick
+      end
+      object MCorpusHistoryWith: TMenuItem
+        Tag = 20
+        Caption = 'With &inserted'
+        OnClick = MCorpusHistoryContactsClick
+      end
+    end
+    object MCorpusDiagram: TMenuItem
+      Tag = 32
+      Caption = '&Diagram'
+      Visible = False
+      OnClick = MCorpusDiagramClick
+      object MCorpusDiagramContacts: TMenuItem
+        Tag = 33
+        Caption = '&Contacts of corpus'
+        OnClick = MCorpusHistoryContactsClick
+      end
+      object MCorpusDiagramIOs: TMenuItem
+        Tag = 33
+        Caption = '&IOs'
+        OnClick = MCorpusHistoryContactsClick
+      end
+      object MCorpusDiagramCorpuses: TMenuItem
+        Tag = 34
+        Caption = 'Corpuse&s'
+        OnClick = MCorpusHistoryContactsClick
+      end
+      object MCorpusDiagramWithout: TMenuItem
+        Tag = 35
+        Caption = 'Without inserte&d'
+        OnClick = MCorpusHistoryContactsClick
+      end
+      object MCorpusDiagramWith: TMenuItem
+        Tag = 36
+        Caption = 'With &inserted'
+        OnClick = MCorpusHistoryContactsClick
+      end
+    end
+    object MCorpusDSP: TMenuItem
+      Tag = 48
+      Caption = 'DSP'
+      Visible = False
+      object MCorpusDSPContacts: TMenuItem
+        Tag = 49
+        Caption = '&Contacts of corpus'
+        OnClick = MCorpusHistoryContactsClick
+      end
+      object MCorpusDSPIOs: TMenuItem
+        Tag = 49
+        Caption = '&IOs'
+        OnClick = MCorpusHistoryContactsClick
+      end
+      object MCorpusDSPCorpuses: TMenuItem
+        Tag = 50
+        Caption = 'Corpuse&s'
+        OnClick = MCorpusHistoryContactsClick
+      end
+      object MCorpusDSPWithout: TMenuItem
+        Tag = 51
+        Caption = 'Without inserte&d'
+        OnClick = MCorpusHistoryContactsClick
+      end
+      object MCorpusDSPWith: TMenuItem
+        Tag = 52
+        Caption = 'With &inserted'
+        OnClick = MCorpusHistoryContactsClick
+      end
+    end
+    object N1: TMenuItem
+      Caption = '-'
+    end
+    object MHelp: TMenuItem
+      Caption = '&Help'
+      ImageIndex = 16
+      OnClick = MHelpClick
+    end
+    object MSetNotation: TMenuItem
+      Caption = 'Value parameters...'
+      OnClick = MSetNotationClick
+    end
+    object MCorpusParameters: TMenuItem
+      Caption = 'Parameters...'
+      OnClick = MCorpusParametersClick
+    end
+    object N4: TMenuItem
+      Caption = '-'
+    end
+    object MCorpusTestFile: TMenuItem
+      Caption = 'Test file...'
+      OnClick = MTestFileClick
+    end
+  end
+  object ContactMenu: TPopupMenu
+    Images = MainForm.ImageList
+    OnPopup = ContactMenuPopup
+    Left = 160
+    object MHistory: TMenuItem
+      Caption = 'History'
+      ImageIndex = 10
+      OnClick = MHistoryClick
+    end
+    object MDiagram: TMenuItem
+      Caption = 'Diagram'
+      ImageIndex = 9
+      OnClick = MDiagramClick
+    end
+    object MDSP: TMenuItem
+      Caption = 'DSP'
+      ImageIndex = 13
+      OnClick = MDSPClick
+    end
+    object N3: TMenuItem
+      Caption = '-'
+    end
+    object MParameters: TMenuItem
+      Caption = 'Parameters...'
+      OnClick = MCorpusParametersClick
+    end
+    object MSetNotation2: TMenuItem
+      Caption = 'Value parameters...'
+      OnClick = MSetNotationClick
+    end
+    object N2: TMenuItem
+      Caption = '-'
+    end
+    object MTestFile: TMenuItem
+      Caption = 'Test file...'
+      OnClick = MTestFileClick
+    end
+  end
+end

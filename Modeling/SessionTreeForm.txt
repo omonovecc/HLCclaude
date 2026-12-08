@@ -1,0 +1,145 @@
+object SessionTree: TSessionTree
+  Left = 357
+  Top = 113
+  Width = 283
+  Height = 453
+  HelpContext = 1
+  Caption = 'SessionTree'
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  HelpFile = 'Windows\TreeModel.htm'
+  OldCreateOrder = True
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnHelp = FormHelp
+  PixelsPerInch = 120
+  TextHeight = 16
+  object Panel1: TPanel
+    Left = 0
+    Top = 0
+    Width = 275
+    Height = 420
+    Align = alClient
+    BevelOuter = bvNone
+    TabOrder = 0
+    object Splitter: TSplitter
+      Left = 0
+      Top = 419
+      Width = 275
+      Height = 1
+      Cursor = crVSplit
+      Align = alBottom
+    end
+    object TreeView1: TTreeView
+      Left = 0
+      Top = 0
+      Width = 275
+      Height = 419
+      Align = alClient
+      DragMode = dmAutomatic
+      Indent = 19
+      PopupMenu = SessionTreePopupMenu
+      ReadOnly = True
+      TabOrder = 0
+      OnMouseUp = TreeView1MouseUp
+      OnStartDrag = TreeView1StartDrag
+    end
+  end
+  object SessionTreePopupMenu: TPopupMenu
+    OnPopup = SessionTreePopupMenuPopup
+    Left = 48
+    Top = 12
+    object MenuScheme: TMenuItem
+      Caption = '&Scheme'
+      OnClick = MenuSchemeClick
+    end
+    object MenuHistory: TMenuItem
+      Caption = '&History'
+      OnClick = MenuHistoryClick
+    end
+    object MenuDiagrams: TMenuItem
+      Caption = '&Diagrams'
+      OnClick = MenuDiagramsClick
+    end
+    object MenuShowforms: TMenuItem
+      Caption = 'Show forms'
+      OnClick = MenuShowformsClick
+    end
+    object MenuTraced: TMenuItem
+      Caption = 'Traced'
+      Checked = True
+      OnClick = MenuTracedClick
+    end
+    object N2: TMenuItem
+      Caption = '-'
+    end
+    object MenuCollapseAll: TMenuItem
+      Caption = '&Collapse all'
+      OnClick = MenuCollapseAllClick
+    end
+    object MenuExpandAll: TMenuItem
+      Caption = '&Expand all'
+      OnClick = MenuExpandAllClick
+    end
+    object MenuFreshStatistics: TMenuItem
+      Caption = '&Fresh statistics'
+      OnClick = MenuFreshStatisticsClick
+    end
+    object Optioins1: TMenuItem
+      Caption = 'Optioins'
+      object MenuSchemeCorpusStat: TMenuItem
+        Caption = 'Corpus of scheme statistics'
+        Checked = True
+        OnClick = MenuSchemeCorpusStatClick
+      end
+      object MenuModelCorpusStat: TMenuItem
+        Caption = 'Corpus of model statistic'
+        Checked = True
+        OnClick = MenuSchemeCorpusStatClick
+      end
+      object MenuSchemeStat: TMenuItem
+        Caption = 'Scheme statistic'
+        Checked = True
+        OnClick = MenuSchemeCorpusStatClick
+      end
+      object N3: TMenuItem
+        Caption = '-'
+      end
+      object ShowCallStat: TMenuItem
+        Caption = 'Show call statistic'
+        Checked = True
+        OnClick = MenuSchemeCorpusStatClick
+      end
+      object ShowTimeStat: TMenuItem
+        Caption = 'Show time statistic'
+        Checked = True
+        OnClick = MenuSchemeCorpusStatClick
+      end
+      object N4: TMenuItem
+        Caption = '-'
+      end
+      object Autoupdatestatistic1: TMenuItem
+        Caption = 'Auto update statistic'
+        OnClick = Autoupdatestatistic1Click
+      end
+    end
+    object N1: TMenuItem
+      Caption = '-'
+    end
+    object MenuOntop: TMenuItem
+      Caption = '&On top'
+      OnClick = MenuOntopClick
+    end
+  end
+  object UpdateTimer: TTimer
+    Enabled = False
+    Interval = 3000
+    OnTimer = UpdateTimerTimer
+    Left = 56
+    Top = 92
+  end
+end

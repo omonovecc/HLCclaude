@@ -1,0 +1,92 @@
+object AnnotateForm: TAnnotateForm
+  Left = 331
+  Top = 106
+  Width = 344
+  Height = 346
+  HelpContext = 1
+  Caption = 'Annotate'
+  Color = clBtnFace
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  HelpFile = 'Windows\Annotation.htm'
+  OldCreateOrder = True
+  Position = poDefaultPosOnly
+  Scaled = False
+  OnCreate = FormCreate
+  OnHelp = FormHelp
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 16
+  object PanelButtons: TPanel
+    Left = 0
+    Top = 0
+    Width = 336
+    Height = 21
+    Align = alTop
+    AutoSize = True
+    PopupMenu = PopupMenu1
+    TabOrder = 0
+    object ButtonBackward: TButton
+      Left = 0
+      Top = 1
+      Width = 75
+      Height = 19
+      Caption = '<<'
+      TabOrder = 0
+      TabStop = False
+    end
+    object ButtonForward: TButton
+      Left = 75
+      Top = 1
+      Width = 75
+      Height = 19
+      Caption = '>>'
+      TabOrder = 1
+      TabStop = False
+    end
+    object ButtonFresh: TButton
+      Left = 150
+      Top = 1
+      Width = 75
+      Height = 19
+      Caption = 'Fresh'
+      TabOrder = 2
+      TabStop = False
+    end
+    object ButtonStop: TButton
+      Left = 225
+      Top = 1
+      Width = 75
+      Height = 19
+      Caption = 'Stop'
+      TabOrder = 3
+      TabStop = False
+    end
+  end
+  object HelpHTML: TWebBrowser
+    Left = 0
+    Top = 21
+    Width = 336
+    Height = 298
+    Align = alClient
+    PopupMenu = PopupMenu1
+    TabOrder = 1
+    ControlData = {
+      4C000000813400000D3900000000000000000000000000000000000000000000
+      000000004C000000000000000000000001000000E0D057007335CF11AE690800
+      2B2E126208000000000000004C0000000114020000000000C000000000000046
+      8000000000000000000000000000000000000000000000000000000000000000
+      000000000000000001000000000000000000000000000000}
+  end
+  object PopupMenu1: TPopupMenu
+    Left = 135
+    Top = 105
+    object MCancel: TMenuItem
+      Caption = 'Cancel'
+      ShortCut = 27
+    end
+  end
+end

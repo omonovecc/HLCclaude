@@ -1,0 +1,11 @@
+Describe = Code in ESI for AVR_FPSLIC
+Masks = *.esi
+Script =
+Translator = $CopyToOutputFile
+ExecuteDir = project
+Path =
+OutputExt = esi
+BeforeDelFiles =
+AfterDelFiles =
+Intermediate =
+HelpIndex =

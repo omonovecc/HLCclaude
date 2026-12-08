@@ -1,0 +1,12 @@
+Describe = Assembler source text for AT90S2313
+Masks = *.asm, *.inc, *.avr
+Script = Scripts\AT90S2313.ccs
+Translator = $ExeRelative(..\as\as.exe) -LasmAT90S2313.dll $AbsSourceFileName
+ExecuteDir = translator
+Path = 
+OutputExt = obj
+BeforeDelFiles = 
+AfterDelFiles = 
+Intermediate =
+HelpIndex = ..\as\Help\English\AsmDescribe.Idx
+Icon = Icons\Asm.ico, Icons\Inc.ico, Icons\Asm.ico

@@ -1,0 +1,343 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<title>Язык сценария для автоматического тестирования</title>
+</head>
+<body background="fon.jpg">
+
+<p align="center"><font color="#0000FF"><b><u>Язык сценария для автоматического тестирования</u></b></font></p>
+
+<p>
+Язык скриптов используется для автоматического выполнения некоторой последовательности действий.
+С помощью	языка скриптов
+
+<p>Исполнение команды файла сценария происходит в построчном режиме. Из этого следует,
+что описание каждой команды должно заканчиваться в той же строке, в которой и началась.
+Допускается написание нескольких команд в одной строке, разделённых символом &quot;;&quot;.
+Каждая строка может иметь свою метку для реализации команд перехода. Описание метки
+всегда начинается с первой позиции в строке и начинается с символа &quot;:&quot;.</p>
+
+<p>Перед началом иполнения текущий каталог меняется на тот, в котором расположен файл
+скрипта.</p>
+
+<p>Исполнение происходит с первой строки. После исполнения команд в строке происходит
+переход на следующую, при условии, что среди исполненных команд не было команд перехода.
+После исполнения последней строки файла выполнение прекращается.</p>
+
+<p>Во время исполнения системой ведётся файл результатов исполнения, так называемый
+LOG файл. Этот файл, по умолчанию, автоматически сохраняется в каталог с файлом
+сценария. По содержимому этого файла можно отследить весь процесс исполнения.</p>
+
+<p>Команды языка сценариев можно разделить на 3 группы: общего назначения, системные, тестирования</p>
+<p>Описание команд первой группы отображено в следующей таблице:</p>
+
+<table border="1" BORDERCOLOR="black" CELLPADDING="0" CELLSPACING="0" width="%95">
+  <tr valign="top">
+    <td>Правило</td>
+    <td>Описание</td>
+    <td>Пример</td>
+  </tr>
+  <tr valign="top">
+    <td>LoadDesktop FileName</td>
+    <td>загрузить содержимое рабочего стола из файла, определённого параметром FileName</td>
+    <td>LoadDesktop &quot;D:\Desktop.env&quot;</td>
+  </tr>
+  <tr valign="top">
+    <td>IncludeProject FileName</td>
+    <td>загрузить в &quot;Инспектор проектов&quot; проектный файл, определённый параметром FileName</td>
+    <td>IncludeProject &quot;D:\Project1.prd&quot;</td>
+  </tr>
+  <tr valign="top">
+    <td>ExcludeProject FileName</td>
+    <td>отключить из &quot;Инспектора проектов&quot; проектный файл, определённый параметром FileName</td>
+    <td>IncludeProject &quot;D:\Project1.prd&quot;</td>
+  </tr>
+  <tr valign="top">
+    <td>ExcludeProjects</td>
+    <td>отключить из &quot;Инспектора проектов&quot; все проекты</td>
+    <td>ExcludeProjects</td>
+  </tr>
+  <tr valign="top">
+    <td>ExcludeLinkedProjects</td>
+    <td>отключить из &quot;Инспектора проектов&quot; все подключенные в результате исполнения
+      текущего скрипта проекты</td>
+    <td>ExcludeLinkedProjects</td>
+  </tr>
+  <tr valign="top">
+    <td>Language = LanguageName</td>
+    <td>изменить язык системы на LanguageName</td>
+    <td>Langauge=&quot;Russian&quot;</td>
+  </tr>
+  <tr valign="top">
+    <td>Goto LabelName</td>
+    <td>перейти на метку LabelName</td>
+    <td>Goto &quot;Label1&quot;</td>
+  </tr>
+  <tr valign="top">
+    <td>ExecSoft FileName [, Params]</td>
+    <td>исполнить файл FileName с параметрами Params</td>
+    <td>ExecSoft &quot;Programator.exe&quot;<br>ExecSoft &quot;Programator.exe&quot;,&quot;Device1&quot;</td>
+  </tr>
+  <tr valign="top">
+    <td>RestoreCurrentDir</td>
+    <td>востановить текущий каталог</td>
+    <td>RestoreCurrentDir</td>
+  </tr>
+</table>
+
+<p>Описание команд второй группы отображено в следующей таблице:</p>
+
+<table border="1" BORDERCOLOR="black" CELLPADDING="0" CELLSPACING="0" width="%95">
+  <tr valign="top">
+    <td>Rem</td>
+    <td>признак комментария; текст до конца данной строки игнорируется</td>
+    <td>Rem Это комментарий</td>
+  </tr>
+  <tr valign="top">
+    <td>Log = FileName</td>
+    <td>изменить имя LOG файла</td>
+    <td>Log &quot;D:\LogFile.log&quot;</td>
+  </tr>
+  <tr valign="top">
+    <td>FileToLog FileName</td>
+    <td>вывести содержимое текстового файла FileName в LOG файл</td>
+    <td>FileToLog &quot;D:\NewLogFile.log&quot;</td>
+  </tr>
+  <tr valign="top">
+    <td>SaveLog</td>
+    <td>принудительно сохранить LOG файл</td>
+    <td>SaveLog</td>
+  </tr>
+  <tr valign="top">
+    <td>Exit
+    <td>прервать исполнение
+    <td>Exit
+  </tr>
+  <tr valign="top">
+    <td>Set &quot;VariableName&quot; = Value</td>
+		<td>Установить значение системной переменной:
+      <ul>
+			  <li>&quot;echo&quot; = on/off - вывод результата уисполнения в LOG</li>
+			  <li>&quot;FullOutputTesting&quot; = on/off - тестирование VHDL описания по результатам моделирования</li>
+			  <li>&quot;NeedLoadModelingDesktop&quot; = on/off - восстановление рабочего стола моделирования</li>
+			  <li>&quot;UnitedScriptsOptions&quot; = on/off - общие параметры для вложенных скриптов</li>
+			  <li>&quot;CurrentDir&quot; = PathValue - изменить текущий каталог</li>
+			  <li>&quot;StopOnError&quot; = on/off - останов исполнения при первой ошибке (по умолчанию включен)</li>
+    	  <li>Set &quot;echo&quot;=&quot;on&quot; - включить или выключить режим записи результата исполнения команд</td>
+	  	</ul>
+		</td>
+		<td>set &quot;echo&quot; = off
+  </tr>
+  <tr valign="top">
+    <td>Call FileName</td>
+    <td>Выполнить сценарий из файла FileName</td>
+    <td>Call &quot;D:\Script2.hcl&quot;</td>
+  </tr>
+  <tr valign="top">
+    <td>Message MessageType TextString</td>
+    <td>Передать сообщение пользователю, где:
+      <ul>
+        <li>MessageType - тип сообщения:
+          <ul>
+            <li>Message</li>
+            <li>Error</li>
+            <li>Message</li>
+          </ul>
+        </li>
+        <li>TextString - текст сообщения</li>
+      </ul>
+    </td>
+    <td>Message error &quot;Ошибка&quot;</td>
+  </tr>
+  <tr valign="top">
+    <td>FileToLog</td>
+    <td>добавить содержимое текстового файла в LOG</td>
+    <td>FileToLog &quot;D:\res.out&quot;</td>
+  </tr>
+  <tr valign="top">
+    <td>ErrorToLog</td>
+    <td>добавить список ошибок в LOG</td>
+    <td>ErrorToLog</td>
+  </tr>
+  <tr valign="top">
+    <td>ClearErrors</td>
+    <td>очистить список ошибок</td>
+    <td>ClearErrors</td>
+  </tr>
+  <tr valign="top">
+    <td>StoreLog</td>
+    <td>сохранить LOG в файл</td>
+    <td>StoreLog &quot;D:\logCopy.log&quot;</td>
+  </tr>
+</table>
+
+<p>Файлом сценария предусмотрено использование переменных для хранения промежуточных
+значений. Объявление переменной не требуется. При первом использовании имени переменной
+происходит её инициализация. Например, после исполнения команды &quot;Counter=10&quot;, будет
+выделено место для значения переменной &quot;Counter&quot; и записано 10.</p>
+<p>Операции над выражением имеют следующий синтаксис:</p>
+<p><i>Value = Expression;</i></p>
+<p>В качестве Expression может быть записано любое арифметическое или логическое
+выражение с использованием скобок:</p>
+<p><i>A=B+C; B=C*(A+B)-5; C=(A>B) or not (B+5<12);</i></p>
+<p>Значения переменных хранятся в виде строк. Приведение к нужному типу происходит
+автоматически. Значение выражения может быть использовано в операндах команд.</p>
+
+<p>Допускается использование следующих функций для обращения к системным процедурам и для получения значений системных переменных:&quot;</p>
+<ul>
+  <li>File(FileName) - содержимое файла FileName</li>
+  <li>ErrorCount - количество ошибок в окне сообщений</li>
+  <li>Slash - символ &quot;\&quot;</li>
+  <li>StrToID(Value) - преобразовать строку в VHDL идентификатор</li>
+  <li>FindFirst(FileMask, &quot;VariableName&quot;) - найти файл по маске и занести имя найденного файла указанную переменную, результат отличен от 0 в случае успеха</li>
+  <li>FindNext(HandleValue, &quot;VariableName&quot;) - продолжит поиск файлов, HandleValue - результат исполнения функции FindFirst</li>
+  <li>FindClose(HandleValue) - заверщить поиск файлов</li>
+  <li>Chr(CharCode) - преобразовать номер в ASCII символ</li>
+  <li>Get(ValueName) - получить значение
+    <ul>
+      <li>FirstErrorMessage - получить текст первой ошибки</li>
+      <li>TempPath - получить путь к каталогу временных файлов</li>
+      <li>WorkPath - получить имя рабочего каталога, в котором хранится файл рабочего стола (EVD)</li>
+      <li>MainPath - имя каталога приложения</li>
+      <li>CurrentDir - получить путь текущего каталога</li>
+      <li>CurrentDesktop - получить имя текущего рабочего стола</li>
+      <li>DeviceName - получить имя текущего выбранного устройств</li>
+    </ul>
+  </li>
+  <li>ProjectFileName(ProjectName) - получить полное имя файла по имени файла проекта</li>
+  <li>ExtractFilePath(FileName) - получить путь к файлу</li>
+  <li>ShiftStrs(Strings,Count) - сдвинуть текст (строки разделённые символами #13#10 на Count пробелов)</li>
+  <li>SaveToFile(FileName,Strings) - сохранить текст в файл FileName</li>
+  <li>GetBBoxParam(CPUName) - получить имя библиотеки для устройства CPUName</li>
+  <li>DeviceParam(ParamName) - получить значение параметра (используется в команде With)</li>
+  <li>ChangeFileExt(FileName) - изменить расширение файла</li>
+  <li>SetRelativePath(RelationPath,FileName) - получить относительный путь к файлу</li>
+</ul>
+
+<p>Для обращения к значениям параметров переданных после имени файла сценария необходимо
+указать символ &quot;%&quot; и номер параметра (например, %5 или %12). Если были
+переданы параметры</p>
+<p><i>Test.HCL &quot;D:\Project1.prd&quot;</i></p>
+<p>то в тексте сценария Test.HCL можно указать:</p>
+<p><i>IncludeProject %1</i></p>
+<p>После исполнения первой строки будет осуществлено подключение
+проекта, расположенного в файле, имя которого передано в качестве первого параметра.</p>
+<p>В языке сценария также присутствует операнд ветвления:</p>
+<p><i>IF Expression THEN</i></p>
+<p>При условии, что выражение Expression не равно 0, происходит выполнение команд
+расположенных после ключевого слова THEN. В противном случае происходит переход
+на следующую строку. Например:</p>
+<p><i>IF ErrorCount>0 THEN ECHO &quot;Incorrect device&quot;</i></p>
+
+<p>Для команд языка сценария, определённых для элементов проекта, введено понятие
+курсор. Курсор определяет рабочий проект и элемент в дереве проекта. Для изменения
+рабочего проекта используется команда</p>
+<p><i>Project FileName</i></p>
+<p>где FileName - это имя файла проекта. Следует отметить, что команда не подразумевает
+подключения проекта, в случае его отсутствия в &quot;Инспекторе проектов&quot;.</p>
+<p>С помощью команды &quot;Folder FolderName&quot; происходит переход курсора на папку FolderName
+в текущей ветви. Для перехода на уровень выше нужно указать в качестве имени две
+точки &quot;..&quot;. Допускается использование нескольких параметров FolderName разделённых
+символом &quot;\&quot;.</p>
+<p>Пример команды запуска процесса симуляции устройства (номера строк приведены для
+нижеследующего комментария примера):</p>
+<p><i>
+1		IncludeProject &quot;D:\i8051.prd&quot;<br>
+2		IncludeProject &quot;D:\HLCCAD\Projects\Standard\Standard.prd&quot;<br>
+3		Project &quot;i8051.prd&quot;<br>
+4		Folder &quot;Tests&quot;<br>
+5		Run &quot;Test i8051&quot;<br>
+6		Reset<br>
+7		Folder &quot;..&quot;<br>
+8		Run &quot;Tests\Test i8051&quot;<br>
+9		Reset
+</i></p>
+
+<p>Команды в первой и второй строке подключают проекты &quot;i8051&quot; и &quot;Standard&quot;.
+Команда в строке 3 устанавливает курсор на проект &quot;i8051&quot;. Команда в строке 4
+перемещает курсор в папку &quot;Tests&quot;. После выполнения команды в 5 строке производится
+запуск симуляции устройства &quot;Test i8051&quot;. После останова процесса моделирования
+выполняется команда в строке 6, которая выключает процесс симуляции. Команда в
+строке 7 перемещает курсор из папки &quot;Tests&quot; в &quot;корень&quot; проекта. Команда в 8 строке
+запускает процесс симуляции для того же устройства, что и в строке 5. Команда в 9
+строке повторно выключает процесс моделирования.</p>
+<p>В следующей таблице приведены команды, осуществляющие управление процессом
+моделирования.</p>
+
+<table border="1" BORDERCOLOR="black" CELLPADDING="0" CELLSPACING="0" width="%95">
+  <tr valign="top">
+    <td>Правило</td>
+    <td>Описание</td>
+    <td>Пример</td>
+  </tr>
+  <tr valign="top">
+    <td>MTest FileName</td>
+    <td>установить файл с тестами</td>
+    <td>MTest &quot;D:\test1.tst&quot;</td>
+  </tr>
+  <tr valign="top">
+    <td>MLimit TimeLimit</td>
+    <td>установить предел моделирования в пикосекундах</td>
+    <td>MLimit 100</td>
+  </tr>
+  <tr valign="top">
+    <td>Check DeviceName</td>
+    <td>проверить устройство DeviceName на наличие ошибок</td>
+    <td>CheckDevice &quot;Device1&quot;</td>
+  </tr>
+  <tr valign="top">
+    <td>Run DeviceName</td>
+    <td>выполнить моделирование устройство DeviceName</td>
+    <td>Run &quot;Device1&quot;</td>
+  </tr>
+  <tr valign="top">
+    <td>Trace DeviceName</td>
+    <td>выполнить шаг моделирования устройства DeviceName</td>
+    <td>Trace &quot;Device1&quot;</td>
+  </tr>
+  <tr valign="top">
+    <td>Reset</td>
+    <td>выключить режим моделирования</td>
+    <td>Reset</td>
+  </tr>
+</table>
+
+<p>Допускается принудительная установка файла тестовых воздействий для устройства
+командой &quot;MTest= Expression&quot;, также указание предела моделирования &quot;MLimit = Expression&quot;.</p>
+<p>Для генерации описания на VHDL предусмотрена команда:</p>
+<p><i>BuildVHDL DeviceName VHDLOpt</i></p>
+<p>В качестве параметра DeviceName указывается имя синтезируемого устройства, а в
+качестве VHDLOpt - параметры генерации, разделённые символом &quot;;&quot;. В качестве параметра
+можно указать:</p>
+<ul>
+  <li>Dir=Directory - каталог, в котором будут расположены генерируемые файлы</li>
+  <li>Test=True или False - признак генерации тестов</li>
+  <li>TestType=VHDL или VEC - тип тестовых воздействий</li>
+  <li>Delays=True или False - признак наличия команд управления модельным временем</li>
+  <li>ZEmul=True или False - признак эмуляции Z состояния</li>
+  <li>Filename=Project или Device - способ выбора имени генерируемых файлов</li>
+  <li>Target=TargetName - имя платформы/синтезатора (Altera, Exemplar, FastChip и др.)</li>
+</ul>
+
+<p>Для изменения значений параметров устройства предусмотрена команда:</p>
+<p><i>With DeviceSelect do DeviceOperands end</i></p>
+<p>где DeviceSelect - может принимать следующие значения:</p>
+<ul>
+  <li>DEVICE DeviceName - корпус устройства с именем DeviceName</li>
+  <li>DEVICE DeviceName SELECT SubDevice - корпус устройства с именем SubName на схеме устройства DeviceName</li>
+  <li>NEAR DeviceName - корпус устройства расположенный на схеме текущего устройства
+    с именем DeviceName (используется в качестве скрипта для редактирования, при
+    выборе пункта локального меню в редакторе схемы &quot;Скрипты&quot;</li>
+</ul>
+
+<p>а DeviceOperands команды разделённые символом &quot;;&quot;. В качестве  DeviceOperands можно указать:</p>
+<ul>
+  <li>Set Param ParamName as Expression - установить значение параметра ParamName
+    значением выражения Expression</li>
+  <li>Exec Param ParamName - выполнить внешний параметр устройства</li>
+  <li>Exec DLLName, DLLProc, Param - выполнить внешний параметр для устройства,
+    расположенный в библиотеке DLLName с именем процедуры DLLProc и установленными параметрами Param</li>
+</ul>
+
+</body>
+</html>

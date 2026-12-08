@@ -1,0 +1,11 @@
+Describe = Код в формате ESI для Turbo8032
+Masks = *.esi
+Script =
+Translator = $CopyToOutputFile
+ExecuteDir = project
+Path =
+OutputExt = esi
+BeforeDelFiles =
+AfterDelFiles =
+Intermediate =
+HelpIndex =

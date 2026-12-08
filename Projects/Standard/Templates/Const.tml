@@ -1,0 +1,4 @@
+architecture beh of $V(DeviceName) is
+begin
+  Value <= $V(Value);
+end;

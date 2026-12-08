@@ -1,0 +1,119 @@
+unit ULog;
+{ Error logging (compatible with Delphi 5 and Delphi 7).
+  Writes to <exe>_errors.log next to the exe; if that location is not
+  writable (e.g. read-only network drive) falls back to
+  %TEMP%\hlccad_errors.log.
+  - thread safe
+  - one error = one line
+  - when the log exceeds 1 MB it is renamed to *.old and started anew
+  - never raises exceptions }
+
+interface
+
+procedure LogError(const Where, Msg: string);
+procedure LogLastError(const Where: string);   // logs GetLastError + its text
+
+implementation
+
+uses
+  Windows, SysUtils;
+
+{$I+}
+
+const
+  MaxLogSize = 1024 * 1024; // 1 MB
+
+var
+  Lock: TRTLCriticalSection;
+
+function OneLine(const S: string): string;
+begin
+  Result := StringReplace(S, #13, ' ', [rfReplaceAll]);
+  Result := StringReplace(Result, #10, ' ', [rfReplaceAll]);
+end;
+
+function WithSlash(const Dir: string): string;
+begin
+{$IFDEF VER130}
+  Result := IncludeTrailingBackslash(Dir);        // Delphi 5
+{$ELSE}
+  Result := IncludeTrailingPathDelimiter(Dir);    // Delphi 6 and newer
+{$ENDIF}
+end;
+
+function FileSizeOf(const AFile: string): Int64;
+var
+  sr: TSearchRec;
+begin
+  Result := 0;
+  if FindFirst(AFile, faAnyFile, sr) = 0 then
+  begin
+    Result := sr.Size;
+    FindClose(sr);
+  end;
+end;
+
+function TryWrite(const AFile, Line: string): Boolean;
+var
+  f: TextFile;
+begin
+  Result := False;
+  try
+    if FileExists(AFile) and (FileSizeOf(AFile) > MaxLogSize) then
+    begin
+      Windows.DeleteFile(PChar(AFile + '.old'));
+      MoveFile(PChar(AFile), PChar(AFile + '.old'));
+    end;
+    AssignFile(f, AFile);
+    if FileExists(AFile) then Append(f) else Rewrite(f);
+    try
+      Writeln(f, Line);
+    finally
+      CloseFile(f);
+    end;
+    Result := True;
+  except
+  end;
+end;
+
+procedure LogError(const Where, Msg: string);
+var
+  Line, TempDir: string;
+  n: DWORD;
+begin
+  try
+    Line := FormatDateTime('yyyy-mm-dd hh:nn:ss', Now) +
+      ' [' + OneLine(Where) + '] ' + OneLine(Msg) +
+      ' | exe=' + ParamStr(0);
+    EnterCriticalSection(Lock);
+    try
+      if not TryWrite(ChangeFileExt(ParamStr(0), '_errors.log'), Line) then
+      begin
+        SetLength(TempDir, MAX_PATH);
+        n := GetTempPath(MAX_PATH, PChar(TempDir));
+        SetLength(TempDir, n);
+        if n > 0 then
+          TryWrite(WithSlash(TempDir) + 'hlccad_errors.log', Line);
+      end;
+    finally
+      LeaveCriticalSection(Lock);
+    end;
+  except
+  end;
+end;
+
+procedure LogLastError(const Where: string);
+var
+  Code: DWORD;
+begin
+  Code := GetLastError;
+  LogError(Where, 'Windows error ' + IntToStr(Code) + ': ' + SysErrorMessage(Code));
+end;
+
+initialization
+  InitializeCriticalSection(Lock);
+
+finalization
+  DeleteCriticalSection(Lock);
+
+end.

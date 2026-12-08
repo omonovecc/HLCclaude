@@ -1,0 +1,11 @@
+Describe = MPC compiler
+Masks = *.dsc
+Script = 
+Translator = $Filter("$ExeRelative(..\CompileUtils\mdl_msg.exe)", "$ExeRelative(..\CompileUtils\compileW.bat)")
+ExecuteDir = project
+Path = 
+OutputExt = dll
+BeforeDelFiles = 
+AfterDelFiles = 
+Intermediate =
+HelpIndex = 

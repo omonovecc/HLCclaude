@@ -1,0 +1,157 @@
+object AboutForm: TAboutForm
+  Left = 504
+  Top = 137
+  BorderStyle = bsDialog
+  Caption = 'About'
+  ClientHeight = 199
+  ClientWidth = 382
+  Color = clBtnFace
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  OldCreateOrder = True
+  Position = poScreenCenter
+  Scaled = False
+  OnCreate = FormCreate
+  PixelsPerInch = 120
+  TextHeight = 13
+  object Image1: TImage
+    Left = 10
+    Top = 25
+    Width = 41
+    Height = 41
+    Picture.Data = {
+      055449636F6E0000010001002020100000000000E80200001600000028000000
+      2000000040000000010004000000000080020000000000000000000000000000
+      0000000000000000000080000080000000808000800000008000800080800000
+      C0C0C000808080000000FF0000FF000000FFFF00FF000000FF00FF00FFFF0000
+      FFFFFF0000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000800000000000000000000000000000008000000000000
+      0000000000000000780800080000000000000000000000077808000800000000
+      000000000000008778070808000800000000000000000087F880880800080000
+      000000000000078F778888070808000800000000000887877777888088080008
+      0000000000788787777777888807080800080000877887787777777788808808
+      00080000877F888777777777778888070808000087F777777777777777778880
+      880800008F777777777777777777778888070000877777777777777777777777
+      8880800008877777777777777777777777888000000887777777777777777777
+      7777800000000887777777777777777777770000000000088777777777777777
+      7770000000000000088777777777777777000000000000000008877777777777
+      7000000000000000000008877777777700000000000000000000000887777770
+      0000000000000000000000000887770000000000000000000000000000088000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFFFC7FFFF
+      FF06FFFFFE047FFFFC006FFFFC0047FFF80006FFE000047FC000006F80000047
+      000000070000000700000003000000030000000380000003C0000003F8000007
+      FC00000FFF80001FFFC0003FFFF8007FFFFC00FFFFFF81FFFFFFC3FFFFFFFFFF
+      FFFFFFFF}
+  end
+  object Bevel1: TBevel
+    Left = 70
+    Top = 50
+    Width = 307
+    Height = 3
+  end
+  object LabelName: TLabel
+    Left = 70
+    Top = 5
+    Width = 81
+    Height = 24
+    Caption = 'HLCCAD'
+    Font.Charset = RUSSIAN_CHARSET
+    Font.Color = clNavy
+    Font.Height = -20
+    Font.Name = 'Tahoma'
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object LabelNameFull: TLabel
+    Left = 70
+    Top = 35
+    Width = 258
+    Height = 13
+    Caption = 'Integrated Environment for Embedded System Design'
+  end
+  object LabelVersion: TLabel
+    Left = 70
+    Top = 65
+    Width = 38
+    Height = 13
+    Caption = 'Version '
+  end
+  object Label4: TLabel
+    Left = 70
+    Top = 85
+    Width = 102
+    Height = 13
+    Caption = 'Copyright 1997-2016'
+  end
+  object Label5: TLabel
+    Left = 70
+    Top = 140
+    Width = 238
+    Height = 13
+    Caption = 'Michael Dolinsky, Slava Litvinov, Andrew Galatyn,'
+  end
+  object LabelURL: TLabel
+    Left = 105
+    Top = 110
+    Width = 209
+    Height = 13
+    Caption = 'http://NewIT.gsu.unibel.by/projects/hlccad'
+    Font.Charset = RUSSIAN_CHARSET
+    Font.Color = clNavy
+    Font.Height = -11
+    Font.Name = 'Tahoma'
+    Font.Style = [fsUnderline]
+    ParentFont = False
+    OnClick = LabelURLClick
+  end
+  object LabelEMail: TLabel
+    Left = 105
+    Top = 125
+    Width = 105
+    Height = 13
+    Caption = 'hlccad@gsu.unibel.by'
+    Font.Charset = RUSSIAN_CHARSET
+    Font.Color = clBlack
+    Font.Height = -11
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+  end
+  object Label1: TLabel
+    Left = 70
+    Top = 125
+    Width = 32
+    Height = 13
+    Caption = 'e-mail:'
+  end
+  object Label2: TLabel
+    Left = 70
+    Top = 110
+    Width = 23
+    Height = 13
+    Caption = 'URL:'
+  end
+  object Label3: TLabel
+    Left = 70
+    Top = 155
+    Width = 148
+    Height = 13
+    Caption = 'Igor Ermolaev, Igor Korshunov'
+  end
+  object ButtonOk: TBitBtn
+    Left = 267
+    Top = 173
+    Width = 75
+    Height = 19
+    Caption = 'Ok'
+    Default = True
+    ModalResult = 1
+    TabOrder = 0
+  end
+end

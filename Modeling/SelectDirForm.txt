@@ -1,0 +1,84 @@
+object SelectDir: TSelectDir
+  Left = 288
+  Top = 48
+  Width = 475
+  Height = 468
+  Caption = 'Select folder'
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -10
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  Position = poScreenCenter
+  OnCreate = FormCreate
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Panel1: TPanel
+    Left = 0
+    Top = 0
+    Width = 467
+    Height = 27
+    Align = alTop
+    TabOrder = 0
+  end
+  object Panel2: TPanel
+    Left = 0
+    Top = 27
+    Width = 467
+    Height = 381
+    Align = alClient
+    TabOrder = 1
+    object Splitter1: TSplitter
+      Left = 196
+      Top = 1
+      Width = 2
+      Height = 379
+      Cursor = crHSplit
+    end
+    object Panel4: TPanel
+      Left = 1
+      Top = 1
+      Width = 195
+      Height = 379
+      Align = alLeft
+      Caption = 'Panel4'
+      TabOrder = 0
+    end
+    object FileListPanel: TPanel
+      Left = 198
+      Top = 1
+      Width = 268
+      Height = 379
+      Align = alClient
+      Caption = 'FileListPanel'
+      TabOrder = 1
+    end
+  end
+  object Panel3: TPanel
+    Left = 0
+    Top = 408
+    Width = 467
+    Height = 33
+    Align = alBottom
+    TabOrder = 2
+    object ButtonOk: TButton
+      Left = 13
+      Top = 7
+      Width = 61
+      Height = 20
+      Caption = 'Ok'
+      Default = True
+      ModalResult = 1
+      TabOrder = 0
+    end
+    object ButtonCancel: TButton
+      Left = 91
+      Top = 7
+      Width = 61
+      Height = 20
+      Caption = 'Cancel'
+      ModalResult = 2
+      TabOrder = 1
+    end
+  end
+end

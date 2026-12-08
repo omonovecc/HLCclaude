@@ -1,0 +1,268 @@
+object HelpViewer: THelpViewer
+  Tag = 1
+  Left = 309
+  Top = 106
+  Width = 632
+  Height = 454
+  Caption = 'Help'
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  HelpFile = 'HTMLBrowser.html; Modeling_cnt.html'
+  KeyPreview = True
+  OldCreateOrder = True
+  PopupMenu = PopupMenu1
+  Position = poScreenCenter
+  WindowState = wsMaximized
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnHelp = FormHelp
+  OnShow = FormShow
+  PixelsPerInch = 120
+  TextHeight = 16
+  object Splitter1: TSplitter
+    Left = 261
+    Top = 26
+    Width = 4
+    Height = 395
+    Cursor = crHSplit
+  end
+  object Panel1: TPanel
+    Left = 0
+    Top = 0
+    Width = 624
+    Height = 26
+    Align = alTop
+    AutoSize = True
+    BevelOuter = bvNone
+    PopupMenu = PopupMenu1
+    TabOrder = 0
+    object ButtonSearchShow: TSpeedButton
+      Left = 0
+      Top = 0
+      Width = 92
+      Height = 26
+      AllowAllUp = True
+      GroupIndex = -1
+      Down = True
+      Caption = 'Search'
+      OnClick = ButtonSearchShowClick
+    end
+    object ButtonBackward: TButton
+      Left = 92
+      Top = 0
+      Width = 93
+      Height = 26
+      Caption = '<<'
+      TabOrder = 0
+      TabStop = False
+      OnClick = ButtonBackwardClick
+    end
+    object ButtonForward: TButton
+      Left = 185
+      Top = 0
+      Width = 92
+      Height = 26
+      Caption = '>>'
+      TabOrder = 1
+      TabStop = False
+      OnClick = ButtonForwardClick
+    end
+    object ButtonFresh: TButton
+      Left = 277
+      Top = 0
+      Width = 92
+      Height = 26
+      Caption = 'Fresh'
+      TabOrder = 2
+      TabStop = False
+      OnClick = ButtonFreshClick
+    end
+    object ButtonStop: TButton
+      Left = 369
+      Top = 0
+      Width = 93
+      Height = 26
+      Caption = 'Stop'
+      TabOrder = 3
+      TabStop = False
+    end
+    object ButtonEditor: TButton
+      Left = 462
+      Top = 0
+      Width = 92
+      Height = 26
+      Caption = 'Editor'
+      TabOrder = 4
+      TabStop = False
+      OnClick = ButtonEditorClick
+    end
+  end
+  object HelpHTML: TWebBrowser
+    Left = 265
+    Top = 26
+    Width = 359
+    Height = 395
+    Align = alClient
+    PopupMenu = PopupMenu1
+    TabOrder = 1
+    OnDownloadBegin = HelpHTMLDownloadBegin
+    OnDownloadComplete = HelpHTMLDownloadComplete
+    OnNewWindow2 = HelpHTMLNewWindow2
+    OnDocumentComplete = HelpHTMLDocumentComplete
+    ControlData = {
+      4C000000AF1D0000A92000000000000000000000000000000000000000000000
+      000000004C000000000000000000000001000000E0D057007335CF11AE690800
+      2B2E126202000000000000004C0000000114020000000000C000000000000046
+      8000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000100000000000000000000000000000000000000}
+  end
+  object PanelSearch: TPanel
+    Left = 0
+    Top = 26
+    Width = 261
+    Height = 395
+    Align = alLeft
+    BevelOuter = bvNone
+    BorderWidth = 2
+    TabOrder = 2
+    object ListSearch: TListView
+      Left = 2
+      Top = 181
+      Width = 257
+      Height = 212
+      Align = alClient
+      Columns = <
+        item
+          Caption = 'Title'
+          Width = 246
+        end
+        item
+          Caption = 'Section'
+          Width = 123
+        end
+        item
+          Caption = 'FileName'
+          Width = 350
+        end>
+      HideSelection = False
+      TabOrder = 0
+      ViewStyle = vsList
+      OnDblClick = ListSearchDblClick
+    end
+    object PanelSearchParam: TPanel
+      Left = 2
+      Top = 2
+      Width = 257
+      Height = 179
+      Align = alTop
+      BevelOuter = bvNone
+      TabOrder = 1
+      object LabelSearch: TLabel
+        Left = 9
+        Top = 0
+        Width = 61
+        Height = 16
+        Caption = 'Search for'
+      end
+      object EditSearch: TComboBox
+        Left = 9
+        Top = 20
+        Width = 240
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        ItemHeight = 16
+        TabOrder = 0
+        OnKeyDown = EditSearchKeyDown
+      end
+      object ButtonSearch: TButton
+        Left = 9
+        Top = 49
+        Width = 92
+        Height = 25
+        Caption = 'Search Now'
+        TabOrder = 1
+        OnClick = ButtonSearchClick
+      end
+      object PanelChecks: THidablePanel
+        Left = 0
+        Top = 77
+        Width = 257
+        Height = 102
+        Minimized = False
+        Align = alBottom
+        TabOrder = 2
+        OnChangeVisible = PanelChecksChangeVisible
+        object CheckCase: TCheckBox
+          Left = 10
+          Top = 15
+          Width = 237
+          Height = 21
+          Anchors = [akLeft, akTop, akRight]
+          Caption = 'CheckCase'
+          TabOrder = 0
+        end
+        object CheckAsm: TCheckBox
+          Left = 10
+          Top = 36
+          Width = 237
+          Height = 21
+          Anchors = [akLeft, akTop, akRight]
+          Caption = 'CheckCase'
+          Checked = True
+          State = cbChecked
+          TabOrder = 1
+        end
+        object CheckProject: TCheckBox
+          Left = 10
+          Top = 58
+          Width = 237
+          Height = 21
+          Anchors = [akLeft, akTop, akRight]
+          Caption = 'CheckCase'
+          Checked = True
+          State = cbChecked
+          TabOrder = 2
+        end
+        object CheckSAD: TCheckBox
+          Left = 10
+          Top = 79
+          Width = 237
+          Height = 21
+          Anchors = [akLeft, akTop, akRight]
+          Caption = 'CheckCase'
+          Checked = True
+          State = cbChecked
+          TabOrder = 3
+        end
+      end
+    end
+  end
+  object PopupMenu1: TPopupMenu
+    Left = 303
+    Top = 73
+    object Back1: TMenuItem
+      Caption = 'Back'
+      ShortCut = 32805
+      OnClick = ButtonBackwardClick
+    end
+    object Forward1: TMenuItem
+      Caption = 'Forward'
+      ShortCut = 32807
+      OnClick = ButtonForwardClick
+    end
+    object Fresh1: TMenuItem
+      Caption = 'Fresh'
+      ShortCut = 116
+      OnClick = ButtonFreshClick
+    end
+    object MCancel: TMenuItem
+      Caption = 'Cancel'
+      ShortCut = 27
+      OnClick = MCancelClick
+    end
+  end
+end

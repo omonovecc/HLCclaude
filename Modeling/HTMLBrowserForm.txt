@@ -1,0 +1,99 @@
+object HTMLBrowser: THTMLBrowser
+  Left = 256
+  Top = 113
+  Width = 516
+  Height = 600
+  Caption = 'Help'
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -10
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  HelpFile = 'HTMLBrowser.html; Modeling_cnt.html'
+  KeyPreview = True
+  OldCreateOrder = True
+  PopupMenu = PopupMenu1
+  Position = poScreenCenter
+  WindowState = wsMaximized
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnHelp = FormHelp
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Panel1: TPanel
+    Left = 0
+    Top = 0
+    Width = 508
+    Height = 21
+    Align = alTop
+    AutoSize = True
+    PopupMenu = PopupMenu1
+    TabOrder = 0
+    object ButtonBackward: TButton
+      Left = 0
+      Top = 1
+      Width = 75
+      Height = 19
+      Caption = '<<'
+      TabOrder = 0
+      TabStop = False
+      OnClick = ButtonBackwardClick
+    end
+    object ButtonForward: TButton
+      Left = 75
+      Top = 1
+      Width = 75
+      Height = 19
+      Caption = '>>'
+      TabOrder = 1
+      TabStop = False
+      OnClick = ButtonForwardClick
+    end
+    object ButtonFresh: TButton
+      Left = 150
+      Top = 1
+      Width = 75
+      Height = 19
+      Caption = 'Fresh'
+      TabOrder = 2
+      TabStop = False
+      OnClick = ButtonFreshClick
+    end
+    object ButtonStop: TButton
+      Left = 225
+      Top = 1
+      Width = 75
+      Height = 19
+      Caption = 'Stop'
+      TabOrder = 3
+      TabStop = False
+    end
+  end
+  object HelpHTML: TWebBrowser
+    Left = 0
+    Top = 21
+    Width = 508
+    Height = 552
+    Align = alClient
+    PopupMenu = PopupMenu1
+    TabOrder = 1
+    OnDownloadBegin = HelpHTMLDownloadBegin
+    OnDownloadComplete = HelpHTMLDownloadComplete
+    ControlData = {
+      4C000000813400000D3900000000000000000000000000000000000000000000
+      000000004C000000000000000000000001000000E0D057007335CF11AE690800
+      2B2E126208000000000000004C0000000114020000000000C000000000000046
+      8000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000100000000000000000000000000000000000000}
+  end
+  object PopupMenu1: TPopupMenu
+    Left = 135
+    Top = 105
+    object MCancel: TMenuItem
+      Caption = 'Cancel'
+      ShortCut = 27
+      OnClick = MCancelClick
+    end
+  end
+end

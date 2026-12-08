@@ -1,0 +1,138 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<title>Модель SAD</title>
+</head>
+
+<body background="fon.jpg">
+
+<p align="center"><b>Модель Stand Along Device (SAD)</b></p>
+
+<p>Модель SAD представляет собой устройство, которое
+не имеет проекта-владельца. Такими моделями часто
+являются модели процессоров и модели устройств,	поведение которых
+описывается в специализированном внешнем редакторе с последующей
+возможностью автоматической генерации схемы.<br>
+Один из примеров - таблицы истинности. Изначально модель описывается
+с помощью специализированного табличного редактора. Такого
+описания достаточно для того чтобы моделировать поведение устройства.
+Но для этого устройства можно также автоматически построить схему (в терминах
+системы) с использованием более простых синтезируемых устройств для дальнейшей
+модификации.
+<br>Такой подход позволяет сократить время разработки устройства
+с использованием такого рода высокоуровневых устройств.
+</p>
+
+<p align="center"><b>Описание устройств SAD</b></p>
+
+<p>Каждая модель SAD содержит следующие параметры:
+  <ul>
+	  <li>Название - название модели
+		<li>Модель - параметры модели
+		  <ul>
+			  <li>Имя библиотеки (DLL)
+				<li>Имя процедуры
+				</li>
+			</ul>
+		</li>
+	</ul>
+</p>
+
+<p>При запуске системы производится поиск INI файлов
+в подпапке CPU (CPU\*.INI). Параметры моделей располагаются
+в секции CPUList, в которой указаны значения:
+<ul>
+	<li>Count - количество моделей
+	<li>для каждой модели в название параметров добавляется порядковый номер (от 0 и далее)
+	  <ul>
+			<li>Name - название
+			<li>ModelDLLFile - файл библитеки
+			<li>ModelDLLProc - имя процедуры
+			<li>ASMFile - имя	библиотеки для ассемблирования
+			<li>ASMProc - имя процедуры для ассемблирования
+			</li>
+		</ul>
+	</li>
+</ul>
+</p>
+
+<p>Пример файла:<br>
+<i>
+[CPUList]<br>
+Count=1<br>
+Name0=I8051<br>
+ASMFile0=..\..\As\RTAsmStub.dll<br>
+ASMProc0=AsmI8051<br>
+ModelDLLFile0=I8051.dll<br>
+ModelDLLProc0=CPU<br>
+</i>
+<br>
+<i>Примечание: все имена файлов указаны относительно INI файла.</i>
+</p>
+
+
+
+<p align="center"><b>Создание устройства SAD</b></p>
+
+<p>В редакторе схемы вызовите локальное меню и выберите пункт
+&quot;Новый SAD&quot; и имя устройства.
+После создания корпуса производится вызов процедуры-конструктора,
+расположенной в библиотеки ModelDLLFile с именем ModelDLLProc_Creator.
+Единственным параметром в эту процедуру передаётся указатель
+на интерфейс IExtParameterType.</p>
+
+
+
+<p align="center"><b>Ассемблер</b></p>
+<p>
+Функция ассемблера определена следующим образом:<br>
+<small>
+Pascal:<br>
+<i>
+type<br>
+  TOnErrorProc = procedure (Code : integer; Line,Column : integer; Text : PChar); stdcall;<br>
+  TOnNewFileProc = procedure (FileName : PChar); stdcall;<br>
+  TOnNewLineProc = procedure (Line : integer); stdcall;<br>
+  TAsmProc = procedure(DLLPath,AsmFile,Args : PChar; OnError : TOnErrorProc; OnNewFile : TOnNewFileProc; OnNewLine : TOnNewLineProc; LangName : PChar); stdcall;<br>
+</i>
+C++:<br>
+<i>
+typedef void (__stdcall _OnErrorProc) (DWORD code, DWORD Line, DWORD Column, char* Text);<br>
+typedef void (__stdcall _OnNewFileProc) (char* FileName);<br>
+typedef void (__stdcall _OnNewLineProc) (DOWRD Line);<br>
+typedef void (__stdcall AsmProc) (char *DLLPath, char* AsmFile, char* Args, TOnErrorProc* OnError, TOnNewFileProc* OnNewFile, TOnNewLineProc* OnNewLine, char* LangName);<br>
+</i>
+где:<br>
+DLLPath - имя DLL файла ассемблера<br>
+AsmFile - имя асемблируемого фацла<br>
+Args - аргументы (описание см. ниже)<br>
+OnError - обработчик событий об ошибках<br>
+OnNewFile - обработчик компиляции файла<br>
+OnNewLine - обработчик компиляции строки исходного текста<br>
+LangName - названия текущего языка системы<br>
+</small>
+</p>
+
+<p>
+Аргументы позволяют настроить компилятор под конкретное описание устройства.
+Строка аргументов генерируется системой автоматически.
+Строка начинается с префикса '-D'. Далее следуют название параметров и их значения.
+Параметры разделяются запятыми. <br>
+<small><i>
+dvcName="Device name"<br>
+pin[PinName]_dim = разрядность контакта<br>
+prm[ParamName]_value = значение параметра устройства<br>
+</i></small>
+Например:<br>
+<small><i>
+-DdvcName="AT90S2313",pinRst_dim=1,prmCodeMemory_value="demo.avr"<br>
+</i></small>
+</p>
+
+<p>Генерация и загрузка результата возлагается полностью на ассемблер и
+саму модель.</p>
+
+</body>
+
+</html>

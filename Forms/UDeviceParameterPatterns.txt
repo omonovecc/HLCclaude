@@ -1,0 +1,78 @@
+object FormDeviceParameterPatterns: TFormDeviceParameterPatterns
+  Left = 257
+  Top = 117
+  Width = 337
+  Height = 375
+  Caption = 'Device parameter patterns'
+  Font.Charset = RUSSIAN_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  Scaled = False
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  PixelsPerInch = 120
+  TextHeight = 16
+  object PanelButtons: TPanel
+    Left = 225
+    Top = 0
+    Width = 104
+    Height = 348
+    Align = alRight
+    BevelOuter = bvNone
+    TabOrder = 0
+    object ButtonOk: TButton
+      Left = 8
+      Top = 8
+      Width = 89
+      Height = 25
+      Caption = 'Ok'
+      ModalResult = 1
+      TabOrder = 0
+    end
+    object ButtonCancel: TButton
+      Left = 8
+      Top = 40
+      Width = 89
+      Height = 25
+      Cancel = True
+      Caption = 'Cancel'
+      ModalResult = 2
+      TabOrder = 1
+    end
+    object ButtonNew: TButton
+      Left = 8
+      Top = 96
+      Width = 89
+      Height = 25
+      Caption = 'New...'
+      TabOrder = 2
+    end
+    object ButtonChange: TButton
+      Left = 6
+      Top = 123
+      Width = 89
+      Height = 25
+      Caption = 'Change...'
+      TabOrder = 3
+    end
+    object ButtonDelete: TButton
+      Left = 6
+      Top = 151
+      Width = 89
+      Height = 25
+      Caption = 'Delete'
+      TabOrder = 4
+    end
+  end
+  object ListBox: TListBox
+    Left = 0
+    Top = 0
+    Width = 225
+    Height = 348
+    Align = alClient
+    ItemHeight = 16
+    TabOrder = 1
+  end
+end

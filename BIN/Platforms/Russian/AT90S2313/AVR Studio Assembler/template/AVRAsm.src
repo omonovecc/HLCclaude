@@ -1,0 +1,12 @@
+Describe = Текст на ассемблере AVR Studio для AT90S2313
+Masks = *.asm
+Script = Scripts\AT90S2313.ccs
+Translator = $Filter("$ExeRelative(..\translators-support\astudio-avr\msg.exe) --astudio-avr", $ExeRelative(..\translators-support\astudio-avr\2file.exe) con nul "%bin_path%\avrasm32.exe" -fO $RelSourceFileName -o "$RelSourceName.obj" -e "$RelSourceName.eep" -I $SrcRelative("") -I "%bin_path%\AppNotes" -w)
+ExecuteDir = project
+Path = 
+OutputExt = obj
+BeforeDelFiles = 
+AfterDelFiles = 
+Intermediate =
+HelpIndex =
+Icon = Icons\Asm.ico

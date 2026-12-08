@@ -1,0 +1,43 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<meta name="GENERATOR" content="Microsoft FrontPage 3.0">
+<title>Потоки данных VHDL</title>
+</head>
+
+<body background="fon.jpg">
+<b><i>
+
+<p align="center"></i></b><strong><font color="#0000FF"><u>Data flow</u></font></strong></p>
+
+<p>Other way of description - a conferring the signals.</p>
+
+<p>Example:<br>
+<small>&nbsp; a &lt;= b and c;<br>
+&nbsp; m &lt;= in1 when a1 else in2;</small></p>
+
+<p>Such way is identified a dataflow description (data flow) or регистровых
+issue level (RTL - register-transfer-level).</p>
+
+<p><small>entity hello is<br>
+&nbsp; port(clock,reset: in boolean; char : out character); <br>
+end hello;<br>
+<br>
+architecture data_flow of hello is<br>
+&nbsp; constant char_sequence : string := &quot;hello world&quot;;<br>
+&nbsp; signal step0,step1:integer range 1 to char_sequence'high:=0;<br>
+begin<br>
+&nbsp; -- Output decoder<br>
+&nbsp; char &lt;= char_sequence(step1);<br>
+&nbsp; -- Counter logic<br>
+&nbsp; step1 &lt;= 1 when step0 = char_sequence'high else step0+1;<br>
+&nbsp; -- Counter flip flops<br>
+&nbsp; step0 &lt;= 1 when reset else step1 when clock and clock'event;<br>
+end data_flow;</small></p>
+
+<p>Here combinatorial logic description is made by means of the assignment operator to the
+signal ( &lt;= ), since does not exist an operator to просваивания register
+and trigger is got from step0 unachieved specification.</p>
+</body>
+</html>

@@ -1,0 +1,11 @@
+[List]
+File0=HomeNet\HomeNet.evd
+File1=Demo\2CPUBoard.evd
+File2=CPU\NewIT\ExampleC\DemoC.evd
+File3=CPU\NewIT\Turbo8032-KeilC\DemoTurbo8032.evd
+File4=MPA Example\MPAexample.evd
+File5=CPU\NewIT\DemoExamples.env
+File6=Default.evd
+File7=NetIO\NetIO.evd
+File8=BlackJack\BlackJack.evd
+File9=DSP\ExamplesDSP.evd

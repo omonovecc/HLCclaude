@@ -1,0 +1,191 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1251">
+<META NAME="Generator" CONTENT="Microsoft Word 97">
+<TITLE>Geners</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="#ffffff">
+
+<B><P ALIGN="CENTER"><A NAME="Main">
+Компоненты ЦОС для генерации сигналов.</P></A>
+
+</B>
+<P ALIGN="JUSTIFY">В этой главе описываются компоненты ЦОС, выполненные в виде устройств системы HLCCAD, которые могут служить основой для создания более сложных генераторов и тестирования готовых устройств ЦОС. Все устройства собраны в одном проекте системы HLCCAD и размер выходного слова генераторов (размер выходной шины) может варьироваться в пределах от 2 до 255. Для всех генераторов реализовано окно опций, где можно установить все параметры выбранного генератора. Такими параметрами могут быть: Пределы изменения случайного сигнала, частота основного тона, амплитуда и т.д. Одновременно можно просмотреть задаваемый генератором сигнал на графике внизу окна опций. Список реализованных генераторов: Sine, Const, Func, ModSine, RND, Tone, Triangle, PseudoRandom, Gaussian, Blackman, Hann, Hamming, Bartlett, Kaiser, BlackmanStd, BlackmanOpt.</P>
+<P ALIGN="JUSTIFY">В следующей таблице приводятся обозначения корпусов генераторов, и краткое описание генерируемых сигналов:</P>
+<P ALIGN="RIGHT"><TABLE BORDER CELLSPACING=1 CELLPADDING=9 WIDTH=791>
+<TR><TD WIDTH="13%" VALIGN="TOP">
+<P ALIGN="JUSTIFY"><IMG SRC="Image153.gif" ></TD>
+<TD WIDTH="87%" VALIGN="TOP">
+<P ALIGN="JUSTIFY">Генерирует значения функции синус с заданными параметрами.</TD>
+</TR>
+<TR><TD WIDTH="13%" VALIGN="TOP">
+<P ALIGN="JUSTIFY"><IMG SRC="Image154.gif" ></TD>
+<TD WIDTH="87%" VALIGN="TOP">
+<P ALIGN="JUSTIFY">Генерирует заданное постоянное значение, в том числе и отрицательное.</TD>
+</TR>
+<TR><TD WIDTH="13%" VALIGN="TOP">
+<P ALIGN="JUSTIFY"><IMG SRC="Image155.gif"></TD>
+<TD WIDTH="87%" VALIGN="TOP">
+<P ALIGN="JUSTIFY">Генерирует значения заданной пользователем функции.</TD>
+</TR>
+<TR><TD WIDTH="13%" VALIGN="TOP" HEIGHT=51>
+<P ALIGN="JUSTIFY"><IMG SRC="Image156.gif"></TD>
+<TD WIDTH="87%" VALIGN="TOP" HEIGHT=51>
+<P ALIGN="JUSTIFY">Генерирует значения синуса модулированного экспонентой с заданными параметрами.</TD>
+</TR>
+<TR><TD WIDTH="13%" VALIGN="TOP">
+<P ALIGN="JUSTIFY"><IMG SRC="Image157.gif"></TD>
+<TD WIDTH="87%" VALIGN="TOP">
+<P ALIGN="JUSTIFY">Генерирует равномерно распределенные числа со случайной базой.</TD>
+</TR>
+<TR><TD WIDTH="13%" VALIGN="TOP">
+<P ALIGN="JUSTIFY"><IMG SRC="Image158.gif"></TD>
+<TD WIDTH="87%" VALIGN="TOP">
+<P ALIGN="JUSTIFY">Генерирует значения основного тона с заданными параметрами.</TD>
+</TR>
+<TR><TD WIDTH="13%" VALIGN="TOP">
+<P ALIGN="JUSTIFY"><IMG SRC="Image159.gif"></TD>
+<TD WIDTH="87%" VALIGN="TOP">
+<P ALIGN="JUSTIFY">Генерирует значения треугольной функции ("пила") с заданными параметрами.</TD>
+</TR>
+<TR><TD WIDTH="13%" VALIGN="TOP">
+<P ALIGN="JUSTIFY"><IMG SRC="Image160.gif"></TD>
+<TD WIDTH="87%" VALIGN="TOP">
+<P ALIGN="JUSTIFY">Генерирует равномерно распределенные числа с заданной базой.</TD>
+</TR>
+<TR><TD WIDTH="13%" VALIGN="TOP">
+<P ALIGN="JUSTIFY"><IMG SRC="Image161.gif"></TD>
+<TD WIDTH="87%" VALIGN="TOP">
+<P ALIGN="JUSTIFY"><A NAME="Gausian">
+Генерирует нормально распределенные числа с заданными параметрами.</A></TD>
+</TR>
+<TR><TD WIDTH="13%" VALIGN="TOP">
+<P ALIGN="JUSTIFY"><IMG SRC="Image162.gif"></TD>
+<TD WIDTH="87%" VALIGN="TOP">
+<P ALIGN="JUSTIFY">
+<A NAME="WinBlackMan">
+Генерирует значения оконной функции BlackMan.</A></TD>
+</TR>
+<TR><TD WIDTH="13%" VALIGN="TOP">
+<P ALIGN="JUSTIFY"><IMG SRC="Image163.gif"></TD>
+<TD WIDTH="87%" VALIGN="TOP">
+<P ALIGN="JUSTIFY">
+<A NAME="WinHann">
+Генерирует значения оконной функции Hann.</A></TD>
+</TR>
+<TR><TD WIDTH="13%" VALIGN="TOP">
+<P ALIGN="JUSTIFY"><IMG SRC="Image164.gif"></TD>
+<TD WIDTH="87%" VALIGN="TOP">
+<P ALIGN="JUSTIFY">
+<A NAME="WinHamming">
+Генерирует значение оконной функции Hamming.</A></TD>
+</TR>
+<TR><TD WIDTH="13%" VALIGN="TOP">
+<P ALIGN="JUSTIFY"><IMG SRC="Image165.gif"></TD>
+<TD WIDTH="87%" VALIGN="TOP">
+<P ALIGN="JUSTIFY">
+<A NAME="WinBartlett">
+Генерирует значение оконной функции Bartlett.</A></TD>
+</TR>
+<TR><TD WIDTH="13%" VALIGN="TOP">
+<P ALIGN="JUSTIFY"><IMG SRC="Image166.gif"></TD>
+<TD WIDTH="87%" VALIGN="TOP">
+<P ALIGN="JUSTIFY">
+<A NAME="WinKaiser">Генерирует значение оконной функции Kaiser.</A></TD>
+</TR>
+<TR><TD WIDTH="13%" VALIGN="TOP">
+<P ALIGN="JUSTIFY"><IMG SRC="Image167.gif"></TD>
+<TD WIDTH="87%" VALIGN="TOP">
+<P ALIGN="JUSTIFY">
+<A NAME="WinBlackManStd">
+Генерирует значение оконной функции BlackManStd.</A></TD>
+</TR>
+<TR><TD WIDTH="13%" VALIGN="TOP">
+<P ALIGN="JUSTIFY"><IMG SRC="Image168.gif"></TD>
+<TD WIDTH="87%" VALIGN="TOP">
+<P ALIGN="JUSTIFY">
+<A NAME="WinBlackManOpt">
+Генерирует значение оконной функции BlackManOpt.</A></TD>
+</TR>
+</TABLE>
+</P>
+
+<P ALIGN="JUSTIFY">Ниже приведены функциональные описания реализованных функций и соответствующие окна опций. В описании генераторов подразумевается, что кроме перечисленных параметров присутствует обязательный параметр <B>X[n] - </B>результирующий сигнал, который представляет собой последовательность целых чисел - сэмплов сигнала.</P>
+<B><P ALIGN="JUSTIFY">
+<A NAME="Func">
+User's function (Функция пользователя)</A></P>
+</B><P ALIGN="JUSTIFY">Параметры: Func;</P>
+
+<P ALIGN="JUSTIFY"><IMG SRC="Image169.gif"></P>
+<P ALIGN="JUSTIFY">Func - строковый параметр, который представляет заданную пользователем функцию. Введенная Функция должна представлять собой корректную произвольную комбинацию скобок и следующих математических функций: +, -, *, /, ^, Sin, Cos, Tg, Ctg, Ln, Lg)</P><DIR>
+
+<P ALIGN="JUSTIFY">Устройство выполняет генерацию выходного сигнала <B>X[n] </B>в соответствии с заданной функцией <B>Func</B>. Нажав на кнопку справа от строки ввода можно проверить введенную функцию на корректность. Введенная функция считается корректно заданной, если она математически корректно задана, иначе будет выдано сообщение об ошибке: "Функция задана некорректно" </P></DIR>
+
+<B><P ALIGN="JUSTIFY">Генератор постоянной</P>
+</B><P ALIGN="JUSTIFY">Параметр: Value;</P><DIR>
+
+<P ALIGN="JUSTIFY">Генератор выдает значения постоянной, заданной параметром <B>Value.</P></DIR>
+
+<P ALIGN="JUSTIFY">
+<A NAME="Random">
+RND - Генератор случайных чисел</A></P>
+</B><P ALIGN="JUSTIFY">Параметр: Max, Min;</P><DIR>
+
+<P ALIGN="JUSTIFY">Генератор выдает равномерно распределенные случайные числа в диапазоне <B>[Min, Max]</B> cо случайной базой генерации<B>.</P></DIR>
+
+<P ALIGN="JUSTIFY">
+<A NAME="Sine">Sine - Генератор синусоиды</A></P>
+</B><P ALIGN="JUSTIFY">Параметр: Amplitude, Period;</P>
+<B><P ALIGN="JUSTIFY">Amplitude</B> &#9;- &#9;Амплитуда синусоиды</P>
+<B><P ALIGN="JUSTIFY">Period</B>&#9;&#9;-&#9;Период синусоиды</P><DIR>
+
+<P ALIGN="JUSTIFY">Генератор выдает значения синусоиды с нулевой фазой, заданной формулой:&#9;X(n) = Amplitude <FONT FACE="SYMBOL">Ч </FONT>Sin(2<FONT FACE="SYMBOL">p / </FONT>Period <FONT FACE="SYMBOL">Ч </FONT>n)</P></DIR>
+
+<B><P ALIGN="JUSTIFY">
+<A NAME="ModSine">
+ModSine - Генератор синусоиды, модулированной экспонентой</A></P>
+</B><P ALIGN="JUSTIFY"><IMG SRC="Image178.gif"></P>
+<P ALIGN="JUSTIFY">Параметр: Amplitude, Period, MainTone, isSingle;</P>
+<B><P ALIGN="JUSTIFY">Amplitude</B> &#9;- &#9;Амплитуда синусоиды</P>
+<B><P ALIGN="JUSTIFY">Period</B>&#9;&#9;-&#9;Период синусоиды</P>
+<B><P ALIGN="JUSTIFY">MainTone&#9;-&#9;</B>Период модулированной синусоиды</P>
+
+<B><P>IsSingle </B>-&#9;Параметр задает одиночный импульс или периодический сигнал </P>
+
+<P ALIGN="JUSTIFY">Генератор выдает значения синусоиды с нулевой фазой, модулированной экспонентой, заданной формулой:</P></DIR>
+
+<P ALIGN="JUSTIFY">X(n)=Amplitude<FONT FACE="SYMBOL">Ч </FONT>Sin(2<FONT FACE="SYMBOL">p / </FONT>Period<FONT FACE="SYMBOL">Ч </FONT>n)<FONT FACE="SYMBOL">Ч </FONT>exp(-T1/MainTone), T1=0..MainTone;</P>
+<P ALIGN="JUSTIFY">Если isSingle=true, то после генерации сигнала на полном периоде (T1=MainTone) считается, что X(n) = 0.</P>
+<B><P ALIGN="JUSTIFY">
+<A NAME="Tone">Генератор чистого тона</A></P>
+</B><P ALIGN="JUSTIFY"></A>Параметры: Mag, Phase, rfreq;</P>
+<B><P ALIGN="JUSTIFY">Mag</B> &#9;- Амплитуда тона.</P>
+<B><P ALIGN="JUSTIFY">Phase</B>&#9;- Фаза тона относительно функции косинус. </P>
+<P ALIGN="JUSTIFY">Ограничение: 0 <FONT FACE="SYMBOL">Ј </FONT>Phase<B> </B>&lt; 2<FONT FACE="SYMBOL">Чp</FONT>.</P>
+<B><P ALIGN="JUSTIFY">rfreq</B> &#9;- Частота тона относительно частоты дискретизации. </P>
+<P ALIGN="JUSTIFY">Ограничение: 0 <FONT FACE="SYMBOL">Ј </FONT>rfreq<B> </B>&lt; 2<FONT FACE="SYMBOL">Чp</FONT>.</P>
+<P ALIGN="JUSTIFY">Это устройство генерирует чистый тон (“косинусоиду”) по заданной частоте <B>(rfreq)</B>, фазе <B>(phase)</B>, и амплитуде <B>(mag)</B>. Чистый тон - основной конструктивный блок для аналоговых сигналов. Поэтому дискретный тон часто используется в системах обработки сигналов в качестве тестирующего сигнала и в качестве основы для построения более сложных комплексных сигналов. Тон вычисляется с использованием следующей передаточной функции второго порядка:<IMG SRC="Image22.gif"></P>
+<P ALIGN="JUSTIFY">Эта система имеет два комплексно сопряженных полюса на единичном круге. Угол полюсов определяется параметром <B>rfreq</B>. Есть несколько способов решения этого уравнения и поэтому относительная скорость и гармоническое искажение зависит от конкретных параметров частного процессора. Комплексный чистый тон генерируется с использованием двух действительнозначных осцилляторов тона. Значение сигнала "чистый тон" определено следующим образом:</P>
+<P ALIGN="JUSTIFY">X(n) = mag <FONT FACE="SYMBOL">Ч </FONT>cos(2<FONT FACE="SYMBOL">p Ч </FONT>rfreq <FONT FACE="SYMBOL">Ч </FONT>n + phase)</P>
+<P ALIGN="JUSTIFY">
+<IMG SRC="Image179.gif"></P>
+<B><P ALIGN="JUSTIFY">
+<A NAME="Uniform">Uniform</A></P>
+
+</B><P ALIGN="JUSTIFY">Параметры: Seed, Low, High;</P>
+<B><P ALIGN="JUSTIFY">Seed</B> -&#9;Начальное число, используемое алгоритмом генерации псевдослучайного числа.</P>
+<B><P ALIGN="JUSTIFY">Low</B> -&#9;Нижняя предел амплитуды равномерно распределенных чисел.</P>
+<B><P ALIGN="JUSTIFY">High</B> -&#9;Верхний предел амплитуды равномерно распределенных чисел.</P>
+<P ALIGN="JUSTIFY">Генератор выдает равномерно распределенные случайные числа в диапазоне <B>[Low, High]</B> c заданной базой генерации<B> Seed.</P>
+
+<P ALIGN="JUSTIFY">
+<IMG SRC="Image180.gif"></P>
+<P ALIGN="JUSTIFY"><A NAME="Gaussian">Gaussian</A></P>
+</B><P ALIGN="JUSTIFY">Параметры: Seed, Mean, StdDev;</P>
+<B><P ALIGN="JUSTIFY">Seed</B> -&#9;Начальное число, используемое алгоритмом генерации псевдослучайного числа.</P>
+<B><P ALIGN="JUSTIFY">Mean</B> -&#9;Среднее значение в распределении Гаусса.</P>
+<B><P ALIGN="JUSTIFY">StdDev</B> -&#9;Среднеквадратичное отклонение в распределении Гаусса.</P>
+<P ALIGN="JUSTIFY">Генератор выдает нормально распределенные (распределение Гаусса) псевдослучайные числа с заданными параметрами.</P>
+</BODY>
+</HTML>

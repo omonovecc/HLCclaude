@@ -1,0 +1,454 @@
+<html>
+
+<head>
+<meta HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1251">
+<title>Руководство по созданию высокоуровневых моделей</title>
+</head>
+
+<body background="fon.jpg">
+
+<p ALIGN="center"><strong><u>Руководство по созданию высокоуровневых моделей</u></strong></p>
+
+<ol>
+  <li><a href="#Package">Создание графического представления корпуса устройства</a>
+  <li><a href="#ExternalModel">Внешняя модель</a>
+  <li><a href="#Function">Функция создания модели</a>
+  <li><a href="#Value">Формат значений входов/выходов</a>
+  <li><a href="#Memory">Память модели</a>
+  <li><a href="#IModel">Интерфейс модели IModel</a>
+  <li><a href="#IHLCCAD">Интерфейс системы IHLCCAD</a>
+  <li><a href="#IMemory">Интерфейс работы с памятью IMemory</a>
+  <li><a href="#Help">Помощь и документация по работе модели</a>
+</ol>
+
+<p align="center"><a name="Package"></a>
+<b>Создание графического представления корпуса устройства</b></p>
+
+<p>Каждая высокоуровневая модель представляется в виде графического рисунка. Привязка
+к модели устройства осуществляется через настройку параметров. Для создания рисунка
+корпуса устройства и определения контактов необходимо:
+
+<ol>
+  <li>Создать (или открыть существующий) проект, в котором
+  предполагается описать устройство, которое в дальнейшем можно будет
+  использовать в других проектах
+  <li>Создать новое устройство
+  <li>Отредактировать его корпус (этот корпус будет
+  появляться на схеме, где вы будете использовать это устройство): создать
+  контакты необходимого типа и размерности, установить размеры корпуса и т.п.
+  <li>В параметрах корпуса нужно указать имя DLL файла (в
+    котором находится модель) и имя модели. Имя файла относительно каталога проекта-владельца.</li>
+</ol>
+
+
+
+
+
+<p ALIGN="center"><b><a NAME="ExternalModel"></a>Внешняя модель</b></p>
+
+<p>Модель представляет собой двоичный
+интерфейс (таблица методов интерфейса), который расположен во внешнем
+исполняемом файле (динамической библиотеке - DLL),
+обеспечивающий моделирование поведения устройства.
+Библиотека должна содержать функцию,
+которая создает интерфейс и возвращает на него
+указатель (описание интерфейса модели и другие
+структуры, связанные с моделированием, описаны в
+модуле IntTypes в папке Projects\Units). Каждая модель устройства
+может предоставить VHDL-описание своей работы, чтобы
+обеспечить автоматическое построение VHDL-описания
+для схем, в которых используется это устройство.
+Кроме этого, модель может автоматически сгенерировать схему устройства (в терминах
+системы), состоящую из более простых устройств (см. <a href="SAD.htm">Модель SAD</a>).
+</p>
+
+<p>В общем смысле модель должна подавать на выходы
+устройства значения в зависимости от значений на входах устройства и/или его
+внутреннего состояния. Модель может активизироваться в одной из двух
+ситуаций (иногда в обеих):
+
+<ul>
+  <li>OnChange - после изменения значений на контактах устройства
+  <li>ExecAfter - после определённого интервала модельного времени</li>
+</ul>
+
+<p>Первым способом удобно описывать работу устройств комбинационной логики
+(когда по значениям на входах определяются значения выходов), а вторым -
+тактовые генераторы. Обеими - процессоры.</p>
+
+
+
+<p align="center"><a NAME="Function"></a><b>Функция создания модели</b></p>
+
+<p>Функция создания модели должна импортироваться из
+динамической библиотеки и иметь имя ИМЯ_Init, где
+ИМЯ - это имя процедуры, указанное для корпуса
+устройства в параметрах моделирования.<br>
+Формат функции следующий:<br><br>
+<small><i>
+function Device1_Init(HLCCAD: IHLCCAD; Action: integer):IModel; stdcall; exports Device1_Init;
+<br><br>
+extern "C" IModel** __stdcall __export Device1_Init(IHLCCAD **HLCCAD, int Action)
+<br>
+</i><br>
+где<br><i>
+&nbsp; HLCCAD - интерфейс работы с системой<br>
+&nbsp; Action - указывает для чего создается модель</p>
+  <ul>
+    <li>acModel = 1 // поведенческая модель
+    <li>acVHDL = 2 // модель для генерации VHDL-описания</li>
+  </ul>
+</i></small>
+
+<p>Пример<br>
+<small><i>
+Pascal:<br>
+function ROM_Init(HLCCAD: IHLCCAD; Action: integer):IModel; stdcall;<br>
+begin<br>
+&nbsp; Result := TROM.Create(HLCCAD, Action);<br>
+end;<br><br>
+C:<br>
+extern "C" IModel** __stdcall __export ROM_Init(IHLCCAD **HLCCAD, int Action)<br>
+{<br>
+&nbsp; static IModel *m;<br>
+&nbsp; m = new ROM(*HLCCAD);<br>&nbsp; return &amp;m;<br>
+}
+</i></small>
+</p>
+
+<p align="center"><b><a name="Value"></a>Формат значений входов/выходов</b></p>
+
+<p>Значение входых/выходых представляются в виде
+двоичной строки, длиной совпадающей с
+размерностью контакта. Входное значение может
+содержать следующие символы:<br>
+0,1 - логические значения 0 и 1 на линии<br>
+U - невозможно определить состояние линии<br>
+P - запрещенное состояние на линии (устанавливается при одновременном установлении
+значений нескольких выходов на линию)<br>
+Z - состояние высокого сопротивления (третьего) на линии</p>
+
+<p>Выходное значение, устанавливаемое моделью,
+должно содержать ТОЛЬКО символы '0','1' и 'Z'.</p>
+
+<p align="center"><b><a NAME="Memory"></a>Память модели</b></p>
+
+<p>Система предоставляет модели
+механизм работы с памятью. Допускается создание
+памяти (выделение блока указанного размера) или
+наложение на участок уже выделенной ранее памяти. В
+обоих случаях будет предоставлен интерфейс управления
+IMemory. Допускается изменение содержимого непосредственно
+с памятью. Однако если вся работу с памятью
+осуществляется через методы интерфейса, то пользователь
+получает возможность анализировать динамику изменений памяти за
+любое время из смоделированного диапазона.</p>
+
+<p>Поэтому настоятельно рекомендуется при
+разработке устройств с памятью (где
+содержимое памяти существенно для того, кто
+использует модель) пользоваться внутренним
+механизмом памяти системы.</p>
+
+<p>Пример:<br><small><font face="Courier New">
+&nbsp; Mem : IMemory;<br>
+&nbsp; // Создадим память<br>
+&nbsp; HLCCAD.MemNew("REGISTER", 8, 0, 8, atRead+atWrite+atRegister, Mem);<br>
+&nbsp; // Если на вход пришла "1" установим содержимое памяти со значения входа<br>
+&nbsp; if (*pGET=='1')<br>
+ &nbsp;  &nbsp;Mem-&gt;WriteStr(0, 8, pIn);<br>
+</small></font></p>
+
+
+
+
+<p ALIGN="center"><b><a NAME="IModel"></a>Интерфейс модели IModel</b></p>
+
+<p><font face="Courier New"><small>IModel = interface(IUnknown)<br>
+&nbsp; function Version:integer; stdcall; <br>
+&nbsp; // Устройство успешно инициализировано<br>
+&nbsp; function Correct:boolean; stdcall;<br>
+&nbsp; // Тип модели (обычная модель, генератор VHDL-описания или процессор<br>
+&nbsp; function Options:longint; stdcall; <br>
+&nbsp; // Не используется<br>
+&nbsp; function MemorySize:longint; stdcall;<br>
+&nbsp; // Вызывается в 0 момент модельного времени<br>
+&nbsp; procedure AutoStart; stdcall;<br>
+&nbsp; // Вызывается при изменении значений на входных контактах<br>
+&nbsp; procedure OnChanged; stdcall;<br>
+&nbsp; // Вызывается в 0 момент времени. Как результат возвращается<br>
+&nbsp; // количество модельных единиц через которые<br>
+&nbsp; // необходимо повторить вызов. Если результат равен -1 - функция больше<br>
+&nbsp; // не вызывается<br>
+&nbsp; function ExecAfter:int64; stdcall;<br>
+&nbsp; // Вызывается после создания модели устройства и<br>
+&nbsp; // всех внутренних системных структур модели<br>
+&nbsp; procedure AfterCreate; stdcall;<br>
+&nbsp; // Вывести все окна модели на передний план<br>
+&nbsp; procedure ShowForms; stdcall;<br>
+&nbsp; // Не используется<br>
+&nbsp; procedure Syn(AParam: integer); stdcall;<br>
+&nbsp; // Вызывается перед удалением модели<br>
+&nbsp; procedure OnDestroy; stdcall;<br>
+<br>
+&nbsp; // Данная группа функций не используется<br>
+&nbsp; procedure DizAssembler(Data:Pointer; var AsmLine, LabelLine, DebugLine : PChar); stdcall;<br>
+&nbsp; function GetInstrSize(Data : byte):integer; stdcall;<br>
+&nbsp; Function GetMaxInstrLength: integer; stdcall;<br>
+&nbsp; Function IsInstructionRun: integer; stdcall;<br>
+&nbsp; Function GetCodeMemoryWordSize: integer; stdcall;<br>
+&nbsp; Procedure Save; stdcall;<br>
+&nbsp; Procedure Load; stdcall;<br>
+<br>
+&nbsp; // Получить имя VHDL-устройства модели<br>
+&nbsp; // Имя должно быть уникальным для соответсвующей конфигурации<br>
+&nbsp; // курпуса устройства (контактов, параметров).<br>
+&nbsp; Function VHDLGetName: PChar; stdcall;<br>
+&nbsp; // Процедура строит VHDL-описание и передёт полученный текст<br>
+&nbsp; // через функцию IHLCCAD.InsertVHDLString<br>
+&nbsp; Procedure VHDLBuildDescribe; stdcall;<br>
+&nbsp; // Процедура генерирует подключение необходимых дополнительных библиотек<br>
+&nbsp; // через функцию IHLCCAD.InsertVHDLString<br>
+&nbsp; Procedure VHDLLibraryDescribe; stdcall;<br>
+<br>
+&nbsp; // Не используются<br>
+&nbsp; Procedure SaveEvent (ME: TModelEvent); stdcall;<br>
+&nbsp; Function LoadEvent (HE: THLCCADEvent): TModelEvent; stdcall;<br>
+&nbsp; procedure ExecEvent (ME: TModelEvent); stdcall;<br>
+<br>
+&nbsp; // Получить количество выполненных моделью инструкций (для процессоров)<br>
+&nbsp; function GetExecutedInstructionCount:integer; stdcall;<br>
+end;<br>
+</small></font></p>
+
+<p ALIGN="center"><a NAME="IHLCCAD"></a><b>Интерфейс системы IHLCCAD</b></p>
+
+<p><small><font face="Courier New">
+IHLCCAD = interface(IUnknown)<br>
+&nbsp; // Возвращает True если после последнего вызова хоть один вызов GetContact был безуспешным.<br>
+&nbsp; function LinkFault:boolean; stdcall;<br>
+&nbsp; procedure ErrorMsg (Code: integer; Param: pointer); stdcall;<br>
+&nbsp; // Признак что моделированию нужно остановить<br>
+&nbsp; function TerminationOn:boolean; stdcall;<br>
+&nbsp; // Handle главного окна<br>
+&nbsp; function MainHandle: HWND; stdcall;<br>
+&nbsp; // Получить текущее модельное время<br>
+&nbsp; function GetTime:comp; stdcall;<br>
+&nbsp; // Получить значение параметра по имени<br>
+&nbsp; Procedure GetDeviceParamValue (S: PChar; Var Data: Pointer; Var Size: integer); stdcall;<br>
+<br>
+&nbsp; // Получить имя контакта<br>
+&nbsp; function GetContactName(Contact: pointer):PChar; stdcall;<br>
+&nbsp; // Получить параметры контакта<br>
+&nbsp; function GetContactCType (Contact: pointer):word; stdcall; // ctXXXX<br>
+&nbsp; function GetContactMType (Contact: pointer):word; stdcall; // mtXXXX<br>
+&nbsp; function GetContactPType (Contact: pointer):word; stdcall; // ptXXXX<br>
+&nbsp; // Получить задуржку устройства<br>
+&nbsp; function GetDeviceDelay:comp; stdcall;<br>
+&nbsp; // Получить размерность контакта<br>
+&nbsp; function GetContactDim(Contact : pointer):longint; stdcall;<br>
+&nbsp; // Получить количество контактов на корпусе<br>
+&nbsp; function GetContactCount:longint; stdcall;<br>
+&nbsp; // Найти контакт по имени<br>
+&nbsp; function GetContact(Name : PChar):pointer; stdcall;<br>
+&nbsp; // Получить контакт по номеру<br>
+&nbsp; function GetContactAt(i : integer):pointer; stdcall;<br>
+&nbsp; // Получить указатель на значение контакта (только для чтения)<br>
+&nbsp; function GetContactValue(Contact : pointer):PChar; stdcall;<br>
+&nbsp; // Получить значение на контакте в бинарном виде<br>
+&nbsp; function GetValidContactValue(Contact : pointer):PChar; stdcall;<br>
+&nbsp; // Установить значение на контакт<br>
+&nbsp; procedure SetContactValue(Contact : pointer; Value : PChar); stdcall;<br>
+&nbsp; // Установить все линии контакта в Z состояние<br>
+&nbsp; procedure SetZ(Contact : pointer); stdcall;<br>
+<br>
+&nbsp; // Не используются<br>
+&nbsp; Procedure ReadBytes(Addr,Count : integer; Var Buf); stdcall;<br>
+&nbsp; Procedure WriteBytes(Addr,Count : integer; Var Buf); stdcall;<br>
+&nbsp; function LoadMemoryFromTextFile(ACapacity : integer; AName : PChar):integer; stdcall;<br>
+&nbsp; function CreateMemory(Size : integer; Name : PChar) : integer; stdcall;<br>
+&nbsp; function mLoadMemoryFromTextFile(Index : integer; ACapacity : integer; AName: PChar):integer; stdcall;<br>
+&nbsp; function mReadValue(Index,Addr,Count : integer):PChar; stdcall;<br>
+&nbsp; Procedure mWriteValue(Index,Addr : integer; Value : PChar); stdcall;<br>
+&nbsp; Procedure mReadBytes(Index,Addr,Count : integer; Var Buf); stdcall;<br>
+&nbsp; Procedure mWriteBytes(Index,Addr,Count : integer; Var Buf); stdcall;<br>
+&nbsp; function CreateValue(AName: PChar; AAddr,ASize: integer) : pointer; stdcall;<br>
+&nbsp; function mCreateValue(Index : integer; AName: PChar; AAddr,ASize: integer) : Pointer; stdcall;<br>
+&nbsp; function ReadValue(Addr,Count : longint):PChar; stdcall;<br>
+&nbsp; procedure WriteValue(Addr : longint; Value : PChar); stdcall;<br>
+<br>
+&nbsp; // Добавить строку VHDL-описания устройства<br>
+&nbsp; procedure InsertVHDLString(S: PChar); stdcall;<br>
+&nbsp; // Получить параметры генерации VHDL-описания<br>
+&nbsp; function GetVHDLOptions : integer; stdcall;<br>
+<br>
+&nbsp; // Получить путь каталога с проектом схемы<br>
+&nbsp; function GetProjectPath : PChar; stdcall;<br>
+&nbsp; // Конвертировать файл прошивки в HEX формат<br>
+&nbsp; Procedure SaveMemFileAsHex (SourceFileName, DestFileName: PChar);<br>
+<br>
+&nbsp; // Не используются<br>
+&nbsp; function  GetPosition:integer; stdcall;<br>
+&nbsp; procedure SetPosition(APos: integer); stdcall;<br>
+&nbsp; function  Seek(Offset: Longint; Origin: Word): Longint;<br>
+&nbsp; procedure ReadBuffer(Dest: pointer; Count: integer); stdcall;<br>
+&nbsp; procedure WriteBuffer(Source: pointer; Count: integer); stdcall;<br>
+<br>
+&nbsp; // Изменить параметры модели<br>
+&nbsp; procedure SetModelOptions(AOptions: integer); stdcall;<br>
+&nbsp; // Добавить дополнительный обработчик события после времени Time<br>
+&nbsp; function  AddEvent(ME : TModelEvent; ALevel: integer; Time : comp) : THLCCADEvent; stdcall;<br>
+&nbsp; // Удалить обработчик<br>
+&nbsp; procedure DelEvent(HE : THLCCADEvent); stdcall;<br>
+&nbsp; // Изменить подвремя (используется для более точного моделирования)<br>
+&nbsp; procedure SetSubTime(ASubTime: comp); stdcall;<br>
+&nbsp; // Получить интерфейс контакта IContact<br>
+&nbsp; procedure GetContactInterface (AContact: pointer; Var P:IContact); stdcall;<br>
+<br>
+&nbsp; // Получить текущее время анализа (для отображения значений из истории контактов<br>
+&nbsp; function GetViewTime:comp; stdcall;<br>
+&nbsp; // Установить анализируемое время<br>
+&nbsp; procedure SetViewTime (ATime: comp); stdcall;<br>
+&nbsp; // Получить путь к файлу модели<br>
+&nbsp; function GetModelPath:PChar; stdcall;<br>
+&nbsp; // Получить имя файла проекта<br>
+&nbsp; function GetSourceProjectName: PChar; stdcall;<br>
+<br>
+&nbsp; // Получить значения параметров устройства<br>
+&nbsp; Procedure SetDeviceParamValue(S : PChar; Value : Pointer; Size : integer); stdcall;<br>
+&nbsp; Procedure SetDeviceParamData(S : PChar; Data : Pointer; Size : integer); stdcall;<br>
+&nbsp; Procedure GetDeviceParamData(S : PChar; Var Data : Pointer; Var Size : integer); stdcall;<br>
+<br>
+&nbsp; // Добавить строку в лог<br>
+&nbsp; procedure Log(aMsg: PChar; aImmediately: boolean); stdcall;<br>
+&nbsp; function  GetHInstance:cardinal; stdcall;<br>
+&nbsp; // Дать системе обработать полученные сообщения<br>
+&nbsp; procedure Idle; stdcall;<br>
+<br>
+&nbsp; // Создать внутреннюю память модели<br>
+&nbsp; procedure MemNew (aName: PChar; aBitSize, aBitOffset, aBPW: integer; aOptions: word; Var IMem : IMemory); stdcall;<br>
+&nbsp; // Зарегестрировать внутреннюю память модели<br>
+&nbsp; procedure MemReg (aName: PChar; aBuffer: pointer; aBitSize,aBitOffset,aBPW: integer; aOptions: word; Var IMem : IMemory); stdcall;<br>
+<br>
+&nbsp; // Получить опции системы<br>
+&nbsp; function  CheckFlag(cfFlag: integer):integer; stdcall;<br>
+&nbsp; // Изменить задержку устройства<br>
+&nbsp; procedure SetDeviceDelay(const aDelay: comp); stdcall;<br>
+&nbsp; // Получить стартовый каталог для генерации VHDL-описания<br>
+&nbsp; function  GetVHDLoutputDir:pchar; stdcall;<br>
+&nbsp; // Получить название текущего языка системы<br>
+&nbsp; function  GetLanguage:pChar; stdcall;<br>
+&nbsp; // Получить текущий режим компиляции устройства<br>
+&nbsp; function  GetCompileMode:integer; stdcall;<br>
+&nbsp; // Получить текущее модельное время<br>
+&nbsp; function  GetMTime : integer; stdcall;<br>
+<br>
+&nbsp; // Не используется<br>
+&nbsp; function  RunInstruction(aInstrType : TInstrType) : boolean; stdcall;<br>
+<br>
+&nbsp; // Добавить сообщение в систему<br>
+&nbsp; procedure AddMsg(MSGType : integer; Text : PChar); stdcall;<br>
+&nbsp; // Скомпилировать WInter проект программного обеспечения<br>
+&nbsp; function  CompileWProject(FileName : PChar) : HResult; stdcall;<br>
+&nbsp; // Получить имя корпуса устройства<br>
+&nbsp; function  GetCorpusName : PChar; stdcall;<br>
+&nbsp; // Остановить процесс симуляции<br>
+&nbsp; function  StopSimulateProcess : HResult; stdcall;<br>
+end;</small></font></p>
+
+
+
+
+
+<p align="center"><a name="IMemory"></a><b>Интерфейс работы с памятью IMemory</b></p>
+
+<p><small><font face="Courier New">
+IMemory = interface(IUnknown)<br>
+&nbsp; // Создать новый наложенный интерфейс доступа к памяти<br>
+&nbsp; procedure Map(aName: PChar; aBitAddr, aBitSize, aBitOffset, aBPW: integer; aOptions: word; Var IMem : IMemory); stdcall;<br>
+&nbsp; function  GetPtr:pointer; stdcall;// Return first byte ptr for direct access<br>
+<br>
+&nbsp; // Чтение/Запись содержимого памяти<br>
+&nbsp; procedure ReadBits  (aBitAddr, aBitSize: integer; aDst: pointer);    stdcall;<br>
+&nbsp; procedure WriteBits (aBitAddr, aBitSize: integer; aSrc: pointer);    stdcall;<br>
+&nbsp; procedure WriteBytes(aByteAddr, aByteSize: integer; aSrc: pointer);    stdcall;<br>
+<br>
+&nbsp; procedure ReadStr(aBitAddr, aBitCount: integer; aDst: PChar);  stdcall;<br>
+&nbsp; procedure WriteStr(aBitAddr, aBitCount: integer; aSrc: PChar);  stdcall;<br>
+<br>
+&nbsp; procedure Readln(aDst: pointer);  stdcall; // write all!<br>
+&nbsp; procedure Writeln(aSrc: pointer); stdcall; // write all - Optimized!<br>
+<br>
+&nbsp; // Загрузка сожержимого <a href="../Modeling/Format memory.htm">файла прошивки</a><br>
+&nbsp; function  LoadFromFile(aFileName: PChar):boolean; stdcall;<br>
+<br>
+&nbsp; // Управление режимом трассировки<br>
+&nbsp; Procedure SetTraced(F : boolean); //stdcall;<br>
+&nbsp; function  GetTraced : boolean; stdcall;<br>
+<br>
+&nbsp; // Установить имя регистра-указателя для отладки по шагам (для кодовой памяти обычно PC)<br>
+&nbsp; procedure SetPointerName(P : PChar); stdcall;<br>
+end;<br>
+</font></small></p>
+
+
+<p align="center"><a name="Help"></a>
+<b>Помощь и документация по работе модели</b></p>
+
+<p>Файл с описанием функционирования устройства указывается в
+<a href="../Windows/CorpusEditor.htm">редакторе корпуса</a>
+в параметре "Файл помощи". Имя файла может быть указано относительно
+имени файла проекта.</p>
+
+<p>Помощь по устройству может быть получено из локального меню
+в <a href="../windows/ProjectInspector.htm">инспекторе проектов</a>,
+в <a href="../windows/SchemeEditor.htm">редакторе схемы</a> и
+<a href="../windows/Debugger.htm">отладчике</a>.
+
+<p>При вызове помощи для устройств в редакторе
+устройств и отладчике происходит поиск файла
+помощи в ниже указанном порядке:
+<ul>
+  <li>имя файла помощи указанное в параметре &quot;Файл помощи&quot;</li>
+  <li>имя файла помощи к проекту плюс переход по ссылке
+    &quot;имя устройства&quot;</li>
+</ul>
+</p>
+
+<p>Для <a href="../windows/ProjectInspector.htm">инспектора проектов</a> поиск
+производится по дереву вложенности до тех пор,
+пока не найдётся установленный файл помощи к
+элементу. Если файл помощи найден, но он
+установлен не для текущего элемента, то
+дополнительно указывается переход по ссылке &quot;имя
+элемента&quot;.</p>
+
+<p>Поиск файла осуществляется поэтапно:
+<ul>
+  <li>&quot;путь к проекту&quot;\Help\&quot;название текущего
+    языка системы&quot;\&quot;имя файла&quot;</li>
+  <li>&quot;путь к проекту&quot;\Help\&quot;Название языка системы(например, English)&quot;\&quot;имя файла&quot;</li>
+  <li>&quot;путь к проекту&quot;\Help\&quot;имя файла&quot;</li>
+</ul>
+</p>
+
+<p>Следует также отметить, что в качестве помощи могут выступать
+файлы произвольного формата. Однако отображение доступно лишь
+для файлов в формате HTML и тех, для которых установлено
+приложение поддерживающее технологию электронных документов (OLE).</p>
+
+<p>Для <a href="SAD.htm">SAD</a> устройств можно получить из меню
+&quot;Помощь|SAD&quot;.	Поиск файлов осуществляется по вышеописанному
+способу.
+
+<p>Ещё один из способов документирования - создание пошагового учебника.
+Все учебники доступны из главного меню &quot;Помощь|Учебник&quot;.
+Список учебников строится	при обращении к вышеописанному пункту меню:
+анализируются подпапки в Help\&quot;Название языка&quot;\Teach. В папке должен
+находится файл &quot;Dirinfo&quot;.	Первая строка в файле - это
+название учебника. В файле &quot;contents.lst&quot; перечисляются
+названия тем учебника. Каждой теме соответствует файл &quot;N.htm&quot;	с
+содержанием данной темы. N - номер темы (нумерация с 0).
+
+</body>
+</html>

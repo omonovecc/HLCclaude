@@ -1,0 +1,272 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<title>Errors list</title>
+</head>
+
+<body background="fon.jpg">
+<u><a NAME="ProjectNotFound">
+
+<p>Project not found</a> </u></p>
+
+<p>Necessary project is not found in <a HREF="../Windows/ProjectInspector.htm">Inspector
+of project</a>. </p>
+<em>
+
+<p>Correction:</em> choose from menu &quot;File | Add project&quot; and add necessary
+project file.</p>
+
+<hr>
+<u><a NAME="NotFoundConnectForLine">
+
+<p>Connection for line not found</a> </u></p>
+
+<p>Source of line is absent.</p>
+
+<hr>
+<u><a NAME="CountLine">
+
+<p>Invalid number of lines</a> </u></p>
+
+<p>Attempt to connect buses with different number of lines. <br>
+Possible causes:
+
+<ol>
+  <li>Invalid dimension of pin</li>
+  <li>Invalid names when using buses</li>
+</ol>
+
+<hr>
+<u><a NAME="BusWithContact">
+
+<p>Bus can't be connected with line without name</a> </u></p>
+
+<p>To connect line to bus must define line name.</p>
+
+<hr>
+<u><a NAME="BusSource">
+
+<p>The source is absent in the bus</a> </u></p>
+
+<p>When using line from bus, designers type wrong name. </p>
+
+<hr>
+<u><a NAME="IncorrectSymbol">
+
+<p>Invalid character in line name</a> </u></p>
+
+<p>Rules for line names: 
+
+<ol>
+  <li>Line name consists from letters: 'A' to 'Z', '0'..'9'</li>
+  <li>Character &quot;^&quot; is allowed as a first in line name. </li>
+  <li>To define list of lines number of lines are defined between characters &quot;[&quot; and
+    &quot;]&quot; and separated by character &quot;,&quot;. To define ordered lines one can
+    use character &quot;-&quot;.</li>
+  <li>Line numbers are starting from 0. Line with number 0 - is lowest in a bus.</li>
+</ol>
+
+<p>Examples: A,C[5,10,15-24],^D,^N1[7-0].</p>
+
+<hr>
+<u><a NAME="SchemeHidden">
+
+<p>Reading schemes for this project is disabled</a> </u></p>
+
+<p>Base project, containing from devices, functionality by which is defined with DLL-model
+disables reading of the schemes.</p>
+
+<hr>
+<u><a NAME="EqualValue">
+
+<p>Values are equal on Pin In1 (010 = 010)</a> </u></p>
+
+<p>This message - is result of execution of command Check from test file. </p>
+
+<hr>
+<u><a NAME="NotEqualValue">
+
+<p>Values are NOT equal on Pin In1 (010 = 100)</a> </u></p>
+
+<p>This message - is result of execution of command Diff from test file. </p>
+
+<hr>
+<u><a NAME="EqualMemory">
+
+<p>Values are equal on memory item [Addr:Count] (Value1=Value2) at the moment Time</a> </u></p>
+
+<p>This message - is result of execution of command CMPE from test file. </p>
+
+<hr>
+<u>
+
+<p>Values are NOT equal on memory item [Addr:Count] (Value1=Value2) at the moment Time </u></p>
+
+<p>This message - is result of execution of command CMPNE from test file. </p>
+
+<hr>
+<u><a NAME="DifferentDimension">
+
+<p>Pin &quot;In1&quot; has another dimension on scheme</a> </u></p>
+
+<p>Pin dimensions on scheme and device picture are different</p>
+
+<hr>
+<u><a NAME="ContactNotFound">
+
+<p>Pin &quot;In1&quot; not found on scheme</a> </u></p>
+
+<p>Pin from device picture is absent on the device scheme.</p>
+
+<hr>
+<u><a NAME="ContactWasCreate">
+
+<p>Pin with name &quot;In1&quot; exist on scheme already</a> </u></p>
+
+<p>There is not 2 or more pin with the same name on the scheme.</p>
+
+<hr>
+<u><a NAME="IncorrectContactCount">
+
+<p>Invalid number of pins</a> </u></p>
+
+<p>Numbers of pins on device picture and the device scheme are different. </p>
+
+<hr>
+<u><a NAME="IncorrectContactType">
+
+<p>Invalid type of pin</a> </u></p>
+
+<p>Type of pin is not accorded to his assignment.</p>
+
+<hr>
+<u><a NAME="IncorrectContactDimension">
+
+<p>Invalid dimension of pin</a> </u></p>
+
+<p>Dimension of pin is not accorded to his assignment.</p>
+
+<hr>
+<u><a NAME="ContactByNameNotFound">
+
+<p>Pin with name &quot;In1&quot; not found on device picture</a> </u></p>
+
+<p>Pin &quot;In1&quot; is absents on device picture.</p>
+
+<hr>
+<u><a NAME="VHDLAbsent">
+
+<p>Device haven't the VHDL-description</a> </u></p>
+
+<p>Model of the device doesn't generate own VHDL-description. To generate VHDL-description
+of the project decomposes the device or point at parameters don't generate
+VHDL-description for the device. </p>
+
+<hr>
+<u><a NAME="IncorrectParameters">
+
+<p>Invalid parameter line</a> </u></p>
+
+<p>Invalid parameter line of device. Read the help on device and correct error. </p>
+
+<hr>
+<u><a NAME="IncorrectErrorCode">
+
+<p>Model error - illegal error code from model</a> </u></p>
+
+<p>Ask model developer to correct the situation. </p>
+
+<hr>
+<u><a NAME="NotFoundInitFunction">
+
+<p>Function &quot;OR_Init&quot; in &quot;Standard.dll&quot; is not found&quot;</a> </u></p>
+<font SIZE="2">
+
+<p></font><font size="3">Function for device model initialisation is absents</font><big> </big>in
+DLL-file.</p>
+
+<hr>
+<u><a NAME="NotLoadModel">
+
+<p>Error in initialisation of model from&quot;Standard.dll&quot;</a> </u></p>
+
+<p>Ask model developer to correct the situation. </p>
+
+<hr>
+<u><a NAME="IncorrectDeviceParameters">
+
+<p>Parameters of device is not correct</a> </u></p>
+
+<p>Invalid device parameters.</p>
+
+<hr>
+<u><a NAME="IncorrectDeviceDelay">
+
+<p>Time delay of device must be greater than 0</a> </u></p>
+
+<p>Change time delay in device parameters. </p>
+
+<hr>
+<u><a NAME="IncorrectContactTypeNeed">
+
+<p>Invalid pin type (must have access onto In1)</a> </u></p>
+
+<p>Error in parameters of pin (In, Out, InOut).</p>
+
+<hr>
+<u><a NAME="IncorrectMemParameter">
+
+<p>Invalid parameters &quot;$NNN&quot;</a> </u></p>
+
+<p>Command of format MEM is not recognised.</p>
+
+<hr>
+<u><a NAME="IncorrectMemFormat">
+
+<p>Invalid format &quot;$NNN&quot;</a> </u></p>
+
+<p>Command of format MEM is not recognised.</p>
+
+<hr>
+<u><a NAME="OutOfMemoryModel">
+
+<p>Out of memory bounds</a> </u></p>
+
+<p>File of memory content has more date than memory volume.</p>
+
+<hr>
+<u><a NAME="NotFoundEndOfHEXFile">
+
+<p>EOF not found</a> </u></p>
+
+<p>Command of end of file in format HEX is absent.</p>
+
+<hr>
+
+<p><u><a NAME="NotCorrectHEXLine">Invalid string &quot;0Z10&quot;</a> </u></p>
+
+<p>String in format HEX is not recognised.</p>
+
+<hr>
+<u><a NAME="NotCorrectHEXLength">
+
+<p>Invalid length of record &quot;:010013321&quot;</a> </u></p>
+
+<p>String in format HEX is not recognised.</p>
+
+<hr>
+<u><a NAME="NotSupportHEX">
+
+<p>Don't support &quot;:100201&quot;</a> </u></p>
+
+<p>This command of format HEX is not supported.</p>
+
+<hr>
+<u><a NAME="IncorrectContactParameters">
+
+<p>Invalid parameters of pin</a> </u></p>
+
+<p>Invalid pin parameters. For example: output pin (OUT) can't have type edge (CLK).</p>
+</body>
+</html>

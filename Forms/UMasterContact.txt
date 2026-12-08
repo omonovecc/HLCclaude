@@ -1,0 +1,298 @@
+object MasterContactForm: TMasterContactForm
+  Left = 146
+  Top = 139
+  HelpContext = 1
+  BorderStyle = bsDialog
+  Caption = 'Master contact'
+  ClientHeight = 275
+  ClientWidth = 503
+  Color = clBtnFace
+  Font.Charset = ANSI_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  HelpFile = 'Windows\ContactMaster.htm'
+  OldCreateOrder = True
+  Position = poScreenCenter
+  Scaled = False
+  OnCreate = FormCreate
+  OnHelp = FormHelp
+  PixelsPerInch = 96
+  TextHeight = 16
+  object PanelMain: TPanel
+    Left = 0
+    Top = 0
+    Width = 503
+    Height = 275
+    Align = alClient
+    BevelOuter = bvNone
+    TabOrder = 0
+    object GroupContactParameters: TGroupBox
+      Left = 224
+      Top = 8
+      Width = 273
+      Height = 201
+      Caption = 'Contacts parameters'
+      TabOrder = 3
+      object LabelName: TLabel
+        Left = 16
+        Top = 52
+        Width = 33
+        Height = 16
+        Caption = 'Nam&e'
+        FocusControl = EditName
+      end
+      object LabelDimension: TLabel
+        Left = 16
+        Top = 81
+        Width = 59
+        Height = 16
+        Caption = '&Dimension'
+        FocusControl = EditDimension
+      end
+      object LabelCaption: TLabel
+        Left = 16
+        Top = 26
+        Width = 43
+        Height = 16
+        Caption = '&Caption'
+        FocusControl = EditCaption
+      end
+      object LabelAddSide: TLabel
+        Left = 16
+        Top = 138
+        Width = 25
+        Height = 16
+        Caption = 'Side'
+      end
+      object EditName: TEdit
+        Left = 112
+        Top = 51
+        Width = 153
+        Height = 24
+        MaxLength = 15
+        TabOrder = 1
+        Text = 'DATA'
+      end
+      object EditDimension: TSpinEdit
+        Left = 112
+        Top = 78
+        Width = 153
+        Height = 26
+        HelpContext = 1401
+        MaxLength = 7
+        MaxValue = 1000000
+        MinValue = 1
+        TabOrder = 2
+        Value = 1
+      end
+      object EditMType: TComboBox
+        Left = 8
+        Top = 108
+        Width = 97
+        Height = 22
+        HelpContext = 1402
+        Style = csOwnerDrawFixed
+        ItemHeight = 16
+        TabOrder = 3
+        Items.Strings = (
+          'IN'
+          'OUT'
+          'BI')
+      end
+      object EditCType: TComboBox
+        Left = 112
+        Top = 108
+        Width = 73
+        Height = 22
+        HelpContext = 1403
+        Style = csOwnerDrawFixed
+        ItemHeight = 16
+        TabOrder = 4
+        Items.Strings = (
+          'LINE'
+          'DOT'
+          'CLK'
+          'DOT/CLK'
+          'BUS'
+          'DOT/BUS')
+      end
+      object ButtonOutParameters: TButton
+        Left = 16
+        Top = 164
+        Width = 249
+        Height = 25
+        HelpContext = 1405
+        Caption = '&Out parameters'
+        TabOrder = 6
+      end
+      object EditCaption: TEdit
+        Left = 112
+        Top = 24
+        Width = 153
+        Height = 24
+        MaxLength = 15
+        TabOrder = 0
+        Text = 'DATA'
+      end
+      object EditAddSide: TComboBox
+        Left = 112
+        Top = 136
+        Width = 153
+        Height = 24
+        Style = csDropDownList
+        ItemHeight = 16
+        TabOrder = 5
+        Items.Strings = (
+          'Left'
+          'Right'
+          'Up'
+          'Down')
+      end
+      object EditPType: TComboBox
+        Left = 192
+        Top = 108
+        Width = 73
+        Height = 22
+        HelpContext = 1403
+        Style = csOwnerDrawFixed
+        ItemHeight = 16
+        TabOrder = 7
+        Items.Strings = (
+          ''
+          'Z'
+          'OC'
+          'OE')
+      end
+    end
+    object GroupAddParameters: TGroupBox
+      Left = 8
+      Top = 8
+      Width = 209
+      Height = 89
+      Caption = 'Add parameters'
+      TabOrder = 0
+      object LabelAddCount: TLabel
+        Left = 8
+        Top = 24
+        Width = 33
+        Height = 16
+        Caption = 'Count'
+        FocusControl = EditAddCount
+      end
+      object LabelAddFrom: TLabel
+        Left = 9
+        Top = 54
+        Width = 53
+        Height = 16
+        Caption = 'Add from'
+        FocusControl = EditAddFrom
+      end
+      object EditAddCount: TSpinEdit
+        Left = 112
+        Top = 19
+        Width = 89
+        Height = 26
+        HelpContext = 1401
+        MaxLength = 7
+        MaxValue = 300
+        MinValue = 1
+        TabOrder = 0
+        Value = 1
+      end
+      object EditAddFrom: TSpinEdit
+        Left = 112
+        Top = 51
+        Width = 89
+        Height = 26
+        HelpContext = 1401
+        MaxLength = 7
+        MaxValue = 300
+        MinValue = 1
+        TabOrder = 1
+        Value = 1
+      end
+    end
+    object GroupStyle: TGroupBox
+      Left = 8
+      Top = 104
+      Width = 209
+      Height = 73
+      Caption = 'Style'
+      TabOrder = 1
+      object CheckDownDivider: TCheckBox
+        Left = 16
+        Top = 48
+        Width = 185
+        Height = 17
+        Caption = 'Down divider'
+        TabOrder = 1
+      end
+      object CheckUpDivider: TCheckBox
+        Left = 16
+        Top = 24
+        Width = 185
+        Height = 17
+        Caption = 'Up divider'
+        TabOrder = 0
+      end
+    end
+    object GroupTextParameters: TGroupBox
+      Left = 8
+      Top = 184
+      Width = 209
+      Height = 81
+      Caption = 'Text parameters'
+      TabOrder = 2
+      object LabelStartValue: TLabel
+        Left = 8
+        Top = 51
+        Width = 62
+        Height = 16
+        Caption = 'Start value'
+        FocusControl = EditStartValue
+      end
+      object CheckNumberToName: TCheckBox
+        Left = 8
+        Top = 24
+        Width = 193
+        Height = 17
+        Caption = 'Add number to name'
+        TabOrder = 0
+      end
+      object EditStartValue: TSpinEdit
+        Left = 112
+        Top = 47
+        Width = 89
+        Height = 26
+        HelpContext = 1401
+        MaxLength = 7
+        MaxValue = 1000000
+        MinValue = 0
+        TabOrder = 1
+        Value = 1
+      end
+    end
+    object ButtonOk: TButton
+      Left = 280
+      Top = 248
+      Width = 75
+      Height = 25
+      Caption = 'O&k'
+      Default = True
+      ModalResult = 1
+      TabOrder = 4
+    end
+    object ButtonCancel: TButton
+      Left = 384
+      Top = 248
+      Width = 75
+      Height = 25
+      Cancel = True
+      Caption = 'Cancel'
+      ModalResult = 2
+      TabOrder = 5
+    end
+  end
+end

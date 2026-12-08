@@ -1,0 +1,125 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<meta name="GENERATOR" content="Microsoft FrontPage 3.0">
+<title>Scenario</title>
+</head>
+
+<body background="../../Help.RUS/Windows/fon.jpg">
+
+<p align="center"><font color="#0000FF"><strong><u>Scenario</u></strong></font></p>
+
+<p>Scenario allow in the automatic mode to conduct a checking the under development
+projects. Descriptions a scenario is presented in the manner of the textual file.</p>
+
+<p>Language a scenario includes several groups of commands: adjusting a system, modeling,
+VHDL, controlling. In each line can inheres several commands divided сиволом a
+semicolon (;).</p>
+
+<p>In group of adjusting a system enter following commands:
+
+<ul>
+  <li><strong>LoadDesktop</strong> Expression - to load adjusting a system from file</li>
+  <li><strong>IncludeProject</strong> Expression - to connect project</li>
+  <li><strong>ExcludeProject</strong> Expression - to disconnect project (sufficiently
+    indicate filename without way)</li>
+  <li><strong>ExcludeProjects</strong> - to disconnect all files</li>
+  <li><strong>Project</strong> Expression - to choose project, do its active</li>
+  <li><strong>Folder</strong> Expression - to choose folder, do its active</li>
+  <li><strong>Language</strong>=Expression - to choose system language</li>
+  <li><strong>Echo</strong> Expression [,Expression] - to add line in LOG</li>
+  <li><strong>Log</strong>=Expression - to change name LOG file</li>
+  <li><strong>Set echo</strong>=on или off - management of conclusion information on
+    performance of commands</li>
+</ul>
+
+<p>Group of commands modeling:
+
+<ul>
+  <li><strong>MTest</strong>=Expression - to install test file for modeling</li>
+  <li><strong>MLimit</strong>=Expression - to set the limit modeling</li>
+  <li><strong>Set FullOutputTesting</strong>=on/off - building of test file on results of
+    modeling and generation VHDL/VEC descriptions on new test</li>
+  <li><strong>Check</strong> Expression - to check device on correctness (as parameter will be
+    sent way to device in active project and file)</li>
+  <li><strong>Run</strong> Expression - to execute modeling</li>
+  <li><strong>Trace</strong> Expression - to execute step of modeling</li>
+  <li><strong>Reset</strong> - to switch off modeling</li>
+  <li><strong>Stop</strong> - to stop modeling</li>
+</ul>
+
+<p>Group of commands in accordance with VHDL: 
+
+<ul>
+  <li><strong>BuildVHDL</strong> Expression {<strong>VHDLOpt</strong>} - to build VHDL
+    description for device<p>Where <strong>VHDLOpt</strong> is: <ul>
+      <li><strong>Dir</strong>=Expression - in what catalogue</li>
+      <li><strong>Test</strong>=Boolean - to build test</li>
+      <li><strong>TestType</strong>=&quot;VHDL&quot;/&quot;VEC&quot; - type of test</li>
+      <li><strong>Delays</strong>=Boolean - to take delays into account</li>
+      <li><strong>ZEmul</strong>=Boolean - to emulate Z condition</li>
+      <li><strong>Filename</strong>=Project/Device - type of buildings of filename (by name
+        project or main device)</li>
+    </ul>
+  </li>
+  <li><strong>RunVHDL</strong> Expression,Expression - to prototype generated VHDL description
+    (first parameter a name сгенерированого VHDL file, second - test file)</li>
+</ul>
+
+<p>Group of commands of general-purpose:
+
+<ul>
+  <li><strong>Goto</strong> Expression - to go on the mark (Each line of file a scenario can
+    contain only one mark, which begins from the symbol &quot;:&quot; and then mark name. For
+    instance:<br>
+    <em>:Label1 Echo &quot;Label1&quot;</em></li>
+  <em><p>:Label2 Echo &quot;Label2&quot;; Goto Label1</em> </p>
+  <li><strong>If</strong> Expression <strong>then</strong> - conditional operator</li>
+  <li><strong>FileToLog</strong> Expression - to save LOG file in specified file</li>
+  <li><strong>SaveLog</strong> - to save LOG file</li>
+  <li><strong>Exit</strong> - to exit from system</li>
+  <li><strong>Rem</strong> - beginning commentary (all symbols in are hereinafter ignored)</li>
+  <li><strong>ExecSoft</strong> Expression [,Expression] - to execute exhibit with parameters</li>
+</ul>
+
+<p>As Boolean should indicate &quot;True&quot;, or &quot;False&quot; without the double
+apostrophe.</p>
+
+<p>As Expression should understand a value(constant), name of variable or their
+combination. All constants stand out a symbol double apostrophe (&quot;). Value variable
+is installed by command: 
+
+<ul>
+  <li>ID=Expression, where ID - name of variable</li>
+</ul>
+
+<p>Allowed operation of splicing values: for this sufficiently indicate value list or
+variable following friend for other:<br>
+: <em>ID1=&quot;prefix&quot; ID0 &quot;suffix&quot; ID00. </em></p>
+
+<p>If&nbsp; a value of constant or variable is kept numerals, possible operations:
+adding(+), subtractions (-), multiplyings (*), doing (/), logical And (and), logical OR
+(or), logical excluding OR (xor), as well as commands of comparison of two values
+(=,&lt;,&gt;,&lt;=,&gt;=,&lt;&gt;)..</p>
+
+<p>Be possibility of use as operands following specwords and commands:</p>
+
+<blockquote>
+  <ul>
+    <li><strong>ErrorCount</strong> - amount of mistakes in window of messages</li>
+    <li><strong>CurDir</strong> - current catalogue</li>
+    <li><strong>Slash</strong> - symbol double apostrophe (&quot;)</li>
+    <li><strong>File</strong> ( Expression ) - contents of textual file</li>
+  </ul>
+</blockquote>
+
+<p>Example:</p>
+
+<p><em>ID1=&quot;Errors:&quot; ErrorCount</em></p>
+
+<p><em>ID2=&quot;Text file:&quot; Slash File(&quot;C:\example.txt&quot;) Slash</em></p>
+
+<p><em>ID3=ID4*ID5</em></p>
+</body>
+</html>
