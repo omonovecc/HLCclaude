@@ -3,6 +3,7 @@ program HLCCAD;
 uses
   windows,
   UMakePicture,
+  UErrorlog,
   MPAmaker,
   Forms,
   SysUtils,

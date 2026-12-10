@@ -1,0 +1,17 @@
+2026-12-10 11:05:31 [Unhandled #1] EAccessViolation: Access violation at address 00014630 in module 'Hlccad.exe'. Read of address 01404367 | sender=TPanel CImagePanel in TDeviceEditorForm DeviceEditorForm | activeform=TDeviceEditorForm DeviceEditorForm | at not found in .map | exe=C:\Users\YMALASHENKO\Desktop\HLCclaude-delphi7\BIN\Hlccad.exe
+2026-12-10 11:05:31 [Trail #1 1/13] 11:05:25.661  window TWellcomeHLCCADForm "Wellcome"
+2026-12-10 11:05:31 [Trail #1 2/13] 11:05:26.208  window TMainForm "HLCCAD 4.4.3 professional(5000)"
+2026-12-10 11:05:31 [Trail #1 3/13] 11:05:26.286  window TProjectInspector "Инспектор проектов"
+2026-12-10 11:05:31 [Trail #1 4/13] 11:05:26.348  window TMainForm "HLCCAD 4.4.3 professional(5000)"
+2026-12-10 11:05:31 [Trail #1 5/13] 11:05:26.364  window TProjectInspector "Инспектор проектов"
+2026-12-10 11:05:31 [Trail #1 6/13] 11:05:27.833  click TTreeView TreeView in TProjectInspector ProjectInspector at (4,52)
+2026-12-10 11:05:31 [Trail #1 7/13] 11:05:28.645  click TTreeView TreeView in TProjectInspector ProjectInspector at (28,77)
+2026-12-10 11:05:31 [Trail #1 8/13] 11:05:29.207  click TTreeView TreeView in TProjectInspector ProjectInspector at (87,98)
+2026-12-10 11:05:31 [Trail #1 9/13] 11:05:29.348  double-click TTreeView TreeView in TProjectInspector ProjectInspector at (87,98)
+2026-12-10 11:05:31 [Trail #1 10/13] 11:05:29.473  window TDeviceEditorForm "Редактор устройства"
+2026-12-10 11:05:31 [Trail #1 11/13] 11:05:30.426  click TImageWithScroll SImage in TDeviceEditorForm DeviceEditorForm at (550,351) drawing=(550,351) form "Редактор устройства"
+2026-12-10 11:05:31 [Trail #1 12/13] 11:05:30.582  double-click TImageWithScroll SImage in TDeviceEditorForm DeviceEditorForm at (550,351) drawing=(550,351) form "Редактор устройства"
+2026-12-10 11:05:31 [Trail #1 13/13] 11:05:31.301  click TImageWithScroll CImage in TDeviceEditorForm DeviceEditorForm at (113,101) drawing=(113,101) form "Редактор устройства"
+2026-12-10 11:05:31 [Unhandled #1] same error again (x2)
+2026-12-10 11:05:31 [Unhandled #1] same error again (x3)
+2026-12-10 11:05:31 [Unhandled #1] same error again (x4)
