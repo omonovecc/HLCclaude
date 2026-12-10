@@ -6,7 +6,9 @@ unit UErrorLog;
   - the unit and source line where it happened, if a detailed map file
     (Hlccad.map next to the exe, from the SAME build) is present;
   - the TRAIL of the last user actions before the error: mouse clicks (with the
-    clicked control), menu commands, hotkeys, window changes.
+    clicked control, click coordinates and, for images, the form caption),
+    menu commands, hotkeys, window changes. For TImageWithScroll the click is
+    also given in drawing coordinates (with the scroll offset applied).
     Typed text is NOT recorded.
 
   To enable: add  UErrorLog  to the "uses" clause of Hlccad.dpr.
@@ -24,7 +26,8 @@ procedure TraceAction(const Msg: string);
 implementation
 
 uses
-  Windows, Messages, SysUtils, Classes, Controls, Forms, Menus, StdCtrls, ULog;
+  Windows, Messages, SysUtils, Classes, Controls, Forms, Menus, StdCtrls,
+  ExtCtrls, UImageWithScroll, ULog;
 
 const
   TraceMax = 40;
@@ -167,7 +170,7 @@ function ControlAt(const M: TMsg): string;
 var
   W: TWinControl;
   C, C2: TControl;
-  P: TPoint;
+  P, PC: TPoint;
   t: string;
 begin
   W := FindControl(M.hwnd);
@@ -178,11 +181,28 @@ begin
   end;
   C := W;
   P := Point(SmallInt(LoWord(M.lParam)), SmallInt(HiWord(M.lParam)));
+  PC := P;   { click position inside the clicked control }
   C2 := W.ControlAtPos(P, True);
-  if C2 <> nil then C := C2;
+  if C2 <> nil then
+  begin
+    C := C2;
+    PC := Point(P.X - C2.Left, P.Y - C2.Top);
+  end;
   Result := Describe(C);
   t := ControlText(C);
   if t <> '' then Result := Result + ' "' + t + '"';
+  Result := Result + ' at (' + IntToStr(PC.X) + ',' + IntToStr(PC.Y) + ')';
+  try
+    { picture with scroll: also give the position on the whole drawing }
+    if C is TImageWithScroll then
+      Result := Result + ' drawing=(' +
+        IntToStr(PC.X + TImageWithScroll(C).Delta.X) + ',' +
+        IntToStr(PC.Y + TImageWithScroll(C).Delta.Y) + ')';
+    { caption of the window that holds the picture }
+    if (C is TImage) and (C.Owner is TForm) then
+      Result := Result + ' form "' + TForm(C.Owner).Caption + '"';
+  except
+  end;
 end;
 
 function FocusName: string;
