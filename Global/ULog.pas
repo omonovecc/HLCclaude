@@ -12,6 +12,10 @@ interface
 
 procedure LogError(const Where, Msg: string);
 procedure LogLastError(const Where: string);   // logs GetLastError + its text
+procedure LogPathInfo(const Where, Path: string);
+{ logs whether Path exists, the Windows error code if not,
+  and the type of the drive (fixed / NETWORK / ...) - useful for
+  problems with files opened from a network drive }
 
 implementation
 
@@ -108,6 +112,46 @@ var
 begin
   Code := GetLastError;
   LogError(Where, 'Windows error ' + IntToStr(Code) + ': ' + SysErrorMessage(Code));
+end;
+
+function DriveKind(const Path: string): string;
+var
+  Root: string;
+begin
+  Root := ExtractFileDrive(Path);
+  if Root = '' then
+  begin
+    Result := 'relative path';
+    Exit;
+  end;
+  case GetDriveType(PChar(Root + '\')) of
+    DRIVE_REMOVABLE: Result := 'removable';
+    DRIVE_FIXED:     Result := 'fixed';
+    DRIVE_REMOTE:    Result := 'NETWORK';
+    DRIVE_CDROM:     Result := 'cdrom';
+    DRIVE_RAMDISK:   Result := 'ramdisk';
+  else
+    Result := 'unknown';
+  end;
+end;
+
+procedure LogPathInfo(const Where, Path: string);
+var
+  Attr, Code: DWORD;
+  State: string;
+begin
+  try
+    Attr := GetFileAttributes(PChar(Path));
+    if Attr = $FFFFFFFF then
+    begin
+      Code := GetLastError;
+      State := 'NOT FOUND (error ' + IntToStr(Code) + ': ' + SysErrorMessage(Code) + ')';
+    end
+    else
+      State := 'exists';
+    LogError(Where, 'path=' + Path + ' | ' + State + ' | drive=' + DriveKind(Path));
+  except
+  end;
 end;
 
 initialization
