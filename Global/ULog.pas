@@ -4,13 +4,16 @@ unit ULog;
   writable (e.g. read-only network drive) falls back to
   %TEMP%\hlccad_errors.log.
   - thread safe
-  - one error = one line
+  - one entry = one line
   - when the log exceeds 1 MB it is renamed to *.old and started anew
   - never raises exceptions }
 
 interface
 
 procedure LogError(const Where, Msg: string);
+{ one line: time [Where] Msg | exe=path }
+procedure LogLine(const Where, Msg: string);
+{ same, but without the exe path (used for the action trail) }
 procedure LogLastError(const Where: string);   // logs GetLastError + its text
 procedure LogPathInfo(const Where, Path: string);
 { logs whether Path exists, the Windows error code if not,
@@ -80,28 +83,41 @@ begin
   end;
 end;
 
-procedure LogError(const Where, Msg: string);
+procedure WriteLogLine(const Line: string);
 var
-  Line, TempDir: string;
+  TempDir: string;
   n: DWORD;
 begin
+  EnterCriticalSection(Lock);
   try
-    Line := FormatDateTime('yyyy-mm-dd hh:nn:ss', Now) +
-      ' [' + OneLine(Where) + '] ' + OneLine(Msg) +
-      ' | exe=' + ParamStr(0);
-    EnterCriticalSection(Lock);
-    try
-      if not TryWrite(ChangeFileExt(ParamStr(0), '_errors.log'), Line) then
-      begin
-        SetLength(TempDir, MAX_PATH);
-        n := GetTempPath(MAX_PATH, PChar(TempDir));
-        SetLength(TempDir, n);
-        if n > 0 then
-          TryWrite(WithSlash(TempDir) + 'hlccad_errors.log', Line);
-      end;
-    finally
-      LeaveCriticalSection(Lock);
+    if not TryWrite(ChangeFileExt(ParamStr(0), '_errors.log'), Line) then
+    begin
+      SetLength(TempDir, MAX_PATH);
+      n := GetTempPath(MAX_PATH, PChar(TempDir));
+      SetLength(TempDir, n);
+      if n > 0 then
+        TryWrite(WithSlash(TempDir) + 'hlccad_errors.log', Line);
     end;
+  finally
+    LeaveCriticalSection(Lock);
+  end;
+end;
+
+procedure LogError(const Where, Msg: string);
+begin
+  try
+    WriteLogLine(FormatDateTime('yyyy-mm-dd hh:nn:ss', Now) +
+      ' [' + OneLine(Where) + '] ' + OneLine(Msg) +
+      ' | exe=' + ParamStr(0));
+  except
+  end;
+end;
+
+procedure LogLine(const Where, Msg: string);
+begin
+  try
+    WriteLogLine(FormatDateTime('yyyy-mm-dd hh:nn:ss', Now) +
+      ' [' + OneLine(Where) + '] ' + OneLine(Msg));
   except
   end;
 end;
